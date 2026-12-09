@@ -158,6 +158,173 @@ and `HIDE_KEY_PASSWORD`; the keystore itself is not in this repository.
 | Local GGUF models (LLamaSharp) | CPU | CPU | CPU |
 | Language servers shipped in this tree | win-x64, win-arm64 | fetch with the script | fetch with the script |
 
+## Architecture and flows
+
+The diagrams follow `desktop/AI/agent/AgentEngine.cs`, `desktop/Lsp`, `desktop/Dualarity` and `desktop/Editor`.
+
+### Architecture
+
+```mermaid
+flowchart TD
+    Shell["Avalonia shell, IDEWindow partial classes"] --> Surf["IEditorSurface"]
+    Surf --> Native["NativeEditorHost, HIDEEditorCore, Windows"]
+    Surf --> Plain["PlainEditorSurface, other platforms"]
+    Shell --> LspM["LspClientManager"]
+    LspM -->|"P/Invoke"| LspDll["HIDEEditorLsp native client"]
+    LspDll -->|"stdin and stdout"| Servers["Language servers: clangd, Pyright, Node, ShellCheck"]
+    Shell --> Agent["AgentEngine"]
+    Agent --> Inf["IInferenceProvider: Ollama, OpenAI-compatible, llama.cpp server, LLamaSharp GGUF"]
+    Agent --> Tools["IAgentTool: file system, terminal, XCU, MCP tools"]
+    Agent --> Mcp["McpManager, one child process per server"]
+    Shell --> Sym["WorkspaceSymbolIndex"]
+    Shell --> Dual["DualarityAnalyzer"]
+    Shell --> Ext["ExtensionManager and SidebarPanelRegistry"]
+    Shell --> Set[("SettingsService, settings.json")]
+```
+
+### Opening a file and getting language features
+
+```mermaid
+sequenceDiagram
+    participant U as User
+    participant W as IDEWindow
+    participant S as IEditorSurface
+    participant M as LspClientManager
+    participant N as Native LSP client
+    participant L as Language server
+    U->>W: open a file
+    W->>S: set text
+    W->>M: OpenDocument(uri, languageId, version, text)
+    alt no server configured for the language
+        M-->>W: nothing happens, editing still works
+    else
+        M->>N: start the session if needed, then didOpen
+        N->>L: initialize, didOpen
+    end
+    U->>S: type
+    S->>W: change event
+    W->>M: ChangeDocument(uri, version, full text)
+    L-->>N: publishDiagnostics
+    N-->>M: diagnostics callback
+    M-->>W: diagnostics event, squiggles and problem list
+    U->>W: completion, hover or go to definition
+    W->>M: SendRequestAsync(languageId, method, params)
+    M->>N: request id
+    N->>L: JSON-RPC request
+    alt answered in time
+        L-->>M: response
+        M-->>W: result
+    else more than 10 s, or cancelled
+        M->>N: CancelRequest
+        M-->>W: cancelled, nothing shown
+    end
+```
+
+### Agent loop
+
+`RunTaskStreamAsync` runs at most `EffortProfile.MaxIterations` steps. Each step streams one model reply and either dispatches one tool call or ends the task.
+
+```mermaid
+flowchart TD
+    A["User message"] --> B["Trim history: 4,000,000 characters and conversation.maxTurns"]
+    B --> C["Clamp the effort profile to the model's context window"]
+    C --> D["Step i: build system prompt, with the captured plan and the verify note when set"]
+    D --> E["Stream tokens, split thinking blocks from visible text"]
+    E --> F{"Tool call parsed from the reply?"}
+    F -->|"fabricated Observation in the text"| G["Grounding retry, give up after repeated tries"]
+    G --> D
+    F -->|no| H{"Verify pass on and not done?"}
+    H -->|yes| I["Add a review directive, one more step"]
+    I --> D
+    H -->|no| Z(["Final answer"])
+    F -->|yes| J{"Same failing call as the last one?"}
+    J -->|yes| K["Escalation ladder: hint, then stop message"]
+    J -->|no| L{"Destructive, terminal or edit tool?"}
+    L -->|"settings say ask"| M{"User confirms?"}
+    M -->|no| N["Add declined observation, choose another approach"]
+    N --> D
+    M -->|yes| O["Run the tool with a cancellable token"]
+    L -->|no| O
+    O --> P["Add Observation to history, log the action"]
+    P --> Q{"Steps left?"}
+    Q -->|yes| D
+    Q -->|no| R["Stop with a summary of what was tried"]
+    K --> D
+```
+
+With plan-first on, the `[PLAN]` block of step 0 is captured and put back into every later system prompt. Stop sequences such as `Observation:` keep the model from writing its own tool result.
+
+### Confirmation gate
+
+```mermaid
+flowchart TD
+    T["Tool call"] --> R{"Tool name"}
+    R -->|terminal| P1{"permissions.promptTerminal, default on"}
+    R -->|"edit or destructive file tool"| P2{"permissions.promptFileEdit, default on"}
+    R -->|"xcu. or fs. read"| P3{"permissions.autoApproveRead, default on"}
+    P1 -->|on| C["ConfirmDestructiveActionAsync shows the tool and its arguments"]
+    P2 -->|on| C
+    P3 -->|off| C
+    P1 -->|off| X["Run"]
+    P2 -->|off| X
+    P3 -->|on| X
+    C -->|allow| X
+    C -->|deny| D["Not run, the model is told the user declined"]
+```
+
+### Dualarity pipeline
+
+```mermaid
+flowchart TD
+    A["Main document"] --> I["DocumentIngestorRegistry: txt, docx, pdf"]
+    R["Reference files"] --> I
+    I --> S["Segments: sentence or paragraph, normalized"]
+    S --> C["DualarityCorpus"]
+    C --> T["TfIdfCosineStrategy: sparse vectors, inverted index"]
+    C --> J["ShingleJaccardStrategy: k-word shingles, k = 5"]
+    Q["Each main-document segment, 6 words or more"] --> T
+    Q --> J
+    T --> M["Merge, keep the higher score per reference segment"]
+    J --> M
+    M --> F["Drop below 0.30, keep the top 5 per segment"]
+    F --> Rep["Similarity report with LCS diff for the match view"]
+    F --> W{"Web check on?"}
+    W -->|yes| Sel["Pick up to 25 sentences: words x (1 - local score)"]
+    Sel --> Ca{"In WebQueryCache?"}
+    Ca -->|yes| Rep
+    Ca -->|no| P["DuckDuckGo or Google Programmable Search"]
+    P --> Ca2["Cache the answer, also an empty one"]
+    Ca2 --> Rep
+```
+
+If there are no readable reference files the analyzer still returns the main document's segments with no matches, so web-only checking works. An unreadable reference is reported as a warning and skipped.
+
+### Workspace symbol index
+
+```mermaid
+flowchart LR
+    Open["Open folder or workspace"] --> Scan["RebuildAsync scans every root"]
+    Scan --> Rx["Regex per file for class, struct, interface, enum, namespace, def, function"]
+    Rx --> Idx[("In-memory symbols by file")]
+    Watch["File watcher: NotifyFileChanged"] --> Idx
+    Idx --> Q["Search and SearchFiles for go to symbol and quick open"]
+```
+
+### User flows
+
+```mermaid
+flowchart TD
+    subgraph E["Edit code"]
+        E1["Open a folder"] --> E2["Pick a file in the explorer"] --> E3["Type, completions and diagnostics arrive from the language server"] --> E4["Save, format on save if enabled"]
+    end
+    subgraph A["Ask the assistant"]
+        A1["Choose a model and move the effort slider"] --> A2["Write the request"] --> A3["Watch tool calls stream in"] --> A4["Approve or decline writes and commands"] --> A5["Read the answer"]
+    end
+    subgraph D["Check a document"]
+        D1["Open Dualarity"] --> D2["Add the document and references, or turn on web check"] --> D3["Run"] --> D4["Read scored matches and the diff"]
+    end
+```
+
 ## Building
 
 Requirements: .NET 10 SDK, and on Windows the Visual Studio C++ build tools for `HIDEEditorCore`. The editor-core Visual
