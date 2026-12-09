@@ -1,0 +1,196 @@
+<Window Icon="avares://HIDE/Assets/HIDE.ico" xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="using:HIDE"
+        xmlns:ide="using:HIDE.Views.IDE"
+        x:Class="HIDE.Views.IDEWindow"
+        Title="HIDE" Width="1400" Height="900"
+        MinWidth="850" MinHeight="550"
+        Background="{DynamicResource T_141418}"
+        WindowStartupLocation="CenterScreen"
+        ExtendClientAreaToDecorationsHint="True"
+        ExtendClientAreaTitleBarHeightHint="40"
+        WindowDecorations="Full">
+
+  <Border x:Name="WindowOutlineBorder" local:PanelGradient.Enabled="True" BorderThickness="1" CornerRadius="0">
+    <Border.RenderTransform>
+      <ScaleTransform ScaleX="1" ScaleY="1"/>
+    </Border.RenderTransform>
+    <Grid x:Name="RootGrid" RowDefinitions="40,*,22">
+
+      <!-- TITLE BAR (Views/IDE/TitleBarView) -->
+      <ide:TitleBarView x:Name="TitleBarPart" Grid.Row="0"/>
+
+      <Grid Grid.Row="1" x:Name="MainContentGrid">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="32"/>
+          <ColumnDefinition Width="260" MinWidth="0"/>
+          <ColumnDefinition Width="4"/>
+          <ColumnDefinition Width="*" MinWidth="430"/>
+          <ColumnDefinition Width="4"/>
+          <ColumnDefinition Width="335" MinWidth="0"/>
+          <ColumnDefinition Width="32"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- ANIMATED BLOB BACKGROUND LAYER (APEX style) -->
+        <Canvas x:Name="BlobCanvas" Grid.ColumnSpan="7" Background="{DynamicResource T_141418}" IsHitTestVisible="False" ClipToBounds="True">
+          <Ellipse x:Name="Blob1" Width="520" Height="520" Canvas.Left="-120" Canvas.Top="-160">
+            <Ellipse.Fill>
+              <RadialGradientBrush>
+                <GradientStop Color="#55FFC94A" Offset="0"/>
+                <GradientStop Color="#00FFC94A" Offset="1"/>
+              </RadialGradientBrush>
+            </Ellipse.Fill>
+          </Ellipse>
+          <Ellipse x:Name="Blob2" Width="580" Height="580" Canvas.Left="640" Canvas.Top="120">
+            <Ellipse.Fill>
+              <RadialGradientBrush>
+                <GradientStop Color="#443B82F6" Offset="0"/>
+                <GradientStop Color="#003B82F6" Offset="1"/>
+              </RadialGradientBrush>
+            </Ellipse.Fill>
+          </Ellipse>
+          <Ellipse x:Name="Blob3" Width="440" Height="440" Canvas.Left="-60" Canvas.Top="360">
+            <Ellipse.Fill>
+              <RadialGradientBrush>
+                <GradientStop Color="#40FFB020" Offset="0"/>
+                <GradientStop Color="#00FFB020" Offset="1"/>
+              </RadialGradientBrush>
+            </Ellipse.Fill>
+          </Ellipse>
+          <Ellipse x:Name="Blob4" Width="460" Height="460" Canvas.Left="820" Canvas.Top="-130">
+            <Ellipse.Fill>
+              <RadialGradientBrush>
+                <GradientStop Color="#336366D4" Offset="0"/>
+                <GradientStop Color="#006366D4" Offset="1"/>
+              </RadialGradientBrush>
+            </Ellipse.Fill>
+          </Ellipse>
+          <Ellipse x:Name="Blob5" Width="340" Height="340" Canvas.Left="160" Canvas.Top="180">
+            <Ellipse.Fill>
+              <RadialGradientBrush>
+                <GradientStop Color="#30FFC94A" Offset="0"/>
+                <GradientStop Color="#00FFC94A" Offset="1"/>
+              </RadialGradientBrush>
+            </Ellipse.Fill>
+          </Ellipse>
+        </Canvas>
+
+        <!-- LEFT ACTIVITY BAR / SIDEBAR -->
+        <ide:LeftSidebarView x:Name="LeftSidebarPart" Grid.Column="0" Grid.ColumnSpan="2"/>
+        <local:SidebarSplitter Grid.Column="2" x:Name="LeftSidebarSplitter" Classes="accent"
+                      HorizontalAlignment="Stretch" Cursor="SizeWestEast"/>
+
+        <!-- RIGHT SIDEBAR SPLITTER (Assistant sidebar) -->
+        <local:SidebarSplitter Grid.Column="4" x:Name="RightSidebarSplitter" Classes="accent"
+                      HorizontalAlignment="Stretch" Cursor="SizeWestEast"/>
+
+        <!-- RIGHT SIDEBAR -->
+        <ide:RightSidebarView x:Name="RightSidebarPart" Grid.Column="5"/>
+
+        <!-- RIGHT ACTIVITY BAR -->
+        <Border x:Name="RightActivityBorder" Grid.Column="6" Background="{DynamicResource T_181818}" BorderBrush="{DynamicResource T_2B2B2B}" BorderThickness="1,0,0,0" ClipToBounds="True">
+          <StackPanel x:Name="RightActivityStack" Spacing="4" Margin="0,4,0,0">
+            <Button x:Name="AIBtn" Tag="Active" Classes="activity right" ToolTip.Tip="Assistant" HorizontalContentAlignment="Left">
+              <StackPanel Orientation="Horizontal">
+                <local:SvgIcon Source="avares://HIDE/resources/svgs/xoeris_assistant.svg" Width="16" Height="16"/>
+              </StackPanel>
+            </Button>
+            <Button x:Name="PreviewBtn" Classes="activity right" ToolTip.Tip="Real-Time Preview" HorizontalContentAlignment="Left">
+              <StackPanel Orientation="Horizontal">
+                <local:SvgIcon Source="avares://HIDE/resources/svgs/xoeris_real_time_preview.svg" Width="16" Height="16"/>
+              </StackPanel>
+            </Button>
+            <Button x:Name="DualarityBtn" Classes="activity right" ToolTip.Tip="Dualarity Check" HorizontalContentAlignment="Left">
+              <StackPanel Orientation="Horizontal">
+                <local:SvgIcon Source="avares://HIDE/resources/svgs/xoeris_dualarity.svg" Width="16" Height="16"/>
+              </StackPanel>
+            </Button>
+            <Border x:Name="RightActivityExtensionSeparator" Height="1" Margin="8,6" Background="{DynamicResource T_4A4A4A}"/>
+            <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto" Focusable="False">
+              <StackPanel x:Name="RightExtensionActivityStack"/>
+            </ScrollViewer>
+          </StackPanel>
+        </Border>
+
+        <!-- WORKSPACE -->
+        <Border x:Name="WorkspaceBorder" Grid.Column="3" BorderThickness="1,1,0,0" BorderBrush="{DynamicResource T_2B2B2B}" Background="{DynamicResource T_F21A1A1E}">
+          <Grid x:Name="WorkspaceGrid">
+            <Grid.RowDefinitions>
+              <RowDefinition Height="*"/>
+              <RowDefinition Height="Auto"/>
+              <RowDefinition Height="300"/>
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*"/>
+              <ColumnDefinition Width="Auto" MaxWidth="0"/>
+              <ColumnDefinition Width="0"/>
+            </Grid.ColumnDefinitions>
+
+            <ide:EditorWorkspaceView x:Name="EditorWorkspacePart" Grid.Row="0" Grid.Column="0"/>
+            <local:SidebarSplitter x:Name="TerminalSplitter" Grid.Row="1" Grid.Column="0" Height="4" Classes="accent"
+                          HorizontalAlignment="Stretch" Cursor="SizeNorthSouth"/>
+            <ide:BottomPanelView x:Name="BottomPanelPart" Grid.Row="2" Grid.Column="0"/>
+          </Grid>
+        </Border>
+      </Grid>
+
+      <!-- FULL-WINDOW SHELL LAYER (Settings, Resource Explorer). Row 1 only so the title bar and status bar stay put. -->
+      <Grid x:Name="SettingsShellHost" Grid.Row="1" IsVisible="False" Background="{DynamicResource T_181818}" Opacity="0" RowDefinitions="36,*">
+        <Grid.RenderTransform>
+          <TransformGroup>
+            <ScaleTransform ScaleX="1" ScaleY="1"/>
+            <TranslateTransform X="0" Y="0"/>
+          </TransformGroup>
+        </Grid.RenderTransform>
+
+        <Border Grid.Row="0" Background="{DynamicResource T_141418}" BorderBrush="{DynamicResource T_2A2A2E}" BorderThickness="0,0,0,1">
+          <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="10,0">
+            <Button x:Name="ShellBackBtn" Cursor="Hand" ToolTip.Tip="Back to the IDE (Esc)" Padding="8,3" BorderThickness="0"
+                    Background="Transparent" Foreground="{DynamicResource T_CCCCCC}" FontSize="12" CornerRadius="4">
+              <Button.Styles>
+                <Style Selector="Button#ShellBackBtn:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+                  <Setter Property="Background"  Value="{DynamicResource T_26282C}"/>
+                  <Setter Property="Foreground"  Value="{DynamicResource T_CCCCCC}"/>
+                </Style>
+              </Button.Styles>
+              <StackPanel Orientation="Horizontal">
+                <TextBlock Text="&#x2190;" FontSize="14" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                <TextBlock Text="Back to IDE" VerticalAlignment="Center"/>
+              </StackPanel>
+            </Button>
+          </StackPanel>
+        </Border>
+
+        <!-- SettingsView / ResourcesExplorerView are separate screens (not part of IDEWindow parity) -->
+        <Border x:Name="SettingsShellView" Grid.Row="1"/>
+        <Border x:Name="ResourcesShellView" Grid.Row="1" IsVisible="False"/>
+      </Grid>
+
+      <!-- STATUS BAR -->
+      <Border x:Name="StatusBarBorder" Grid.Row="2" Background="{DynamicResource T_FFC94A}">
+        <Grid Margin="10,0">
+          <StackPanel Orientation="Horizontal">
+            <TextBlock x:Name="StatusBranchText" Text=" main" Foreground="{DynamicResource T_000000}" VerticalAlignment="Center" FontSize="11"/>
+            <TextBlock x:Name="StatusText" Text="Ready" Foreground="{DynamicResource T_000000}" VerticalAlignment="Center" FontSize="11" Margin="20,0"/>
+            <StackPanel x:Name="KeybindConflictsPanel" Orientation="Horizontal" IsVisible="False" Margin="0,0,20,0" Cursor="Hand">
+              <TextBlock Text="&#x26A0;" Foreground="{DynamicResource T_D03030}" VerticalAlignment="Center" FontSize="11" FontWeight="Bold" Margin="0,0,4,0"/>
+              <TextBlock x:Name="KeybindConflictsText" Text="0 keybinding conflicts" Foreground="{DynamicResource T_000000}" VerticalAlignment="Center" FontSize="11"/>
+            </StackPanel>
+            <ProgressBar x:Name="StatusProgressBar" Width="120" Height="10" Minimum="0" Maximum="100"
+                         IsVisible="False" VerticalAlignment="Center" Margin="0,0,20,0"
+                         Background="{DynamicResource T_B8932F}" Foreground="{DynamicResource T_000000}" BorderThickness="0"/>
+          </StackPanel>
+          <StackPanel x:Name="StatusRightPanel" Orientation="Horizontal" HorizontalAlignment="Right" IsVisible="False">
+            <TextBlock x:Name="StatusCaretText" Text="Ln 1, Col 1" Foreground="{DynamicResource T_000000}" VerticalAlignment="Center" FontSize="10" Margin="20,0"/>
+            <TextBlock Text="UTF-8" Foreground="{DynamicResource T_000000}" VerticalAlignment="Center" FontSize="10"/>
+          </StackPanel>
+        </Grid>
+      </Border>
+
+      <!-- Overlays -->
+      <ide:ModalOverlaysView x:Name="ModalOverlaysPart" Grid.RowSpan="3"/>
+      <ide:UpdatePromoView x:Name="UpdatePromoPart" Grid.Row="1" Grid.RowSpan="2"/>
+      <ide:EditorPopupsView x:Name="EditorPopupsPart" Grid.RowSpan="3"/>
+    </Grid>
+  </Border>
+</Window>

@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=HIDE-Lite
+GenericName=Code Editor
+Comment=The HIDE code editor on its own
+Exec=/usr/lib/voltrix/hide/HIDE --lite %F
+Icon=voltrix-hide-lite
+Terminal=false
+Categories=Development;TextEditor;
+StartupWMClass=HIDE-Lite
+Keywords=hide;lite;code;editor;

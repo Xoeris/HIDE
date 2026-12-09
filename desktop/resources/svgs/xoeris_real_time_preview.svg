@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_1" xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 256 256">
+  <!-- Generator: Adobe Illustrator 29.7.1, SVG Export Plug-In . SVG Version: 2.1.1 Build 8)  -->
+  <defs>
+    <style>
+      .st0 {
+        fill: none;
+        stroke-width: 15px;
+      }
+
+      .st0, .st1 {
+        stroke: #000;
+        stroke-miterlimit: 10;
+      }
+
+      .st1 {
+        stroke-width: 8px;
+      }
+    </style>
+  </defs>
+  <path class="st0" d="M218.41,128s-40.48,55.87-90.41,55.87-90.41-55.87-90.41-55.87c0,0,40.48-55.87,90.41-55.87s90.41,55.87,90.41,55.87Z"/>
+  <path class="st1" d="M72.32,127.56l25-12.88v3.72l-21.07,10.56v.11l21.07,10.56v3.72l-25-12.88v-2.91h0Z"/>
+  <path class="st1" d="M182.08,130.53l-25,12.82v-3.72l21.23-10.56v-.11l-21.23-10.56v-3.72l25,12.82v3.02h0Z"/>
+  <polygon points="127.49 104.46 134.12 122.38 152.05 129.02 134.12 135.65 127.49 153.57 120.86 135.65 102.94 129.02 120.86 122.38 127.49 104.46"/>
+</svg>

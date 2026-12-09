@@ -1,0 +1,69 @@
+pluginManagement {
+    repositories {
+        google {
+            content {
+                includeGroupByRegex("com\\.android.*")
+                includeGroupByRegex("com\\.google.*")
+                includeGroupByRegex("androidx.*")
+            }
+        }
+        mavenCentral()
+        gradlePluginPortal()
+        maven { url "https://chaquo.com/maven" }
+    }
+}
+plugins {
+    id 'org.gradle.toolchains.foojay-resolver-convention' version '1.0.0'
+}
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories {
+        google()
+        mavenCentral()
+        maven { url "https://chaquo.com/maven" }
+    }
+}
+
+rootProject.name = "HIDE"
+
+include ':app'
+
+// External libraries shared across Xoeris projects
+include ':XIME.UI'
+project(':XIME.UI').projectDir = file('../../../../libraries/closed-source/XIME/android/XIME.UI')
+
+include ':XIME.Animation'
+project(':XIME.Animation').projectDir = file('../../../../libraries/closed-source/XIME/android/XIME.Animation')
+
+include ':XIME.Haptic'
+project(':XIME.Haptic').projectDir = file('../../../../libraries/closed-source/XIME/android/XIME.Haptic')
+
+include ':XIME.Graphics'
+project(':XIME.Graphics').projectDir = file('../../../../libraries/closed-source/XIME/android/XIME.Graphics')
+
+include ':XIME.Core'
+project(':XIME.Core').projectDir = file('../../../../libraries/closed-source/XIME/android/XIME.Core')
+
+include ':XIME.Imaging'
+project(':XIME.Imaging').projectDir = file('../../../../libraries/closed-source/XIME/android/XIME.Imaging')
+
+include ':XIME.Performance'
+project(':XIME.Performance').projectDir = file('../../../../libraries/closed-source/XIME/android/XIME.Performance')
+
+include ':XIME.Media'
+project(':XIME.Media').projectDir = file('../../../../libraries/closed-source/XIME/android/XIME.Media')
+
+include ':XIME.Terminal'
+project(':XIME.Terminal').projectDir = file('../../../../libraries/closed-source/XIME/android/XIME.Terminal')
+
+include ':XIME.Tools'
+project(':XIME.Tools').projectDir = file('../../../../libraries/closed-source/XIME/android/XIME.Tools')
+
+include ':XIME.Persistence'
+project(':XIME.Persistence').projectDir = file('../../../../libraries/closed-source/XIME/android/XIME.Persistence')
+
+include ':XIME.AI'
+project(':XIME.AI').projectDir = file('../../../../libraries/closed-source/XIME/android/XIME.AI')
+
+include ':XESC'
+project(':XESC').projectDir = file('../../../../libraries/closed-source/XESC/android')

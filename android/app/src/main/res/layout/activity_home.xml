@@ -1,0 +1,618 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xime.ui.layout.RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/main_root_container"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?attr/colorSurface">
+
+    <!-- ==================== MAIN ACODE-STYLE WORKSPACE (XOERIS DESIGN) ==================== -->
+    <LinearLayout
+        android:id="@+id/main_layout"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="?attr/colorSurface"
+        android:orientation="vertical">
+
+        <!-- Open-File Tab Strip (inset 16dp to align with HeaderMenu & FooterMenu) -->
+        <LinearLayout
+            android:id="@+id/acodeTabStrip"
+            android:layout_width="match_parent"
+            android:layout_height="40dp"
+            android:layout_marginStart="16dp"
+            android:layout_marginEnd="16dp"
+            android:layout_marginBottom="8dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <xime.ui.layout.ReflectLayout
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                app:xoerisOrientation="horizontal">
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvEditorTabs"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:clipToPadding="false"
+                android:orientation="horizontal" android:nestedScrollingEnabled="true" />
+            </xime.ui.layout.ReflectLayout>
+
+            <ImageButton
+                android:id="@+id/btnNewTab"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:layout_marginStart="6dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="New file"
+                android:padding="8dp"
+                android:scaleType="centerInside"
+                android:src="@drawable/ic_add"
+                app:tint="@color/yellow_primary" />
+        </LinearLayout>
+
+        <View
+            android:id="@+id/acodeTabDivider"
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginHorizontal="16dp"
+            android:alpha="0.18"
+            android:background="?attr/colorOutline" />
+
+        <!-- Main Workspace Content Frame -->
+        <FrameLayout
+            android:id="@+id/mainContentLayer"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1">
+
+            <!-- ========== 1. ACODE-STYLE WELCOME PANE IN XOERIS CARD STYLE ========== -->
+            <xime.ui.layout.ReflectLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:id="@+id/welcomePane"
+                app:xoerisOrientation="vertical">
+
+            <xime.ui.layout.FlowLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="?attr/colorSurface"
+                android:fillViewport="true">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_horizontal"
+                    android:orientation="vertical"
+                    android:paddingStart="16dp"
+                    android:paddingTop="20dp"
+                    android:paddingEnd="16dp"
+                    android:paddingBottom="24dp">
+
+                    <!-- Brand Header -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="20dp"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingHorizontal="6dp">
+
+                        <ImageView
+                            android:layout_width="72dp"
+                            android:layout_height="30dp"
+                            android:contentDescription="HIDE"
+                            android:scaleType="fitCenter"
+                            android:src="@drawable/hide_logo_text" />
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="12dp"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <xime.ui.view.TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Welcome to HIDE"
+                                android:textColor="?attr/colorOnSurface"
+                                android:textSize="18sp"
+                                android:textStyle="bold" />
+
+                            <xime.ui.view.TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="2dp"
+                                android:text="Powerful code editor for Android by Xoeris"
+                                android:textColor="?attr/colorOnSurfaceVariant"
+                                android:textSize="12sp" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <!-- GET STARTED Card (Xoeris CardLayout) -->
+                    <xime.ui.layout.CardLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="16dp"
+                        app:xoerisCornerRadius="24dp"
+                        app:xoerisElevation="0dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:padding="16dp">
+
+                            <xime.ui.view.TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginBottom="8dp"
+                                android:letterSpacing="0.08"
+                                android:text="GET STARTED"
+                                android:textColor="@color/yellow_primary"
+                                android:textSize="11sp"
+                                android:textStyle="bold" />
+
+                            <LinearLayout
+                                android:id="@+id/welcomeNewFile"
+                                android:layout_width="match_parent"
+                                android:layout_height="44dp"
+                                android:background="?attr/selectableItemBackground"
+                                android:clickable="true"
+                                android:focusable="true"
+                                android:gravity="center_vertical"
+                                android:orientation="horizontal"
+                                android:paddingHorizontal="6dp">
+
+                                <ImageView
+                                    android:layout_width="18dp"
+                                    android:layout_height="18dp"
+                                    android:src="@drawable/ic_add"
+                                    app:tint="@color/yellow_primary" />
+
+                                <xime.ui.view.TextView
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginStart="12dp"
+                                    android:layout_weight="1"
+                                    android:text="New file"
+                                    android:textColor="?attr/colorOnSurface"
+                                    android:textSize="14sp" />
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:fontFamily="monospace"
+                                    android:text="Ctrl+N"
+                                    android:textColor="?attr/colorOnSurfaceVariant"
+                                    android:textSize="11sp" />
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:id="@+id/welcomeOpenFile"
+                                android:layout_width="match_parent"
+                                android:layout_height="44dp"
+                                android:background="?attr/selectableItemBackground"
+                                android:clickable="true"
+                                android:focusable="true"
+                                android:gravity="center_vertical"
+                                android:orientation="horizontal"
+                                android:paddingHorizontal="6dp">
+
+                                <ImageView
+                                    android:layout_width="18dp"
+                                    android:layout_height="18dp"
+                                    android:src="@drawable/ic_code"
+                                    app:tint="?attr/colorOnSurfaceVariant" />
+
+                                <xime.ui.view.TextView
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginStart="12dp"
+                                    android:layout_weight="1"
+                                    android:text="Open file"
+                                    android:textColor="?attr/colorOnSurface"
+                                    android:textSize="14sp" />
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:fontFamily="monospace"
+                                    android:text="Ctrl+O"
+                                    android:textColor="?attr/colorOnSurfaceVariant"
+                                    android:textSize="11sp" />
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:id="@+id/welcomeOpenFolder"
+                                android:layout_width="match_parent"
+                                android:layout_height="44dp"
+                                android:background="?attr/selectableItemBackground"
+                                android:clickable="true"
+                                android:focusable="true"
+                                android:gravity="center_vertical"
+                                android:orientation="horizontal"
+                                android:paddingHorizontal="6dp">
+
+                                <ImageView
+                                    android:layout_width="18dp"
+                                    android:layout_height="18dp"
+                                    android:src="@drawable/ic_files"
+                                    app:tint="?attr/colorOnSurfaceVariant" />
+
+                                <xime.ui.view.TextView
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginStart="12dp"
+                                    android:layout_weight="1"
+                                    android:text="Open folder"
+                                    android:textColor="?attr/colorOnSurface"
+                                    android:textSize="14sp" />
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:fontFamily="monospace"
+                                    android:text="Ctrl+Shift+O"
+                                    android:textColor="?attr/colorOnSurfaceVariant"
+                                    android:textSize="11sp" />
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:id="@+id/welcomeTerminal"
+                                android:layout_width="match_parent"
+                                android:layout_height="44dp"
+                                android:background="?attr/selectableItemBackground"
+                                android:clickable="true"
+                                android:focusable="true"
+                                android:gravity="center_vertical"
+                                android:orientation="horizontal"
+                                android:paddingHorizontal="6dp">
+
+                                <ImageView
+                                    android:layout_width="18dp"
+                                    android:layout_height="18dp"
+                                    android:src="@drawable/ic_terminal"
+                                    app:tint="?attr/colorOnSurfaceVariant" />
+
+                                <xime.ui.view.TextView
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginStart="12dp"
+                                    android:layout_weight="1"
+                                    android:text="Terminal"
+                                    android:textColor="?attr/colorOnSurface"
+                                    android:textSize="14sp" />
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:fontFamily="monospace"
+                                    android:text="Ctrl+`"
+                                    android:textColor="?attr/colorOnSurfaceVariant"
+                                    android:textSize="11sp" />
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:id="@+id/welcomeCommandPalette"
+                                android:layout_width="match_parent"
+                                android:layout_height="44dp"
+                                android:background="?attr/selectableItemBackground"
+                                android:clickable="true"
+                                android:focusable="true"
+                                android:gravity="center_vertical"
+                                android:orientation="horizontal"
+                                android:paddingHorizontal="6dp">
+
+                                <ImageView
+                                    android:layout_width="18dp"
+                                    android:layout_height="18dp"
+                                    android:src="@drawable/ic_search"
+                                    app:tint="?attr/colorOnSurfaceVariant" />
+
+                                <xime.ui.view.TextView
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginStart="12dp"
+                                    android:layout_weight="1"
+                                    android:text="Command Palette"
+                                    android:textColor="?attr/colorOnSurface"
+                                    android:textSize="14sp" />
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:fontFamily="monospace"
+                                    android:text="Ctrl+Shift+P"
+                                    android:textColor="?attr/colorOnSurfaceVariant"
+                                    android:textSize="11sp" />
+                            </LinearLayout>
+                        </LinearLayout>
+                    </xime.ui.layout.CardLayout>
+
+                    <!-- CONFIGURE Card (Xoeris CardLayout) -->
+                    <xime.ui.layout.CardLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        app:xoerisCornerRadius="24dp"
+                        app:xoerisElevation="0dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:padding="16dp">
+
+                            <xime.ui.view.TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginBottom="8dp"
+                                android:letterSpacing="0.08"
+                                android:text="CONFIGURE"
+                                android:textColor="@color/yellow_primary"
+                                android:textSize="11sp"
+                                android:textStyle="bold" />
+
+                            <LinearLayout
+                                android:id="@+id/welcomeSettings"
+                                android:layout_width="match_parent"
+                                android:layout_height="44dp"
+                                android:background="?attr/selectableItemBackground"
+                                android:clickable="true"
+                                android:focusable="true"
+                                android:gravity="center_vertical"
+                                android:orientation="horizontal"
+                                android:paddingHorizontal="6dp">
+
+                                <ImageView
+                                    android:layout_width="18dp"
+                                    android:layout_height="18dp"
+                                    android:src="@drawable/ic_settings"
+                                    app:tint="?attr/colorOnSurfaceVariant" />
+
+                                <xime.ui.view.TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginStart="12dp"
+                                    android:text="Settings"
+                                    android:textColor="?attr/colorOnSurface"
+                                    android:textSize="14sp" />
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:id="@+id/welcomeAssistant"
+                                android:layout_width="match_parent"
+                                android:layout_height="44dp"
+                                android:background="?attr/selectableItemBackground"
+                                android:clickable="true"
+                                android:focusable="true"
+                                android:gravity="center_vertical"
+                                android:orientation="horizontal"
+                                android:paddingHorizontal="6dp">
+
+                                <ImageView
+                                    android:layout_width="18dp"
+                                    android:layout_height="18dp"
+                                    android:src="@drawable/ic_assistant"
+                                    app:tint="@color/yellow_primary" />
+
+                                <xime.ui.view.TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginStart="12dp"
+                                    android:text="Assistant AI Companion"
+                                    android:textColor="?attr/colorOnSurface"
+                                    android:textSize="14sp" />
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:id="@+id/welcomeDualarity"
+                                android:layout_width="match_parent"
+                                android:layout_height="44dp"
+                                android:background="?attr/selectableItemBackground"
+                                android:clickable="true"
+                                android:focusable="true"
+                                android:gravity="center_vertical"
+                                android:orientation="horizontal"
+                                android:paddingHorizontal="6dp">
+
+                                <ImageView
+                                    android:layout_width="18dp"
+                                    android:layout_height="18dp"
+                                    android:src="@drawable/ic_dualarity"
+                                    app:tint="?attr/colorOnSurfaceVariant" />
+
+                                <xime.ui.view.TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginStart="12dp"
+                                    android:text="Dualarity Preview"
+                                    android:textColor="?attr/colorOnSurface"
+                                    android:textSize="14sp" />
+                            </LinearLayout>
+                        </LinearLayout>
+                    </xime.ui.layout.CardLayout>
+                </LinearLayout>
+            </xime.ui.layout.FlowLayout>
+            </xime.ui.layout.ReflectLayout>
+
+            <!-- ========== 2. FULL-BLEED CODE EDITOR PANE ========== -->
+            <xime.ui.layout.ReflectLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:id="@+id/editorPane"
+                android:visibility="gone"
+                app:xoerisOrientation="vertical">
+
+            <xime.ui.layout.FlowLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="?attr/colorSurface"
+                android:fillViewport="true">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/tvGutter"
+                        android:layout_width="46dp"
+                        android:layout_height="match_parent"
+                        android:background="#12FFFFFF"
+                        android:fontFamily="monospace"
+                        android:gravity="top|end"
+                        android:lineSpacingExtra="4dp"
+                        android:paddingStart="4dp"
+                        android:paddingTop="12dp"
+                        android:paddingEnd="8dp"
+                        android:text="1"
+                        android:textColor="?attr/colorOnSurfaceVariant"
+                        android:textSize="13sp" />
+
+                    <xime.ui.layout.ReflectLayout
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        app:xoerisOrientation="horizontal">
+
+                    <xime.ui.layout.FlowRow
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:fillViewport="true">
+
+                        <EditText
+                            android:id="@+id/etCodeContent"
+                            android:layout_width="wrap_content"
+                            android:layout_height="match_parent"
+                            android:background="@null"
+                            android:fontFamily="monospace"
+                            android:gravity="top|start"
+                            android:hint="Start typing code…"
+                            android:inputType="textMultiLine|textNoSuggestions"
+                            android:lineSpacingExtra="4dp"
+                            android:minWidth="600dp"
+                            android:paddingStart="12dp"
+                            android:paddingTop="12dp"
+                            android:paddingEnd="24dp"
+                            android:paddingBottom="80dp"
+                            android:textColor="?attr/colorOnSurface"
+                            android:textColorHint="?attr/colorOnSurfaceVariant"
+                            android:textSize="13sp" />
+                    </xime.ui.layout.FlowRow>
+                    </xime.ui.layout.ReflectLayout>
+                </LinearLayout>
+            </xime.ui.layout.FlowLayout>
+            </xime.ui.layout.ReflectLayout>
+
+            <!-- ========== 3. FRAGMENT PANEL (EXPLORER / ASSISTANT / TERMINAL / SETTINGS) ========== -->
+            <androidx.fragment.app.FragmentContainerView
+                android:id="@+id/nav_host_fragment"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="?attr/colorSurface"
+                android:visibility="gone" />
+        </FrameLayout>
+
+        <!-- ========== ACODE 2-ROW QUICK-KEYS BAR (XOERIS DARK) ========== -->
+        <LinearLayout
+            android:id="@+id/quickKeysBar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="#FF141418"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="#26FFFFFF" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="36dp"
+                android:orientation="horizontal">
+
+                <TextView android:id="@+id/qkShift" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:background="?attr/selectableItemBackground" android:gravity="center" android:text="SHFT" android:textColor="#FFD0D0DC" android:textSize="11sp" android:textStyle="bold" />
+                <TextView android:id="@+id/qkTab" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:background="?attr/selectableItemBackground" android:gravity="center" android:text="⇥" android:textColor="@color/yellow_primary" android:textSize="14sp" />
+                <TextView android:id="@+id/qkSearch" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:background="?attr/selectableItemBackground" android:gravity="center" android:text="⌕" android:textColor="#FFD0D0DC" android:textSize="16sp" />
+                <TextView android:id="@+id/qkUndo" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:background="?attr/selectableItemBackground" android:gravity="center" android:text="↶" android:textColor="#FFD0D0DC" android:textSize="15sp" />
+                <TextView android:id="@+id/qkRedo" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:background="?attr/selectableItemBackground" android:gravity="center" android:text="↷" android:textColor="#FFD0D0DC" android:textSize="15sp" />
+                <TextView android:id="@+id/qkUp" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:background="?attr/selectableItemBackground" android:gravity="center" android:text="∧" android:textColor="#FFD0D0DC" android:textSize="13sp" />
+                <TextView android:id="@+id/qkSave" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:background="?attr/selectableItemBackground" android:gravity="center" android:text="SAVE" android:textColor="@color/yellow_primary" android:textSize="10sp" android:textStyle="bold" />
+                <TextView android:id="@+id/qkEsc" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:background="?attr/selectableItemBackground" android:gravity="center" android:text="ESC" android:textColor="#FFD0D0DC" android:textSize="11sp" android:textStyle="bold" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="36dp"
+                android:orientation="horizontal">
+
+                <TextView android:id="@+id/qkCtrl" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:background="?attr/selectableItemBackground" android:gravity="center" android:text="CTRL" android:textColor="#FFD0D0DC" android:textSize="11sp" android:textStyle="bold" />
+                <TextView android:id="@+id/qkAlt" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:background="?attr/selectableItemBackground" android:gravity="center" android:text="ALT" android:textColor="#FFD0D0DC" android:textSize="11sp" android:textStyle="bold" />
+                <TextView android:id="@+id/qkBraces" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:background="?attr/selectableItemBackground" android:gravity="center" android:text="{}" android:textColor="#FFD0D0DC" android:textSize="13sp" />
+                <TextView android:id="@+id/qkParens" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:background="?attr/selectableItemBackground" android:gravity="center" android:text="()" android:textColor="#FFD0D0DC" android:textSize="13sp" />
+                <TextView android:id="@+id/qkSemi" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:background="?attr/selectableItemBackground" android:gravity="center" android:text=";" android:textColor="#FFD0D0DC" android:textSize="15sp" />
+                <TextView android:id="@+id/qkLeft" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:background="?attr/selectableItemBackground" android:gravity="center" android:text="‹" android:textColor="#FFD0D0DC" android:textSize="17sp" />
+                <TextView android:id="@+id/qkDown" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:background="?attr/selectableItemBackground" android:gravity="center" android:text="∨" android:textColor="#FFD0D0DC" android:textSize="13sp" />
+                <TextView android:id="@+id/qkRight" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:background="?attr/selectableItemBackground" android:gravity="center" android:text="›" android:textColor="#FFD0D0DC" android:textSize="17sp" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- ==================== HIDE FLOATING GLASS HEADERMENU ==================== -->
+    <xime.ui.menu.HeaderMenu
+        android:id="@+id/headerAction"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentTop="true"
+        android:elevation="0dp"
+        app:xoerisBlurRadius="50"
+        app:xoerisBlurType="glass"
+        app:xoerisBottomLeftCornerRadius="30dp"
+        app:xoerisBottomRightCornerRadius="30dp"
+        app:xoerisCornerRadius="30dp"
+        app:xoerisHeaderStyle="style2"
+        app:xoerisShowBorder="false"
+        app:xoerisTopLeftCornerRadius="0dp"
+        app:xoerisTopRightCornerRadius="0dp">
+
+        <xime.ui.common.IconButton
+            android:id="@+id/btnTopOverflow"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:layout_alignParentEnd="true"
+            android:layout_centerVertical="true"
+            android:layout_marginEnd="14dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="More options"
+            android:scaleType="centerInside"
+            android:src="@drawable/ic_more_vert"
+            app:tint="?attr/colorOnBackground" />
+    </xime.ui.menu.HeaderMenu>
+
+    <!-- ==================== HIDE FLOATING GLASS FOOTERMENU ==================== -->
+    <xime.ui.layout.LinearLayout
+        android:id="@+id/staticBottomContainer"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:orientation="vertical">
+
+        <xime.ui.menu.FooterMenu
+            android:id="@+id/bottom_navigation"
+            android:layout_width="match_parent"
+            android:layout_height="64dp"
+            android:layout_marginStart="16dp"
+            android:layout_marginEnd="16dp"
+            android:layout_marginBottom="12dp"
+            app:xoerisBlurRadius="50"
+            app:xoerisBlurType="glass"
+            app:xoerisCornerRadius="30dp"
+            app:xoerisMenu="@menu/bottom_nav_menu"
+            app:xoerisMenuType="floatingDefault" />
+    </xime.ui.layout.LinearLayout>
+
+</xime.ui.layout.RelativeLayout>

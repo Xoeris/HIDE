@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_1" xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 256 256">
+  <!-- Generator: Adobe Illustrator 29.7.1, SVG Export Plug-In . SVG Version: 2.1.1 Build 8)  -->
+  <defs>
+    <style>
+      .st0 {
+        fill: none;
+        stroke: #000;
+        stroke-miterlimit: 10;
+        stroke-width: 15px;
+      }
+    </style>
+  </defs>
+  <ellipse class="st0" cx="127.78" cy="127.67" rx="58.56" ry="86.4"/>
+  <path class="st0" d="M73.62,87.74c37.66,8.31,70.85,8.63,108.96,1.19"/>
+  <line class="st0" x1="128.1" y1="129.89" x2="128.1" y2="229.83"/>
+  <line class="st0" x1="46.44" y1="111.69" x2="87.35" y2="111.69"/>
+  <line class="st0" x1="167.1" y1="111.69" x2="207.62" y2="111.69"/>
+  <line class="st0" x1="46.99" y1="141.75" x2="87.35" y2="141.75"/>
+  <line class="st0" x1="167.1" y1="141.75" x2="208.16" y2="141.75"/>
+  <line class="st0" x1="46.99" y1="171.75" x2="87.35" y2="171.75"/>
+  <line class="st0" x1="167.1" y1="171.75" x2="208.16" y2="171.75"/>
+</svg>

@@ -1,0 +1,260 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="using:HIDE" xmlns:m="using:HIDE.Models"
+             x:Class="HIDE.Views.IDE.BottomPanelView">
+  <UserControl.Styles>
+  </UserControl.Styles>
+
+  <Border x:Name="TerminalClip" ClipToBounds="True" Background="Transparent" MinWidth="430">
+    <Border x:Name="TerminalPanel" Background="{DynamicResource T_181818}" local:PanelGradient.Enabled="True" BorderThickness="1,1,1,0" Cursor="Ibeam" MinWidth="430">
+      <Grid x:Name="TerminalContentGrid" Background="Transparent" RowDefinitions="35,*">
+
+        <Grid Grid.Row="0" Height="35" ColumnDefinitions="*,Auto">
+          <!-- Left: hamburger (narrow widths) + tabs -->
+          <StackPanel x:Name="BottomPanelTabContainer" Grid.Column="0" Orientation="Horizontal" Margin="10,0,10,0" VerticalAlignment="Center">
+            <Menu x:Name="BottomPanelMenu" Background="Transparent" VerticalAlignment="Center" Margin="0,0,6,0">
+              <MenuItem x:Name="BottomPanelHamburgerItem" IsVisible="False" Padding="4,2" ToolTip.Tip="More Views...">
+                <MenuItem.Header>
+                  <Path Data="M3,6H21V8H3V6M3,11H21V13H3V11M3,16H21V18H3V16Z" Fill="{DynamicResource T_888888}" Width="12" Height="12" Stretch="Uniform"/>
+                </MenuItem.Header>
+                <MenuItem x:Name="HambItemProblems" Header="PROBLEMS"/>
+                <MenuItem x:Name="HambItemOutput" Header="OUTPUT"/>
+                <MenuItem x:Name="HambItemDebugConsole" Header="DEBUG CONSOLE"/>
+                <MenuItem x:Name="HambItemTerminal" Header="TERMINAL"/>
+              </MenuItem>
+            </Menu>
+
+            <StackPanel x:Name="BottomPanelTabs" Orientation="Horizontal">
+              <Button x:Name="TabProblems" Content="PROBLEMS" Classes="panelTab" FontSize="11" Margin="0,0,10,0" Foreground="{DynamicResource T_888888}">
+                <Button.ContextFlyout>
+                  <MenuFlyout>
+                    <MenuItem Header="Move to Left Sidebar" Tag="hide.problems:Left"/>
+                    <MenuItem Header="Move to Right Sidebar" Tag="hide.problems:Right"/>
+                    <MenuItem Header="Keep in Panel (Bottom)" Tag="hide.problems:Bottom"/>
+                  </MenuFlyout>
+                </Button.ContextFlyout>
+              </Button>
+              <Button x:Name="TabOutput" Content="OUTPUT" Classes="panelTab" FontSize="11" Margin="0,0,10,0" Foreground="{DynamicResource T_888888}">
+                <Button.ContextFlyout>
+                  <MenuFlyout>
+                    <MenuItem Header="Move to Left Sidebar" Tag="hide.output:Left"/>
+                    <MenuItem Header="Move to Right Sidebar" Tag="hide.output:Right"/>
+                    <MenuItem Header="Keep in Panel (Bottom)" Tag="hide.output:Bottom"/>
+                  </MenuFlyout>
+                </Button.ContextFlyout>
+              </Button>
+              <Button x:Name="TabDebugConsole" Content="DEBUG CONSOLE" Classes="panelTab" FontSize="11" Margin="0,0,10,0" Foreground="{DynamicResource T_888888}">
+                <Button.ContextFlyout>
+                  <MenuFlyout>
+                    <MenuItem Header="Move to Left Sidebar" Tag="hide.debugconsole:Left"/>
+                    <MenuItem Header="Move to Right Sidebar" Tag="hide.debugconsole:Right"/>
+                    <MenuItem Header="Keep in Panel (Bottom)" Tag="hide.debugconsole:Bottom"/>
+                  </MenuFlyout>
+                </Button.ContextFlyout>
+              </Button>
+              <Button x:Name="TabTerminal" Content="TERMINAL" Classes="panelTab" FontSize="11" Foreground="{DynamicResource T_CCCCCC}" FontWeight="Bold">
+                <Button.ContextFlyout>
+                  <MenuFlyout>
+                    <MenuItem Header="Move to Left Sidebar" Tag="hide.terminal:Left"/>
+                    <MenuItem Header="Move to Right Sidebar" Tag="hide.terminal:Right"/>
+                    <MenuItem Header="Keep in Panel (Bottom)" Tag="hide.terminal:Bottom"/>
+                  </MenuFlyout>
+                </Button.ContextFlyout>
+              </Button>
+            </StackPanel>
+          </StackPanel>
+
+          <!-- Right: terminal action controls -->
+          <StackPanel x:Name="TerminalActionControls" Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,0,10,0" VerticalAlignment="Center">
+            <Button x:Name="ActiveTerminalIndicator" Classes="activity" Padding="10,4" Height="26" Margin="0,0,8,0">
+              <Button.ContextFlyout>
+                <MenuFlyout>
+                  <MenuItem Header="Split Terminal" InputGesture="Ctrl+Shift+5"/>
+                  <MenuItem Header="Move Terminal into Editor Area"/>
+                  <MenuItem Header="Move Terminal into New Window"/>
+                  <Separator/>
+                  <MenuItem Header="Change Color..."/>
+                  <MenuItem Header="Change Icon..."/>
+                  <MenuItem Header="Rename..." InputGesture="F2"/>
+                  <MenuItem Header="Toggle Size to Content Width" InputGesture="Alt+Z"/>
+                  <Separator/>
+                  <MenuItem Header="Kill Terminal" InputGesture="Delete"/>
+                  <Separator/>
+                  <MenuItem Header="Join Terminals"/>
+                </MenuFlyout>
+              </Button.ContextFlyout>
+              <StackPanel Orientation="Horizontal">
+                <TextBlock Text="&gt;_" FontFamily="Consolas" Foreground="{DynamicResource T_D4D4D4}" VerticalAlignment="Center" Margin="0,0,4,0"/>
+                <TextBlock x:Name="ActiveTerminalName" Text="pwsh" VerticalAlignment="Center" Foreground="{DynamicResource T_D4D4D4}" FontSize="11.5"/>
+                <TextBlock x:Name="ActiveTerminalWarningIcon" Text="&#x26A0;" Foreground="{DynamicResource T_FFCC00}" VerticalAlignment="Center" Margin="6,0,0,0" FontSize="12" ToolTip.Tip="Warning" IsVisible="False"/>
+              </StackPanel>
+            </Button>
+
+            <StackPanel Orientation="Horizontal" Margin="0,0,8,0">
+              <Button Classes="activity" Height="26" Padding="8,2" ToolTip.Tip="New Terminal">
+                <TextBlock Text="+" Foreground="{DynamicResource T_D4D4D4}" FontSize="16" VerticalAlignment="Center" HorizontalAlignment="Center" Margin="0,-2,0,0"/>
+              </Button>
+              <Button Classes="activity" Width="18" Height="26" Padding="0" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" ToolTip.Tip="Launch Profile">
+                <Button.ContextFlyout>
+                  <MenuFlyout>
+                    <MenuItem Header="New Terminal"/>
+                    <MenuItem Header="Split Terminal" InputGesture="Ctrl+Shift+5"/>
+                    <MenuItem Header="GitHub Copilot CLI"/>
+                    <Separator/>
+                    <MenuItem Header="PowerShell" Tag="powershell"/>
+                    <MenuItem Header="PowerShell Core" Tag="pwsh"/>
+                    <MenuItem Header="Command Prompt" Tag="cmd"/>
+                    <MenuItem Header="Git Bash" Tag="bash"/>
+                    <MenuItem Header="crb (WSL)"/>
+                    <MenuItem Header="JavaScript Debug Terminal"/>
+                    <MenuItem Header="Agent Host (Local)"/>
+                    <MenuItem Header="XCU Shell" Tag="xcu"/>
+                    <MenuItem Header="Split Terminal with Profile">
+                      <MenuItem Header="Split: PowerShell"/>
+                      <MenuItem Header="Split: PowerShell Core"/>
+                      <MenuItem Header="Split: Command Prompt"/>
+                      <MenuItem Header="Split: Git Bash"/>
+                    </MenuItem>
+                    <Separator/>
+                    <MenuItem Header="Configure Terminal Settings"/>
+                    <MenuItem Header="Select Default Profile"/>
+                    <Separator/>
+                    <MenuItem Header="Run Task..."/>
+                    <MenuItem Header="Configure Tasks..."/>
+                  </MenuFlyout>
+                </Button.ContextFlyout>
+                <local:SvgIcon Source="avares://HIDE/resources/svgs/xoeris_arrow_down.svg" Foreground="{DynamicResource T_D4D4D4}" Width="10" Height="10" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+              </Button>
+            </StackPanel>
+
+            <Button Classes="activity" Width="26" Height="26" Margin="0,0,2,0" ToolTip.Tip="Split Terminal">
+              <local:SvgIcon Source="avares://HIDE/resources/svgs/xoeris_terminal_split.svg" Foreground="{DynamicResource T_D4D4D4}" Width="14" Height="14"/>
+            </Button>
+            <Button Classes="activity" Width="26" Height="26" Margin="0,0,2,0" ToolTip.Tip="Kill Terminal">
+              <local:SvgIcon Source="avares://HIDE/resources/svgs/xoeris_terminal_close.svg" Foreground="{DynamicResource T_D4D4D4}" Width="13" Height="13"/>
+            </Button>
+            <Button Classes="activity" Width="26" Height="26" ToolTip.Tip="More Actions...">
+              <Button.ContextFlyout>
+                <MenuFlyout>
+                  <MenuItem Header="Scroll to Previous Command" InputGesture="Ctrl+Up"/>
+                  <MenuItem Header="Scroll to Next Command" InputGesture="Ctrl+Down"/>
+                  <MenuItem Header="Clear Terminal"/>
+                  <Separator/>
+                  <MenuItem Header="Run Active File"/>
+                  <MenuItem Header="Run Selected Text"/>
+                  <MenuItem Header="Start Dictation"/>
+                  <Separator/>
+                  <MenuItem Header="Go to Recent Directory..." InputGesture="Ctrl+G"/>
+                  <MenuItem Header="Run Recent Command..." InputGesture="Ctrl+Alt+R"/>
+                </MenuFlyout>
+              </Button.ContextFlyout>
+              <Path Data="{StaticResource IconEllipsis}" Fill="{DynamicResource T_D4D4D4}" Width="14" Height="3.5" Stretch="Uniform" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+            </Button>
+          </StackPanel>
+        </Grid>
+
+        <Grid Grid.Row="1" x:Name="ProblemsGrid" IsVisible="False">
+          <TextBlock x:Name="ProblemsEmptyText" Text="No problems have been detected in the workspace." Foreground="{DynamicResource T_888888}" Margin="10"/>
+          <ListBox x:Name="ProblemsList" Background="Transparent" BorderThickness="0" Margin="0,4,0,0">
+            <ListBox.ItemTemplate>
+              <DataTemplate x:DataType="m:ProblemItem">
+                <StackPanel Orientation="Horizontal" Spacing="8" Margin="8,1">
+                  <TextBlock Text="{Binding Glyph}" Foreground="{Binding Brush}" FontSize="12" VerticalAlignment="Center"/>
+                  <TextBlock Text="{Binding Text}" Foreground="{DynamicResource T_D4D4D4}" FontSize="12" VerticalAlignment="Center"/>
+                  <TextBlock Text="{Binding Location}" Foreground="{DynamicResource T_7A7A7A}" FontSize="11" VerticalAlignment="Center"/>
+                </StackPanel>
+              </DataTemplate>
+            </ListBox.ItemTemplate>
+          </ListBox>
+        </Grid>
+        <Grid Grid.Row="1" x:Name="OutputGrid" IsVisible="False">
+          <TextBox x:Name="OutputTextBox" Classes="termText" IsReadOnly="True" AcceptsReturn="True" Padding="20,10,20,5" Text="Output channel initialized."/>
+        </Grid>
+        <Grid Grid.Row="1" x:Name="DebugConsoleGrid" IsVisible="False">
+          <TextBox x:Name="DebugConsoleTextBox" Classes="termText" IsReadOnly="True" AcceptsReturn="True" Padding="20,10,20,5" Text="Debug console ready."/>
+        </Grid>
+
+        <Grid Grid.Row="1" x:Name="TerminalMainGrid" ColumnDefinitions="*,Auto,0,140">
+          <!-- LEFT TERMINAL PANE -->
+          <Grid Grid.Column="0" x:Name="TerminalPaneLeft" RowDefinitions="Auto,*,Auto">
+            <!-- A terminal docked in a sidebar has no panel header, so its actions live here -->
+            <StackPanel x:Name="TerminalDockBar" Grid.Row="0" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,2,8,0" Spacing="2" IsVisible="False" ZIndex="5">
+              <Button x:Name="DockNewBtn" Classes="activity" Width="24" Height="24" ToolTip.Tip="New Terminal"><Path Data="M19,13H13V19H11V13H5V11H11V5H13V11H19V13Z" Fill="{DynamicResource T_D4D4D4}" Width="12" Height="12" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center"/></Button>
+              <Button x:Name="DockSessionsBtn" Classes="activity" Width="24" Height="24" ToolTip.Tip="Switch Terminal"><local:SvgIcon Source="avares://HIDE/resources/svgs/xoeris_arrow_down.svg" Foreground="{DynamicResource T_D4D4D4}" Width="10" Height="10"/></Button>
+              <Button x:Name="DockSplitBtn" Classes="activity" Width="24" Height="24" ToolTip.Tip="Split Terminal"><local:SvgIcon Source="avares://HIDE/resources/svgs/xoeris_terminal_split.svg" Foreground="{DynamicResource T_D4D4D4}" Width="13" Height="13"/></Button>
+              <Button x:Name="DockKillBtn" Classes="activity" Width="24" Height="24" ToolTip.Tip="Kill Terminal"><local:SvgIcon Source="avares://HIDE/resources/svgs/xoeris_terminal_close.svg" Foreground="{DynamicResource T_D4D4D4}" Width="12" Height="12"/></Button>
+            </StackPanel>
+            <Grid Grid.Row="0" Margin="16,4,12,0" IsVisible="{Binding #TerminalPaneRight.IsVisible}">
+              <TextBlock x:Name="TerminalLeftTitle" Text="1: Terminal" Foreground="{DynamicResource T_888888}" FontSize="11" VerticalAlignment="Center"/>
+              <Button Classes="activity" Width="22" Height="22" HorizontalAlignment="Right" ToolTip.Tip="Kill Terminal (End Process)">
+                <local:SvgIcon Source="avares://HIDE/resources/svgs/xoeris_terminal_close.svg" Width="11" Height="11"/>
+              </Button>
+            </Grid>
+            <TextBox x:Name="TerminalOutput" Grid.Row="1" Classes="termText" IsReadOnly="True" AcceptsReturn="True" Padding="20,10,20,5"/>
+            <ContentControl x:Name="TerminalHost" Grid.Row="1" Grid.RowSpan="2" IsVisible="False" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch"/>
+            <Grid x:Name="TerminalInputRow" Grid.Row="2" Margin="20,0,20,20" Background="Transparent" ColumnDefinitions="Auto,*">
+              <TextBlock Text="&gt;" Foreground="{DynamicResource T_FFC94A}" FontFamily="Consolas" VerticalAlignment="Center" Margin="0,0,10,0" FontSize="14" FontWeight="Bold"/>
+              <TextBox x:Name="TerminalInputBox" Grid.Column="1" Classes="termText" FontSize="14" CaretBrush="{DynamicResource T_CCCCCC}" Padding="0,2" MinHeight="0" VerticalContentAlignment="Center"/>
+            </Grid>
+          </Grid>
+
+          <GridSplitter x:Name="TerminalPaneSplitter" Grid.Column="1" Width="4" Classes="accent"
+                        HorizontalAlignment="Center" VerticalAlignment="Stretch" IsVisible="False"/>
+
+          <!-- RIGHT TERMINAL PANE (split) -->
+          <Grid Grid.Column="2" x:Name="TerminalPaneRight" IsVisible="False" Background="{DynamicResource T_141414}" RowDefinitions="Auto,*,Auto">
+            <Grid Grid.Row="0" Margin="16,4,12,0">
+              <TextBlock x:Name="TerminalRightTitle" Text="2: Terminal (Split)" Foreground="{DynamicResource T_888888}" FontSize="11" VerticalAlignment="Center"/>
+              <Button Classes="activity" Width="22" Height="22" HorizontalAlignment="Right" ToolTip.Tip="Kill Split Terminal (End Process)">
+                <local:SvgIcon Source="avares://HIDE/resources/svgs/xoeris_terminal_close.svg" Width="11" Height="11"/>
+              </Button>
+            </Grid>
+            <TextBox x:Name="TerminalOutputRight" Grid.Row="1" Classes="termText" IsReadOnly="True" AcceptsReturn="True" Padding="20,10,20,5"/>
+            <ContentControl x:Name="TerminalHostRight" Grid.Row="1" Grid.RowSpan="2" IsVisible="False" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch"/>
+            <Grid x:Name="TerminalInputRowRight" Grid.Row="2" Margin="20,0,20,20" Background="Transparent" ColumnDefinitions="Auto,*">
+              <TextBlock Text="&gt;" Foreground="{DynamicResource T_FFC94A}" FontFamily="Consolas" VerticalAlignment="Center" Margin="0,0,10,0" FontSize="14" FontWeight="Bold"/>
+              <TextBox x:Name="TerminalInputBoxRight" Grid.Column="1" Classes="termText" FontSize="14" CaretBrush="{DynamicResource T_CCCCCC}" Padding="0,2" MinHeight="0" VerticalContentAlignment="Center"/>
+            </Grid>
+          </Grid>
+
+          <!-- SESSIONS LIST (VS Code style, right) -->
+          <Border Grid.Column="3" x:Name="TerminalSessionsBorder" Background="{DynamicResource T_161618}" BorderThickness="1,0,0,0" BorderBrush="{DynamicResource T_252528}">
+            <ListBox x:Name="TerminalSessionsListBox" Background="Transparent" BorderThickness="0">
+              <ListBox.ItemTemplate>
+                <DataTemplate x:DataType="m:TerminalSession">
+                  <Grid Background="Transparent" ColumnDefinitions="Auto,*,Auto">
+                    <Border Background="{DynamicResource T_2B2B33}" CornerRadius="2" Padding="4,1" Margin="0,0,6,0" VerticalAlignment="Center">
+                      <TextBlock Text="{Binding ShellBadge}" FontSize="9" FontWeight="Bold" Foreground="{DynamicResource T_FFC94A}"/>
+                    </Border>
+                    <TextBlock Grid.Column="1" Text="{Binding Title}" FontSize="11" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                    <Button Grid.Column="2" Classes="activity" Width="20" Height="20" ToolTip.Tip="Kill Terminal">
+                      <Path Data="{StaticResource IconCloseSmall}" Fill="{DynamicResource T_AAAAAA}" Width="10" Height="10" Stretch="Uniform"/>
+                    </Button>
+                  </Grid>
+                </DataTemplate>
+              </ListBox.ItemTemplate>
+              <ListBox.Styles>
+                <Style Selector="ListBoxItem">
+                  <Setter Property="Height" Value="26"/>
+                  <Setter Property="Padding" Value="6,0,4,0"/>
+                  <Setter Property="Margin" Value="2,1"/>
+                  <Setter Property="CornerRadius" Value="3"/>
+                  <Setter Property="Foreground"  Value="{DynamicResource T_999999}"/>
+                  <Setter Property="Cursor" Value="Hand"/>
+                </Style>
+                <Style Selector="ListBoxItem:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+                  <Setter Property="Background"  Value="{DynamicResource T_24242A}"/>
+                  <Setter Property="Foreground" Value="{DynamicResource IconHoverForegroundBrush}"/>
+                </Style>
+                <Style Selector="ListBoxItem:selected /template/ ContentPresenter#PART_ContentPresenter">
+                  <Setter Property="Background"  Value="{DynamicResource T_2D2D35}"/>
+                  <Setter Property="Foreground"  Value="{DynamicResource T_FFFFFF}"/>
+                </Style>
+              </ListBox.Styles>
+            </ListBox>
+          </Border>
+        </Grid>
+      </Grid>
+    </Border>
+  </Border>
+</UserControl>

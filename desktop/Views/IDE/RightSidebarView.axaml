@@ -1,0 +1,541 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="using:HIDE" xmlns:m="using:HIDE.Models" xmlns:views="using:HIDE.Views"
+             x:Class="HIDE.Views.IDE.RightSidebarView">
+
+  <Border x:Name="RightSidebarClip" ClipToBounds="True" Background="Transparent">
+    <Border x:Name="RightSidebarContainer" Background="{DynamicResource T_181818}" local:PanelGradient.Enabled="True" BorderThickness="1,1,1,0" ClipToBounds="True">
+      <Grid RowDefinitions="50,*,Auto">
+
+        <!-- Header -->
+        <Grid Grid.Row="0" x:Name="AssistantHeader" ColumnDefinitions="Auto,*,Auto">
+          <TextBlock x:Name="AssistantHeaderTitle" Text="Assistant" Foreground="{DynamicResource T_FFFFFF}" FontSize="12" FontWeight="Bold" Margin="15,0" VerticalAlignment="Center"/>
+          <StackPanel Grid.Column="2" Orientation="Horizontal" Margin="0,0,15,0">
+            <Button x:Name="AINewChatBtn" Classes="assistantHdr" ToolTip.Tip="New Chat">
+              <Path Data="M117.71,53.33 L 133.71,53.33 L 133.71,120 L 204.32,120 L 204.32,136 L 133.71,136 L 133.71,210.54 L 117.71,210.54 L 117.71,136 L 47.11,136 L 47.11,120 L 117.71,120 Z"
+                    Fill="{Binding $parent[ContentPresenter].Foreground}" Width="12" Height="12" Stretch="Uniform"/>
+            </Button>
+            <Button x:Name="AIHistoryBtn" Classes="assistantHdr" ToolTip.Tip="Chat History">
+              <local:SvgIcon Source="avares://HIDE/resources/svgs/xoeris_chat_history.svg" Width="12" Height="12"/>
+            </Button>
+            <Button x:Name="AIExportChatBtn" Classes="assistantHdr" ToolTip.Tip="Export Chat (.md)">
+              <local:SvgIcon Source="avares://HIDE/resources/svgs/xoeris_chat_export.svg" Width="12" Height="12"/>
+            </Button>
+          </StackPanel>
+        </Grid>
+
+        <!-- Voltrix mode agent header -->
+        <Grid Grid.Row="0" x:Name="VoltrixAgentHeader" IsVisible="False" Background="{DynamicResource T_141518}" ColumnDefinitions="Auto,*,Auto">
+          <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center" Margin="14,0,0,0">
+            <TextBlock x:Name="VoltrixPanelTitle" Text="Assistant" Foreground="{DynamicResource T_E0E2E8}" FontSize="12" FontWeight="Bold" VerticalAlignment="Center"/>
+          </StackPanel>
+          <StackPanel x:Name="VoltrixAgentRail" Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Margin="12,0,8,0">
+            <Button x:Name="VoltrixAgentAssistantBtn" Classes="activity right" Width="24" Height="24" Tag="Active" ToolTip.Tip="Assistant">
+              <local:SvgIcon Source="avares://HIDE/resources/svgs/xoeris_assistant.svg" Width="12" Height="12"/>
+            </Button>
+            <Button x:Name="VoltrixPreviewBtn" Classes="activity right" Width="24" Height="24" ToolTip.Tip="Real-Time Preview">
+              <local:SvgIcon Source="avares://HIDE/resources/svgs/xoeris_real_time_preview.svg" Width="12" Height="12"/>
+            </Button>
+            <Button x:Name="VoltrixDualarityBtn" Classes="activity right" Width="24" Height="24" ToolTip.Tip="Dualarity Check">
+              <local:SvgIcon Source="avares://HIDE/resources/svgs/xoeris_dualarity.svg" Width="12" Height="12"/>
+            </Button>
+            <Border x:Name="VoltrixAgentRailSeparator" Width="1" Margin="4,3" Background="{DynamicResource T_2B2B2B}" IsVisible="False"/>
+            <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled" Focusable="False">
+              <StackPanel x:Name="VoltrixAgentRailStack" Orientation="Horizontal"/>
+            </ScrollViewer>
+          </StackPanel>
+          <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,10,0">
+            <Button x:Name="VoltrixNewChatBtn" Classes="iconToolbar" ToolTip.Tip="New Chat" Margin="2,0">
+              <Path Data="M117.71,53.33 L 133.71,53.33 L 133.71,120 L 204.32,120 L 204.32,136 L 133.71,136 L 133.71,210.54 L 117.71,210.54 L 117.71,136 L 47.11,136 L 47.11,120 L 117.71,120 Z" Fill="{DynamicResource T_888C98}" Width="11" Height="11" Stretch="Uniform"/>
+            </Button>
+            <Button x:Name="VoltrixHistoryBtn" Classes="iconToolbar" ToolTip.Tip="Chat History" Margin="2,0">
+              <Path Data="{StaticResource IconEllipsis}" Fill="{DynamicResource T_888C98}" Width="11" Height="11" Stretch="Uniform"/>
+            </Button>
+          </StackPanel>
+        </Grid>
+
+        <!-- Extension panel host -->
+        <Border x:Name="RightExtensionPanelHost" Grid.Row="1" Grid.RowSpan="2" ZIndex="20" IsVisible="False" Background="Transparent"/>
+
+        <!-- Assistant offline banner -->
+        <Border x:Name="AssistantOfflineBanner" Grid.Row="1" IsVisible="False" Background="{DynamicResource T_1F1A0A}" BorderBrush="{DynamicResource T_6B4E00}"
+                BorderThickness="0,0,0,1" Padding="14,10" VerticalAlignment="Top">
+          <Grid ColumnDefinitions="Auto,*,Auto,Auto">
+            <Path Data="M12,2L1,21H23L12,2ZM12,16A1,1 0 0,1 11,15A1,1 0 0,1 12,14A1,1 0 0,1 13,15A1,1 0 0,1 12,16ZM13,13H11V9H13V13Z"
+                  Fill="{DynamicResource T_FFC94A}" Width="16" Height="16" Stretch="Uniform" VerticalAlignment="Center" Margin="0,0,10,0"/>
+            <TextBlock Grid.Column="1" Text="Assistant's assistant model isn't running" Foreground="{DynamicResource T_DDBB66}" FontSize="11.5" VerticalAlignment="Center" TextWrapping="Wrap"/>
+            <Button x:Name="AssistantBannerRetryBtn" Grid.Column="2" Content="Retry" Classes="bannerRetry"/>
+            <Button x:Name="AssistantBannerDismissBtn" Grid.Column="3" Content="✕" Classes="bannerRetry" Margin="0" Padding="6,3"/>
+          </Grid>
+        </Border>
+
+        <!-- Chat list (hidden when empty; item templates need the chat model) -->
+        <ListBox x:Name="AIChatList" Grid.Row="1" IsVisible="False" Background="Transparent" BorderThickness="0" Padding="10,6"
+                 ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+          <ListBox.Styles>
+            <Style Selector="ListBoxItem"><Setter Property="Padding" Value="0"/><Setter Property="Margin" Value="0"/></Style>
+            <Style Selector="ListBoxItem:pointerover /template/ ContentPresenter"><Setter Property="Background" Value="Transparent"/></Style>
+            <Style Selector="ListBoxItem:selected /template/ ContentPresenter"><Setter Property="Background" Value="Transparent"/></Style>
+            <Style Selector="StackPanel.userActions"><Setter Property="Opacity" Value="0"/></Style>
+            <Style Selector="StackPanel.userRow:pointerover StackPanel.userActions"><Setter Property="Opacity" Value="1"/></Style>
+            <Style Selector="Expander.inner"><Setter Property="Padding" Value="0"/><Setter Property="Margin" Value="0,1"/><Setter Property="Background" Value="Transparent"/><Setter Property="BorderThickness" Value="0"/><Setter Property="HorizontalAlignment" Value="Stretch"/></Style>
+          </ListBox.Styles>
+          <ListBox.ItemTemplate>
+            <DataTemplate x:DataType="m:ChatMessage">
+              <Grid Margin="2,3" HorizontalAlignment="Stretch">
+                <!-- User bubble -->
+                <StackPanel Classes="userRow" IsVisible="{Binding IsUser}" HorizontalAlignment="Right" Margin="0,4,0,10" MaxWidth="252">
+                  <Border Background="{DynamicResource T_26272B}" BorderBrush="{DynamicResource T_33353B}" BorderThickness="1" CornerRadius="14,14,4,14" Padding="12,8" HorizontalAlignment="Right">
+                    <TextBlock Text="{Binding Content}" Foreground="{DynamicResource T_E4E4E7}" FontSize="12.5" TextWrapping="Wrap" LineHeight="19"/>
+                  </Border>
+                  <StackPanel Classes="userActions" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,3,2,0">
+                    <TextBlock Text="{Binding Time}" Foreground="{DynamicResource T_6C707E}" FontSize="10.5" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                    <Button Classes="iconToolbar" ToolTip.Tip="Copy prompt" Margin="2,0" Width="22" Height="22">
+                      <Path Data="M 16 1 H 4 C 2.9 1 2 1.9 2 3 V 17 H 4 V 3 H 16 V 1 Z M 19 5 H 8 C 6.9 5 6 5.9 6 7 V 21 C 6 22.1 6.9 23 8 23 H 19 C 20.1 23 21 22.1 21 21 V 7 C 21 5.9 20.1 5 19 5 Z M 19 21 H 8 V 7 H 19 V 21 Z" Fill="{DynamicResource T_8A8E9B}" Stretch="Uniform" Width="12" Height="12"/>
+                    </Button>
+                    <Button Classes="iconToolbar" ToolTip.Tip="Undo this turn" Margin="2,0" Width="22" Height="22">
+                      <Path Data="M 12 5 L 7 10 L 12 15 M 8 10 H 15 C 17.5 10 19 11.5 19 14 C 19 16.5 17.5 18 15 18 H 10" Stroke="{DynamicResource T_8A8E9B}" StrokeThickness="1.5" StrokeLineCap="Round" Stretch="Uniform" Width="12" Height="12"/>
+                    </Button>
+                  </StackPanel>
+                </StackPanel>
+
+                <!-- Assistant message -->
+                <StackPanel IsVisible="{Binding IsAssistant}" Margin="0,2,0,16" HorizontalAlignment="Stretch">
+                  <StackPanel Orientation="Horizontal" Margin="0,0,0,8" VerticalAlignment="Center">
+                    <Border Width="18" Height="18" CornerRadius="5" Background="{DynamicResource T_1F2A22}" BorderBrush="{DynamicResource T_2F4436}" BorderThickness="1" Margin="0,0,7,0">
+                      <local:SvgIcon Source="avares://HIDE/resources/svgs/xoeris_assistant.svg" Foreground="{DynamicResource T_6FCF97}" Width="10" Height="10" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <TextBlock Text="Assistant" Foreground="{DynamicResource T_C9CCD4}" FontSize="12" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                  </StackPanel>
+
+                  <!-- Notice -->
+                  <Border IsVisible="{Binding HasNotice}" Background="{DynamicResource T_2A2112}" BorderBrush="{DynamicResource T_5C4415}" BorderThickness="1" CornerRadius="8" Padding="12,10" Margin="0,0,0,10">
+                    <StackPanel>
+                      <StackPanel Orientation="Horizontal">
+                        <Path Data="M12,2L1,21H23L12,2ZM12,16A1,1 0 0,1 11,15A1,1 0 0,1 12,14A1,1 0 0,1 13,15A1,1 0 0,1 12,16ZM13,13H11V9H13V13Z" Fill="{DynamicResource T_E0A93B}" Width="14" Height="14" Stretch="Uniform" VerticalAlignment="Top" Margin="0,2,9,0"/>
+                        <TextBlock Text="{Binding Notice}" Foreground="{DynamicResource T_E2C88A}" FontSize="12" TextWrapping="Wrap" LineHeight="18" MaxWidth="240"/>
+                      </StackPanel>
+                      <Button Content="{Binding NoticeActionLabel}" IsVisible="{Binding HasNoticeAction}" HorizontalAlignment="Left" Margin="23,10,0,0"
+                              Background="{DynamicResource T_3A2E14}" BorderBrush="{DynamicResource T_6B5119}" BorderThickness="1" Padding="11,5" Foreground="{DynamicResource T_EBD9A4}" FontSize="11.5" FontWeight="Medium" CornerRadius="6"/>
+                    </StackPanel>
+                  </Border>
+
+                  <!-- Thought header pill -->
+                  <Button Command="{Binding ToggleThoughtCommand}" IsVisible="{Binding HasThoughts}" Background="{DynamicResource T_232326}" BorderThickness="0" Padding="10,8" Margin="0,0,0,8"
+                          HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" CornerRadius="8" Cursor="Hand">
+                    <Grid ColumnDefinitions="*,Auto">
+                      <TextBlock Text="{Binding ThoughtTitle}" Foreground="{DynamicResource T_E4E4E7}" FontSize="12.5" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                      <Path Grid.Column="1" Data="M0,0 L4,4 L8,0" Stroke="{DynamicResource T_8A8E9B}" StrokeThickness="1.4" Margin="8,0,0,0" VerticalAlignment="Center" IsVisible="{Binding IsThoughtExpanded}"/>
+                      <Path Grid.Column="1" Data="M0,0 L4,4 L0,8" Stroke="{DynamicResource T_8A8E9B}" StrokeThickness="1.4" Margin="8,0,0,0" VerticalAlignment="Center" IsVisible="{Binding !IsThoughtExpanded}"/>
+                    </Grid>
+                  </Button>
+
+                  <!-- Thought detail -->
+                  <Expander Classes="inner" IsExpanded="True" IsVisible="{Binding ShowThoughtDetail}" Margin="0,0,0,8">
+                    <Expander.Header>
+                      <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <TextBlock Text="Thought" Foreground="{DynamicResource T_E4E4E7}" FontSize="12" FontWeight="Medium" VerticalAlignment="Center"/>
+                        <Border CornerRadius="3" Background="{DynamicResource T_3D3010}" BorderBrush="{DynamicResource T_6B5010}" BorderThickness="1" Margin="6,0,0,0" Padding="4,1" VerticalAlignment="Center" IsVisible="{Binding !IsNativeThinking}">
+                          <TextBlock Text="emulated" Foreground="{DynamicResource T_C8A030}" FontSize="10" FontWeight="Medium"/>
+                        </Border>
+                      </StackPanel>
+                    </Expander.Header>
+                    <TextBlock Text="{Binding ThoughtDetail}" Foreground="{DynamicResource T_9DA1AC}" FontSize="11.5" TextWrapping="Wrap"/>
+                  </Expander>
+
+                  <!-- Thinking indicator -->
+                  <StackPanel Orientation="Horizontal" Margin="2,0,0,8" VerticalAlignment="Center" IsVisible="{Binding IsThinking}">
+                    <Ellipse Width="7" Height="7" Fill="{DynamicResource T_FFC94A}" VerticalAlignment="Center" Margin="0,1,9,0"/>
+                    <TextBlock Text="{Binding LiveStatus}" Foreground="{DynamicResource T_8A8E9B}" FontSize="11.5" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                  </StackPanel>
+
+                  <!-- Content -->
+                  <TextBlock Text="{Binding Content}" Foreground="{DynamicResource T_D4D4D8}" FontSize="12.5" TextWrapping="Wrap" LineHeight="20" Margin="2,0"/>
+
+                  <!-- Activities -->
+                  <ItemsControl ItemsSource="{Binding Activities}" IsVisible="{Binding ShowActivities}">
+                    <ItemsControl.ItemTemplate>
+                      <DataTemplate x:DataType="m:AgentActivityItem">
+                        <Expander Classes="inner">
+                          <Expander.Header>
+                            <StackPanel Orientation="Horizontal">
+                              <TextBlock Text="{Binding Summary}" IsVisible="{Binding HasSummary}" Foreground="{DynamicResource T_E4E4E7}" FontSize="12" FontWeight="Medium" VerticalAlignment="Center"/>
+                              <TextBlock Text="{Binding Type}" IsVisible="{Binding HasType}" Foreground="{DynamicResource T_8A8E9B}" FontSize="12" VerticalAlignment="Center"/>
+                              <TextBlock Text="{Binding Details}" IsVisible="{Binding UseDetailsAsTitle}" Foreground="{DynamicResource T_8A8E9B}" FontSize="11" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" MaxWidth="220"/>
+                              <TextBlock Text="{Binding Additions}" Foreground="{DynamicResource T_4EAA5B}" FontSize="11.5" Margin="8,0,0,0" VerticalAlignment="Center"/>
+                              <TextBlock Text="{Binding Deletions}" Foreground="{DynamicResource T_FF6B6B}" FontSize="11.5" Margin="4,0,0,0" VerticalAlignment="Center"/>
+                            </StackPanel>
+                          </Expander.Header>
+                          <Border CornerRadius="6" Padding="8" Background="{DynamicResource T_16171A}" BorderBrush="{DynamicResource T_2E3036}" BorderThickness="1">
+                            <StackPanel>
+                              <Border IsVisible="{Binding IsFailed}" CornerRadius="4" Padding="6,2" Margin="0,0,0,6" Background="{DynamicResource T_3D1E24}" BorderBrush="{DynamicResource T_5A2A30}" BorderThickness="1" HorizontalAlignment="Left">
+                                <TextBlock Text="FAILED — see details below" Foreground="{DynamicResource T_FF9A9A}" FontSize="9" FontWeight="Bold"/>
+                              </Border>
+                              <TextBlock Text="{Binding Details}" Foreground="{DynamicResource T_9DA1AC}" FontSize="11" FontFamily="Consolas" TextWrapping="Wrap"/>
+                            </StackPanel>
+                          </Border>
+                        </Expander>
+                      </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                  </ItemsControl>
+
+                  <!-- File changes -->
+                  <Expander Classes="inner" IsVisible="{Binding ShowFileChanges}">
+                    <Expander.Header>
+                      <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <TextBlock Text="{Binding FileChangesSummary}" Foreground="{DynamicResource T_8A8E9B}" FontSize="12" VerticalAlignment="Center"/>
+                        <TextBlock Text="{Binding AdditionsCount}" Foreground="{DynamicResource T_4EAA5B}" FontWeight="SemiBold" FontSize="11.5" Margin="8,0,0,0" VerticalAlignment="Center"/>
+                        <TextBlock Text="{Binding DeletionsCount}" Foreground="{DynamicResource T_FF6B6B}" FontWeight="SemiBold" FontSize="11.5" Margin="4,0,0,0" VerticalAlignment="Center"/>
+                      </StackPanel>
+                    </Expander.Header>
+                    <StackPanel>
+                      <ItemsControl ItemsSource="{Binding FileChanges}" Margin="0,0,0,8">
+                        <ItemsControl.ItemTemplate>
+                          <DataTemplate x:DataType="m:FileChangeItem">
+                            <Grid Margin="0,3" ColumnDefinitions="*,Auto">
+                              <TextBlock Text="{Binding FilePath}" Foreground="{DynamicResource T_9DA1AC}" FontSize="11.5" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                              <TextBlock Grid.Column="1" Text="{Binding Status}" Foreground="{DynamicResource T_6C707E}" FontSize="11" VerticalAlignment="Center" Margin="8,0,0,0"/>
+                            </Grid>
+                          </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                      </ItemsControl>
+                      <Button Classes="bare" HorizontalAlignment="Right" Padding="8,3" Background="Transparent" BorderBrush="{DynamicResource T_3A3F48}" BorderThickness="1" CornerRadius="4">
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                          <Path Data="M 14 2 H 6 C 4.9 2 4 2.9 4 4 V 20 C 4 21.1 4.9 22 6 22 H 18 C 19.1 22 20 21.1 20 20 V 8 L 14 2 Z M 13 9 V 3.5 L 18.5 9 H 13 Z" Fill="{DynamicResource T_CCCCCC}" Width="10" Height="10" Margin="0,0,5,0" Stretch="Uniform"/>
+                          <TextBlock Text="Review" Foreground="{DynamicResource T_CCCCCC}" FontSize="11" FontWeight="Medium"/>
+                        </StackPanel>
+                      </Button>
+                    </StackPanel>
+                  </Expander>
+
+                  <!-- Footer -->
+                  <Grid Margin="2,8,2,0">
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center" IsVisible="{Binding HasTurnStatus}">
+                      <Path Data="M 12 2 A 10 10 0 1 0 12 22 A 10 10 0 1 0 12 2 Z M 7 12 H 17" Stroke="{DynamicResource T_8A8E9B}" StrokeThickness="1.6" Fill="Transparent" Width="12" Height="12" Stretch="Uniform" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                      <TextBlock Text="{Binding TurnStatus}" Foreground="{DynamicResource T_8A8E9B}" FontSize="11" VerticalAlignment="Center"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center" IsVisible="{Binding HasNoTurnStatus}">
+                      <TextBlock Text="{Binding Time}" Foreground="{DynamicResource T_6C707E}" FontSize="10.5" VerticalAlignment="Center"/>
+                      <Border Margin="6,0,0,0" VerticalAlignment="Center" CornerRadius="3" Background="{DynamicResource T_1E2026}" Padding="5,2" IsVisible="{Binding HasEffortBadge}">
+                        <TextBlock Text="{Binding EffortBadge}" Foreground="{DynamicResource T_555A66}" FontSize="10" FontFamily="Consolas" VerticalAlignment="Center"/>
+                      </Border>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                      <Border Width="1" Height="12" Background="{DynamicResource T_33353B}" Margin="0,0,8,0" VerticalAlignment="Center"/>
+                      <Button Classes="iconToolbar" ToolTip.Tip="Retry this turn" IsVisible="{Binding HasTurnStatus}" Margin="2,0" Width="22" Height="22">
+                        <Path Data="M 20 12 A 8 8 0 1 1 17.3 6.1 M 20 3 V 7 H 16" Stroke="{DynamicResource T_6C707E}" StrokeThickness="1.8" StrokeLineCap="Round" Stretch="Uniform" Width="12" Height="12"/>
+                      </Button>
+                      <Button Classes="iconToolbar" ToolTip.Tip="Copy response" Margin="2,0" Width="22" Height="22">
+                        <Path Data="M 16 1 H 4 C 2.9 1 2 1.9 2 3 V 17 H 4 V 3 H 16 V 1 Z M 19 5 H 8 C 6.9 5 6 5.9 6 7 V 21 C 6 22.1 6.9 23 8 23 H 19 C 20.1 23 21 22.1 21 21 V 7 C 21 5.9 20.1 5 19 5 Z M 19 21 H 8 V 7 H 19 V 21 Z" Fill="{DynamicResource T_6C707E}" Stretch="Uniform" Width="12" Height="12"/>
+                      </Button>
+                      <Button Classes="iconToolbar" ToolTip.Tip="Good response" Margin="2,0" Width="22" Height="22">
+                        <Path Data="M 1 21 H 5 V 9 H 1 V 21 Z M 23 10 C 23 8.9 22.1 8 21 8 H 14.7 L 15.6 3.4 L 15.7 3 C 15.7 2.6 15.5 2.2 15.2 1.9 L 14.1 0.8 L 7.6 7.3 C 7.2 7.7 7 8.2 7 8.8 V 19 C 7 20.1 7.9 21 9 21 H 18 C 18.8 21 19.5 20.5 19.8 19.8 L 22.8 12.8 C 22.9 12.6 23 12.3 23 12 V 10 Z" Fill="{DynamicResource T_6C707E}" Stretch="Uniform" Width="12" Height="12"/>
+                      </Button>
+                      <Button Classes="iconToolbar" ToolTip.Tip="Bad response" Margin="2,0" Width="22" Height="22">
+                        <Path Data="M 19 3 H 23 V 15 H 19 V 3 Z M 1 14 C 1 15.1 1.9 16 3 16 H 9.3 L 8.4 20.6 L 8.3 21 C 8.3 21.4 8.5 21.8 8.8 22.1 L 9.9 23.2 L 16.4 16.7 C 16.8 16.3 17 15.8 17 15.2 V 5 C 17 3.9 16.1 3 15 3 H 6 C 5.2 3 4.5 3.5 4.2 4.2 L 1.2 11.2 C 1.1 11.4 1 11.7 1 12 V 14 Z" Fill="{DynamicResource T_6C707E}" Stretch="Uniform" Width="12" Height="12"/>
+                      </Button>
+                    </StackPanel>
+                  </Grid>
+                </StackPanel>
+              </Grid>
+            </DataTemplate>
+          </ListBox.ItemTemplate>
+        </ListBox>
+
+        <!-- Empty state -->
+        <StackPanel x:Name="AssistantEmptyState" Grid.Row="1" VerticalAlignment="Center" HorizontalAlignment="Center" Margin="20">
+          <Image x:Name="AssistantEmptyLogo" Width="40" Height="40" Margin="0,0,0,15" HorizontalAlignment="Center"/>
+          <TextBlock x:Name="AssistantEmptyTitle" Text="Assistant" Foreground="{DynamicResource T_FFFFFF}" FontSize="18" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,0,0,8"/>
+          <TextBlock Text="Advanced. Powerful. Compact." Foreground="{DynamicResource T_AAAAAA}" FontSize="12" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,0,0,22"/>
+          <StackPanel Margin="0,0,0,10" Orientation="Horizontal">
+            <Path Data="M9,16.17L4.83,12L3.41,13.41L9,19L21,7L19.59,5.59L9,16.17Z" Fill="{DynamicResource T_00C896}" Width="10" Height="10" Stretch="Uniform" Margin="0,2,10,0" VerticalAlignment="Top"/>
+            <TextBlock Text="Full agentic reasoning in a footprint small enough to run entirely on-device" Foreground="{DynamicResource T_AAAAAA}" FontSize="11" TextWrapping="Wrap" Width="220"/>
+          </StackPanel>
+          <StackPanel Margin="0,0,0,10" Orientation="Horizontal">
+            <Path Data="M9,16.17L4.83,12L3.41,13.41L9,19L21,7L19.59,5.59L9,16.17Z" Fill="{DynamicResource T_00C896}" Width="10" Height="10" Stretch="Uniform" Margin="0,2,10,0" VerticalAlignment="Top"/>
+            <TextBlock Text="Grounds every action in verified tool output. No guesses, no fabrication" Foreground="{DynamicResource T_AAAAAA}" FontSize="11" TextWrapping="Wrap" Width="220"/>
+          </StackPanel>
+          <StackPanel Margin="0,0,0,10" Orientation="Horizontal">
+            <Path Data="M9,16.17L4.83,12L3.41,13.41L9,19L21,7L19.59,5.59L9,16.17Z" Fill="{DynamicResource T_00C896}" Width="10" Height="10" Stretch="Uniform" Margin="0,2,10,0" VerticalAlignment="Top"/>
+            <TextBlock Text="Engineered for stability: bounded, self-correcting, and transparent when it fails" Foreground="{DynamicResource T_AAAAAA}" FontSize="11" TextWrapping="Wrap" Width="220"/>
+          </StackPanel>
+        </StackPanel>
+
+        <!-- Input area -->
+        <Border x:Name="AssistantInputAreaBorder" Grid.Row="2" Background="{DynamicResource T_1C1C1C}" local:PanelGradient.Enabled="True"
+                BorderThickness="1" CornerRadius="8" Margin="15,0,15,15" Padding="5">
+          <Grid RowDefinitions="Auto,Auto,Auto,Auto">
+
+            <!-- Workspace chip -->
+            <Border x:Name="AssistantWorkspaceChipBorder" Grid.Row="0" Margin="8,8,8,0" Background="#2A1518" BorderBrush="#6A3A3A" BorderThickness="1"
+                    CornerRadius="4" Padding="6,2" VerticalAlignment="Center" HorizontalAlignment="Left" MaxWidth="220"
+                    ToolTip.Tip="Current workspace scope for Assistant">
+              <TextBlock x:Name="AssistantWorkspaceChip" Text="Workspace: none open" Foreground="#E08080" FontSize="10" FontWeight="Medium" TextTrimming="CharacterEllipsis"/>
+            </Border>
+
+            <!-- Attachment strip -->
+            <ScrollViewer x:Name="AIAttachmentStripScroller" Grid.Row="1" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled"
+                          Margin="8,6,8,0" MaxHeight="84" IsVisible="False">
+              <ItemsControl x:Name="AIAttachmentStrip">
+                <ItemsControl.ItemsPanel>
+                  <ItemsPanelTemplate><StackPanel Orientation="Horizontal"/></ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+              </ItemsControl>
+            </ScrollViewer>
+
+            <!-- Input row -->
+            <Grid Grid.Row="2">
+              <Grid Margin="8,6,52,0">
+                <TextBox x:Name="AIInputBox" Classes="plain" Background="Transparent" Foreground="{DynamicResource T_FFFFFF}" CaretBrush="White" BorderThickness="0"
+                         Padding="0,4,0,8" AcceptsReturn="True" TextWrapping="Wrap" MinHeight="32" MaxHeight="120"
+                         Watermark="Ask Assistant or type / for commands..."/>
+              </Grid>
+              <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,5,6,0">
+                <Button x:Name="AIFullscreenInputBtn" ToolTip.Tip="Maximize Chat box (Fit to screen)" IsVisible="False" Cursor="Hand"
+                        Classes="assistantHdr" Width="22" Height="22" Padding="2" VerticalAlignment="Center" Margin="0,0,2,0">
+                  <local:SvgIcon x:Name="AIFullscreenInputIcon" Source="avares://HIDE/resources/svgs/xoeris_fullscreen.svg" Foreground="{DynamicResource T_8A8E9B}" Width="18" Height="18"/>
+                </Button>
+                <local:SvgIcon x:Name="AISparklePlaceholder" Source="avares://HIDE/resources/svgs/xoeris_prompt_enhancer.svg" Foreground="{DynamicResource T_555555}" Width="16" Height="16" VerticalAlignment="Center" Margin="2,0,4,0"/>
+              </StackPanel>
+            </Grid>
+
+            <!-- Toolbar -->
+            <Grid x:Name="AIToolbarGrid" Grid.Row="3" Margin="5,5,5,0" ColumnDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,*,Auto">
+              <ToggleButton x:Name="AIAddContextToggleBtn" Grid.Column="0" Classes="tbSel" Foreground="{DynamicResource T_888888}" ToolTip.Tip="Add Context">
+                <Path Data="M117.71,53.33 L 133.71,53.33 L 133.71,120 L 204.32,120 L 204.32,136 L 133.71,136 L 133.71,210.54 L 117.71,210.54 L 117.71,136 L 47.11,136 L 47.11,120 L 117.71,120 Z"
+                      Fill="{Binding $parent[ToggleButton].Foreground}" Width="12" Height="12" Stretch="Uniform"/>
+              </ToggleButton>
+
+              <ToggleButton x:Name="AIModelToggleBtn" Grid.Column="1" Classes="tbSel" Margin="0,0,2,0" ToolTip.Tip="Select Model">
+                <StackPanel Orientation="Horizontal">
+                  <TextBlock x:Name="AIModelSelectedText" Text="No models found" Foreground="{DynamicResource T_DDDDDD}" FontSize="11" VerticalAlignment="Center" Margin="0,0,4,0"/>
+                  <Path Data="M0,0 L3,3 L6,0" Stroke="{DynamicResource T_CCCCCC}" StrokeThickness="1" VerticalAlignment="Center" Margin="2,0,0,0"/>
+                </StackPanel>
+              </ToggleButton>
+              <Popup x:Name="AIModelPopup" IsOpen="{Binding #AIModelToggleBtn.IsChecked, Mode=TwoWay}" IsLightDismissEnabled="True" PlacementTarget="{Binding #AIModelToggleBtn}" Placement="Top">
+                <Border Background="{DynamicResource T_1F1F1F}" BorderBrush="{DynamicResource T_333333}" BorderThickness="1" CornerRadius="6" Padding="0,4" MinWidth="160" MaxHeight="330" Margin="0,3,8,8" BoxShadow="0 3 12 0 #73000000">
+                  <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                    <StackPanel x:Name="AIModelListPanel">
+                      <TextBlock Text="Models" Foreground="{DynamicResource T_888888}" FontSize="11" Margin="12,8,12,6"/>
+                    </StackPanel>
+                  </ScrollViewer>
+                </Border>
+              </Popup>
+
+              <ToggleButton x:Name="AIApprovalToggleBtn" Grid.Column="2" Tag="Manual" Classes="tbSel" ToolTip.Tip="Approval Settings">
+                <StackPanel Orientation="Horizontal">
+                  <local:SvgIcon x:Name="ApprovalIcon" Source="avares://HIDE/resources/svgs/xoeris_manual_approval.svg" Foreground="#CCCCCC" Width="14" Height="14" Margin="0,0,4,0"/>
+                  <Path Data="M0,0 L3,3 L6,0" Stroke="{DynamicResource T_CCCCCC}" StrokeThickness="1" VerticalAlignment="Center" Margin="2,0,0,0"/>
+                </StackPanel>
+              </ToggleButton>
+
+              <ToggleButton x:Name="AIEffortToggleBtn" Grid.Column="3" Tag="Max" Classes="tbSel" ToolTip.Tip="Effort Mode">
+                <StackPanel Orientation="Horizontal">
+                  <Image x:Name="SelectedIcon" Height="18" Stretch="Uniform"/>
+                  <Path Data="M0,0 L3,3 L6,0" Stroke="{DynamicResource T_CCCCCC}" StrokeThickness="1" VerticalAlignment="Center" Margin="6,0,0,0"/>
+                </StackPanel>
+              </ToggleButton>
+
+              <Popup x:Name="AIAddContextPopup" IsOpen="{Binding #AIAddContextToggleBtn.IsChecked, Mode=TwoWay}" IsLightDismissEnabled="True" PlacementTarget="{Binding #AIAddContextToggleBtn}" Placement="Top">
+                <Border Background="{DynamicResource T_1F1F1F}" BorderBrush="{DynamicResource T_333333}" BorderThickness="1" CornerRadius="6" Padding="0,6" Width="165" Margin="0,3,8,8" BoxShadow="0 3 12 0 #73000000">
+                  <StackPanel>
+                    <TextBlock Text="Add Context" Foreground="{DynamicResource T_888888}" FontSize="11" FontWeight="SemiBold" Margin="12,6,12,6"/>
+                    <Button x:Name="AIAddContextMediaBtn" Classes="popRow" Padding="10,7" Margin="4,1">
+                      <StackPanel Orientation="Horizontal">
+                        <Path Data="M19,5V19H5V5H19M19,3H5C3.9,3 3,3.9 3,5V19C3,20.1 3.9,21 5,21H19C20.1,21 21,20.1 21,19V5C21,3.9 20.1,3 19,3M13.96,12.29L11.21,15.83L9.25,13.47L6.5,17H17.5L13.96,12.29Z" Fill="{DynamicResource T_AAAAAA}" Width="14" Height="14" Stretch="Uniform" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                        <TextBlock Text="Media" Foreground="{DynamicResource T_DDDDDD}" FontSize="12" VerticalAlignment="Center"/>
+                      </StackPanel>
+                    </Button>
+                    <Button x:Name="AIAddContextMentionsBtn" Classes="popRow" Padding="10,7" Margin="4,1">
+                      <StackPanel Orientation="Horizontal">
+                        <Path Data="M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22C13.9,22 15.7,21.3 17,20.1L16,19C15,19.9 13.5,20.5 12,20.5A8.5,8.5 0 0,1 3.5,12A8.5,8.5 0 0,1 12,3.5A8.5,8.5 0 0,1 20.5,12V13.2C20.5,14 19.9,14.7 19.2,14.7C18.5,14.7 17.9,14 17.9,13.2V12A5.9,5.9 0 0,0 12,6.1A5.9,5.9 0 0,0 6.1,12A5.9,5.9 0 0,0 12,17.9C13.5,17.9 14.8,17.3 15.6,16.3C16.2,17.2 17.2,17.8 18.4,17.8C20.4,17.8 22,16 22,13.2V12A10,10 0 0,0 12,2M12,16.4A4.4,4.4 0 0,1 7.6,12A4.4,4.4 0 0,1 12,7.6A4.4,4.4 0 0,1 16.4,12A4.4,4.4 0 0,1 12,16.4Z" Fill="{DynamicResource T_AAAAAA}" Width="14" Height="14" Stretch="Uniform" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                        <TextBlock Text="Mentions" Foreground="{DynamicResource T_DDDDDD}" FontSize="12" VerticalAlignment="Center"/>
+                      </StackPanel>
+                    </Button>
+                    <Button x:Name="AIAddContextActionsBtn" Classes="popRow" Padding="10,7" Margin="4,1">
+                      <StackPanel Orientation="Horizontal">
+                        <Path Data="M19 3H5C3.9 3 3 3.9 3 5V19C3 20.1 3.9 21 5 21H19C20.1 21 21 20.1 21 19V5C21 3.9 20.1 3 19 3ZM19 19H5V5H19V19ZM16.3 8.3L15 7L7.5 14.5V16.5H9.5L16.3 8.3Z" Fill="{DynamicResource T_AAAAAA}" Width="14" Height="14" Stretch="Uniform" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                        <TextBlock Text="Actions" Foreground="{DynamicResource T_DDDDDD}" FontSize="12" VerticalAlignment="Center"/>
+                      </StackPanel>
+                    </Button>
+                  </StackPanel>
+                </Border>
+              </Popup>
+
+              <Popup x:Name="AIApprovalPopup" IsOpen="{Binding #AIApprovalToggleBtn.IsChecked, Mode=TwoWay}" IsLightDismissEnabled="True" PlacementTarget="{Binding #AIApprovalToggleBtn}" Placement="Bottom">
+                <Border Background="{DynamicResource T_1F1F1F}" BorderBrush="{DynamicResource T_333333}" BorderThickness="1" CornerRadius="6" Padding="0,4" MinWidth="280" Margin="0,3,8,8" BoxShadow="0 3 12 0 #73000000">
+                  <StackPanel>
+                    <Grid Margin="12,8,12,12">
+                      <TextBlock Text="How should Agent actions be approved?" Foreground="{DynamicResource T_888888}" FontSize="11" HorizontalAlignment="Left" VerticalAlignment="Center"/>
+                      <TextBlock Text="Learn more" Foreground="{DynamicResource T_888888}" FontSize="11" HorizontalAlignment="Right" VerticalAlignment="Center" TextDecorations="Underline" Cursor="Hand"/>
+                    </Grid>
+                    <Button x:Name="AIApprovalManualBtn" Classes="popRow" Tag="Manual">
+                      <Grid ColumnDefinitions="Auto,*,Auto">
+                        <local:SvgIcon Source="avares://HIDE/resources/svgs/xoeris_manual_approval.svg" Foreground="{DynamicResource T_DDDDDD}" Width="16" Height="16" HorizontalAlignment="Left" Margin="4,0,12,0" VerticalAlignment="Center"/>
+                        <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                          <TextBlock Text="Manual Approval" Foreground="{DynamicResource T_DDDDDD}" FontWeight="SemiBold"/>
+                          <TextBlock Text="Assistant will ask for your confirmations" Foreground="{DynamicResource T_888888}" FontSize="11" Margin="0,2,0,0"/>
+                        </StackPanel>
+                        <Path Grid.Column="2" Data="M12 2C6.5 2 2 6.5 2 12S6.5 22 12 22 22 17.5 22 12 17.5 2 12 2M10 17L5 12L6.41 10.59L10 14.17L17.59 6.58L19 8L10 17Z" Fill="{DynamicResource T_00C896}" Width="14" Height="14" Stretch="Uniform" Margin="8,0,4,0" VerticalAlignment="Center"
+                              IsVisible="{Binding #AIApprovalToggleBtn.Tag, Converter={x:Static ObjectConverters.Equal}, ConverterParameter=Manual}"/>
+                      </Grid>
+                    </Button>
+                    <Button x:Name="AIApprovalAutoBtn" Classes="popRow" Tag="Auto">
+                      <Grid ColumnDefinitions="Auto,*,Auto">
+                        <local:SvgIcon Source="avares://HIDE/resources/svgs/xoeris_auto_approval.svg" Foreground="{DynamicResource T_DDDDDD}" Width="16" Height="16" HorizontalAlignment="Left" Margin="4,0,12,0" VerticalAlignment="Center"/>
+                        <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                          <TextBlock Text="Auto Approval" Foreground="{DynamicResource T_DDDDDD}" FontWeight="SemiBold"/>
+                          <TextBlock Text="Assistant reviews action and ask you when needed" Foreground="{DynamicResource T_888888}" FontSize="11" Margin="0,2,0,0"/>
+                        </StackPanel>
+                        <Path Grid.Column="2" Data="M12 2C6.5 2 2 6.5 2 12S6.5 22 12 22 22 17.5 22 12 17.5 2 12 2M10 17L5 12L6.41 10.59L10 14.17L17.59 6.58L19 8L10 17Z" Fill="{DynamicResource T_00C896}" Width="14" Height="14" Stretch="Uniform" Margin="8,0,4,0" VerticalAlignment="Center"
+                              IsVisible="{Binding #AIApprovalToggleBtn.Tag, Converter={x:Static ObjectConverters.Equal}, ConverterParameter=Auto}"/>
+                      </Grid>
+                    </Button>
+                    <Button x:Name="AIApprovalFullBtn" Classes="popRow" Tag="Full">
+                      <Grid ColumnDefinitions="Auto,*,Auto">
+                        <local:SvgIcon Source="avares://HIDE/resources/svgs/xoeris_bypass_approval.svg" Foreground="{DynamicResource T_D97706}" Width="16" Height="16" HorizontalAlignment="Left" Margin="4,0,12,0" VerticalAlignment="Center"/>
+                        <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                          <TextBlock Text="Bypass Approval" Foreground="{DynamicResource T_D97706}" FontWeight="SemiBold"/>
+                          <TextBlock Text="Assistant will run directly on your computer without approvals" Foreground="{DynamicResource T_D97706}" FontSize="11" Margin="0,2,0,0" TextWrapping="Wrap"/>
+                        </StackPanel>
+                        <Path Grid.Column="2" Data="M12 2C6.5 2 2 6.5 2 12S6.5 22 12 22 22 17.5 22 12 17.5 2 12 2M10 17L5 12L6.41 10.59L10 14.17L17.59 6.58L19 8L10 17Z" Fill="{DynamicResource T_00C896}" Width="14" Height="14" Stretch="Uniform" Margin="8,0,4,0" VerticalAlignment="Center"
+                              IsVisible="{Binding #AIApprovalToggleBtn.Tag, Converter={x:Static ObjectConverters.Equal}, ConverterParameter=Full}"/>
+                      </Grid>
+                    </Button>
+                  </StackPanel>
+                </Border>
+              </Popup>
+
+              <Popup x:Name="AIEffortPopup" IsOpen="{Binding #AIEffortToggleBtn.IsChecked, Mode=TwoWay}" IsLightDismissEnabled="True" PlacementTarget="{Binding #AIEffortToggleBtn}" Placement="Bottom">
+                <Border Background="{DynamicResource T_1F1F1F}" BorderBrush="{DynamicResource T_333333}" BorderThickness="1" CornerRadius="6" Padding="0,4" Width="220" Margin="0,3,8,8" BoxShadow="0 3 12 0 #73000000">
+                  <StackPanel>
+                    <TextBlock Text="Effort" Foreground="{DynamicResource T_888888}" FontSize="11" Margin="12,8,12,12"/>
+                    <Button x:Name="AIEffortProBtn" Classes="popRow" Tag="Pro" ToolTip.Tip="Pro">
+                      <Grid ColumnDefinitions="Auto,*,Auto">
+                        <Image x:Name="ProEffortIcon" Height="16" Stretch="Uniform" HorizontalAlignment="Left" Margin="0,0,8,0"/>
+                        <TextBlock Text="Pro" Grid.Column="1" Foreground="{DynamicResource T_DDDDDD}" VerticalAlignment="Center"/>
+                        <Path Grid.Column="2" Data="M12 2C6.5 2 2 6.5 2 12S6.5 22 12 22 22 17.5 22 12 17.5 2 12 2M10 17L5 12L6.41 10.59L10 14.17L17.59 6.58L19 8L10 17Z" Fill="{DynamicResource T_00C896}" Width="14" Height="14" Stretch="Uniform" Margin="8,0,4,0" VerticalAlignment="Center"
+                              IsVisible="{Binding #AIEffortToggleBtn.Tag, Converter={x:Static ObjectConverters.Equal}, ConverterParameter=Pro}"/>
+                      </Grid>
+                    </Button>
+                    <Button x:Name="AIEffortMaxBtn" Classes="popRow" Tag="Max" ToolTip.Tip="Max">
+                      <Grid ColumnDefinitions="Auto,*,Auto">
+                        <Image x:Name="MaxEffortIcon" Height="16" Stretch="Uniform" HorizontalAlignment="Left" Margin="0,0,8,0"/>
+                        <TextBlock Text="Max" Grid.Column="1" Foreground="{DynamicResource T_DDDDDD}" VerticalAlignment="Center"/>
+                        <Path Grid.Column="2" Data="M12 2C6.5 2 2 6.5 2 12S6.5 22 12 22 22 17.5 22 12 17.5 2 12 2M10 17L5 12L6.41 10.59L10 14.17L17.59 6.58L19 8L10 17Z" Fill="{DynamicResource T_00C896}" Width="14" Height="14" Stretch="Uniform" Margin="8,0,4,0" VerticalAlignment="Center"
+                              IsVisible="{Binding #AIEffortToggleBtn.Tag, Converter={x:Static ObjectConverters.Equal}, ConverterParameter=Max}"/>
+                      </Grid>
+                    </Button>
+
+                    <StackPanel x:Name="EffortSliderSection">
+                      <StackPanel Margin="12,4,12,4">
+                        <Grid Margin="0,0,0,12">
+                          <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                            <TextBlock Text="Effort" Foreground="{DynamicResource T_888888}" FontSize="11" Margin="0,0,6,0" VerticalAlignment="Center"/>
+                            <TextBlock x:Name="EffortValueText" Text="Low" Foreground="{DynamicResource T_DDDDDD}" FontSize="11" FontWeight="Medium" VerticalAlignment="Center"/>
+                          </StackPanel>
+                          <Path Data="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 16h-2v-2h2v2zm0-4.38V14h-2v-1.5c0-1.1.9-2 2-2 1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2H9c0-1.66 1.34-3 3-3s3 1.34 3 3c0 1.66-1.34 3-3 3.38z"
+                                Fill="{DynamicResource T_888888}" Width="14" Height="14" Stretch="Uniform" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,4,0" ToolTip.Tip="Adjust the effort of the agent"/>
+                        </Grid>
+                        <Grid Margin="0,0,0,6">
+                          <TextBlock Text="Faster" Foreground="{DynamicResource T_888888}" FontSize="11" HorizontalAlignment="Left"/>
+                          <TextBlock Text="Smarter" Foreground="{DynamicResource T_888888}" FontSize="11" HorizontalAlignment="Right"/>
+                        </Grid>
+                        <views:EffortSlider x:Name="EffortSlider" Margin="-12,-14,-12,-10"/>
+                      </StackPanel>
+                      <TextBlock x:Name="EffortHintText" Foreground="{DynamicResource T_A0A0A0}" FontSize="10" Margin="12,0,12,4" TextWrapping="Wrap"/>
+                      <Border BorderBrush="{DynamicResource T_333333}" BorderThickness="0,1,0,0" Margin="4,4,4,6"/>
+                    </StackPanel>
+
+                    <Grid Margin="12,2,12,6" ColumnDefinitions="*,Auto">
+                      <TextBlock Text="Enable Effort" Foreground="{DynamicResource T_DDDDDD}" FontSize="11" VerticalAlignment="Center"/>
+                      <CheckBox x:Name="EnableEffortSwitch" Grid.Column="1" Classes="sw" IsChecked="True" ToolTip.Tip="Toggle Effort"/>
+                    </Grid>
+                  </StackPanel>
+                </Border>
+              </Popup>
+
+              <!-- Thinking mode -->
+              <ToggleButton x:Name="AIThinkingToggleBtn" Grid.Column="4" Classes="tbSel" Width="24" Height="24" Padding="0" Margin="0,0,2,0" HorizontalAlignment="Center" ToolTip.Tip="Thinking Mode">
+                <Path x:Name="ThinkingIcon" Data="M13 3C9.2 3 6.2 6 6 9.7L4.1 12.2C3.9 12.5 4.1 13 4.5 13H6V16C6 17.1 6.9 18 8 18H9V21H16V16.3C18.4 15.2 20 12.8 20 10C20 6.1 16.9 3 13 3M15 9L11.9 15L12.5 11H10.5L12.5 6H15L13.5 9H15Z"
+                      Width="14" Height="14" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center"
+                      Fill="#00C896"/>
+              </ToggleButton>
+              <Popup x:Name="AIThinkingPopup" IsOpen="{Binding #AIThinkingToggleBtn.IsChecked, Mode=TwoWay}" IsLightDismissEnabled="True" PlacementTarget="{Binding #AIThinkingToggleBtn}" Placement="Bottom">
+                <Border Background="{DynamicResource T_1F1F1F}" BorderBrush="{DynamicResource T_333333}" BorderThickness="1" CornerRadius="6" Padding="0,4" Width="180" Margin="0,3,8,8" BoxShadow="0 3 12 0 #73000000">
+                  <StackPanel>
+                    <TextBlock Text="Thinking" Foreground="{DynamicResource T_888888}" FontSize="11" Margin="12,8,12,8"/>
+                    <Grid Margin="12,2,12,8" ColumnDefinitions="*,Auto">
+                      <TextBlock Text="Enable Thinking" Foreground="{DynamicResource T_DDDDDD}" FontSize="11" VerticalAlignment="Center"/>
+                      <CheckBox x:Name="EnableThinkingSwitch" Grid.Column="1" Classes="sw" IsChecked="True" ToolTip.Tip="Toggle Thinking Process"/>
+                    </Grid>
+                    <TextBlock Margin="12,0,12,10" FontSize="10" Foreground="{DynamicResource T_A0A0A0}" TextWrapping="Wrap"
+                               Text="When Thinking is enabled, an Advanced Thinking Complex system enhances the current Effort, giving Assistant deeper reasoning and more deliberate step-by-step planning before responding."/>
+                  </StackPanel>
+                </Border>
+              </Popup>
+
+              <!-- Context ring -->
+              <ToggleButton x:Name="AIContextToggle" Grid.Column="5" Classes="tbSel" Width="24" Height="24" Padding="0" Margin="0,0,2,0" HorizontalAlignment="Center" ToolTip.Tip="Current context: 0 / 1M tokens (0%)">
+                <Panel Width="14" Height="14" HorizontalAlignment="Center" VerticalAlignment="Center">
+                  <Ellipse Width="12" Height="12" Stroke="{DynamicResource T_2B2B2B}" StrokeThickness="2" Fill="Transparent"/>
+                  <Path x:Name="ContextRingProgress" Stroke="#3478F6" StrokeThickness="2" StrokeLineCap="Round" Data="M 7,1 A 6,6 0 0 1 7.01,1"/>
+                </Panel>
+              </ToggleButton>
+              <Popup x:Name="AIContextPopup" IsOpen="{Binding #AIContextToggle.IsChecked, Mode=TwoWay}" IsLightDismissEnabled="True" PlacementTarget="{Binding #AIContextToggle}" Placement="Top" HorizontalOffset="-260" VerticalOffset="-8">
+                <Border Background="{DynamicResource T_1E1E1E}" BorderBrush="{DynamicResource T_333333}" BorderThickness="1" CornerRadius="8" Padding="12" Width="280" BoxShadow="0 -4 10 0 #80000000">
+                  <StackPanel>
+                    <Grid ColumnDefinitions="*,Auto">
+                      <TextBlock Text="Context window" Foreground="{DynamicResource T_AAAAAA}" FontSize="12"/>
+                      <StackPanel Grid.Column="1" Orientation="Horizontal">
+                        <TextBlock x:Name="ContextWindowUsageText" Text="0 / 1M (0%)" Foreground="{DynamicResource T_AAAAAA}" FontSize="12" Margin="0,0,4,0"/>
+                        <TextBlock Text="&gt;" Foreground="{DynamicResource T_666666}" FontSize="12"/>
+                      </StackPanel>
+                    </Grid>
+                    <Grid Height="4" Margin="0,8,0,0">
+                      <Border Background="{DynamicResource T_333333}" CornerRadius="2"/>
+                      <Border x:Name="ContextProgressFill" Background="{DynamicResource T_3478F6}" Width="0" HorizontalAlignment="Left" CornerRadius="2,0,0,2"/>
+                    </Grid>
+                    <Border Height="1" Background="{DynamicResource T_333333}" Margin="0,12"/>
+                    <Grid ColumnDefinitions="*,Auto">
+                      <TextBlock x:Name="PlanUsageText" Text="Plan usage limits · Max" Foreground="{DynamicResource T_AAAAAA}" FontSize="12"/>
+                      <TextBlock Grid.Column="1" Text="→" Foreground="{DynamicResource T_666666}" FontSize="12"/>
+                    </Grid>
+                    <Grid Margin="0,12,0,0" ColumnDefinitions="*,Auto">
+                      <TextBlock Text="5-hour limit" Foreground="{DynamicResource T_E0E0E0}" FontSize="13"/>
+                      <TextBlock x:Name="FiveHourLimitValueText" Grid.Column="1" Text="Unlimited" Foreground="{DynamicResource T_E0E0E0}" FontSize="13"/>
+                    </Grid>
+                    <Grid Height="2" Margin="0,6,0,0">
+                      <Border Background="{DynamicResource T_333333}" CornerRadius="1"/>
+                      <Border x:Name="FiveHourProgressFill" Background="{DynamicResource T_FF3B30}" Width="0" HorizontalAlignment="Left" CornerRadius="1"/>
+                    </Grid>
+                    <Grid Margin="0,12,0,0" ColumnDefinitions="*,Auto">
+                      <TextBlock Text="Weekly · all models" Foreground="{DynamicResource T_E0E0E0}" FontSize="13"/>
+                      <StackPanel Grid.Column="1" Orientation="Horizontal">
+                        <TextBlock x:Name="WeeklyLimitResetText" Foreground="{DynamicResource T_888888}" FontSize="12" Margin="0,0,8,0" VerticalAlignment="Center"/>
+                        <TextBlock x:Name="WeeklyLimitValueText" Text="Unlimited" Foreground="{DynamicResource T_E0E0E0}" FontSize="13" VerticalAlignment="Center"/>
+                      </StackPanel>
+                    </Grid>
+                    <Grid Height="2" Margin="0,6,0,0">
+                      <Border Background="{DynamicResource T_333333}" CornerRadius="1"/>
+                      <Border x:Name="WeeklyProgressFill" Background="{DynamicResource T_FF3B30}" Width="0" HorizontalAlignment="Left" CornerRadius="1"/>
+                    </Grid>
+                    <Border Height="1" Background="{DynamicResource T_333333}" Margin="0,12"/>
+                    <TextBlock Text="See detailed breakdown" Foreground="{DynamicResource T_AAAAAA}" FontSize="12"/>
+                  </StackPanel>
+                </Border>
+              </Popup>
+
+              <Button x:Name="AISendBtn" Classes="bare" Grid.Column="7" Background="Transparent" Foreground="{DynamicResource T_FFFFFF}" Width="24" Height="24" BorderThickness="0" Cursor="Hand" CornerRadius="4" Padding="0">
+                <Panel Width="14" Height="14">
+                  <local:SvgIcon x:Name="AISendIcon" Source="avares://HIDE/resources/svgs/xoeris_send_chat.svg" Foreground="{DynamicResource ThemeSecondaryAccentBrush}"/>
+                  <local:SvgIcon x:Name="AIStopIcon" Source="avares://HIDE/resources/svgs/xoeris_stop_chat.svg" Foreground="{DynamicResource T_FF4D4D}" IsVisible="False"/>
+                </Panel>
+              </Button>
+            </Grid>
+          </Grid>
+        </Border>
+      </Grid>
+    </Border>
+  </Border>
+</UserControl>

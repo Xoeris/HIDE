@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="files_background">#0F0F0F</color>
+    <color name="files_card">#1A1A1A</color>
+    <color name="files_text_primary">#FFFFFF</color>
+    <color name="files_text_secondary">#B3B3B3</color>
+
+    <color name="background">@color/files_background</color>
+    <color name="card_background">@color/files_card</color>
+    <color name="text_primary">@color/files_text_primary</color>
+    <color name="text_secondary">@color/files_text_secondary</color>
+    <color name="divider">#333333</color>
+
+    <color name="nav_item_selected">@color/yellow_primary</color>
+    <color name="nav_item_color">@color/text_secondary</color>
+    <color name="icon_tint">#BDBDBD</color>
+    <color name="storage_card_bg">#1E1E1E</color>
+    <color name="primary_blue">@color/yellow_primary</color>
+    <color name="apex_yellow">#FFC94A</color>
+</resources>
+
+

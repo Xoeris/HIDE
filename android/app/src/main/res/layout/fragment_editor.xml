@@ -1,0 +1,315 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xime.ui.layout.RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?attr/colorSurface">
+
+    <xime.ui.layout.ReflectLayout
+        android:id="@+id/sine_editor"
+        app:xoerisIsReloadUI="true"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <xime.ui.layout.LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical">
+
+            <!-- SubHeader for Toolbar -->
+            <xime.ui.menu.SubHeaderMenu
+                android:id="@+id/editorSubHeader"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@android:color/transparent" />
+
+            <!-- Tab Bar for open documents -->
+            <xime.ui.layout.LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="44dp"
+                android:background="?attr/colorSurfaceVariant"
+                android:orientation="horizontal">
+
+                <xime.ui.layout.ReflectLayout
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    app:xoerisOrientation="horizontal">
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/rvEditorTabs"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:orientation="horizontal" android:nestedScrollingEnabled="true" />
+                </xime.ui.layout.ReflectLayout>
+
+                <!-- Action icons in tab bar -->
+                <xime.ui.common.IconButton
+                    android:id="@+id/btnSaveDoc"
+                    android:layout_width="40dp"
+                    android:layout_height="match_parent"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:src="@drawable/ic_save"
+                    android:scaleType="centerInside"
+                    app:tint="@color/yellow_primary"
+                    android:contentDescription="@string/action_save" />
+
+                <xime.ui.common.IconButton
+                    android:id="@+id/btnRunDoc"
+                    android:layout_width="40dp"
+                    android:layout_height="match_parent"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:src="@drawable/ic_play"
+                    android:scaleType="centerInside"
+                    app:tint="@color/yellow_primary"
+                    android:contentDescription="@string/action_run" />
+
+            </xime.ui.layout.LinearLayout>
+
+            <!-- Quick Symbol Toolbar above keyboard -->
+            <xime.ui.layout.ReflectLayout
+                android:layout_width="match_parent"
+                android:layout_height="38dp"
+                app:xoerisOrientation="horizontal">
+
+            <xime.ui.layout.FlowRow
+                android:id="@+id/symbolScrollView"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@color/syntax_gutter_bg"
+                android:scrollbars="none">
+
+                <xime.ui.layout.LinearLayout
+                    android:id="@+id/symbolBarContainer"
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingHorizontal="8dp">
+
+                    <!-- Symbol buttons added dynamically or statically -->
+                    <xime.ui.view.TextView
+                        android:id="@+id/symTab"
+                        android:layout_width="44dp"
+                        android:layout_height="28dp"
+                        android:gravity="center"
+                        android:text="Tab"
+                        android:textColor="@color/yellow_primary"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+
+                    <xime.ui.view.TextView
+                        android:id="@+id/symBraceOpen"
+                        android:layout_width="32dp"
+                        android:layout_height="28dp"
+                        android:gravity="center"
+                        android:text="{"
+                        android:textColor="@color/white"
+                        android:textSize="14sp" />
+
+                    <xime.ui.view.TextView
+                        android:id="@+id/symBraceClose"
+                        android:layout_width="32dp"
+                        android:layout_height="28dp"
+                        android:gravity="center"
+                        android:text="}"
+                        android:textColor="@color/white"
+                        android:textSize="14sp" />
+
+                    <xime.ui.view.TextView
+                        android:id="@+id/symParenOpen"
+                        android:layout_width="32dp"
+                        android:layout_height="28dp"
+                        android:gravity="center"
+                        android:text="("
+                        android:textColor="@color/white"
+                        android:textSize="14sp" />
+
+                    <xime.ui.view.TextView
+                        android:id="@+id/symParenClose"
+                        android:layout_width="32dp"
+                        android:layout_height="28dp"
+                        android:gravity="center"
+                        android:text=")"
+                        android:textColor="@color/white"
+                        android:textSize="14sp" />
+
+                    <xime.ui.view.TextView
+                        android:id="@+id/symBracketOpen"
+                        android:layout_width="32dp"
+                        android:layout_height="28dp"
+                        android:gravity="center"
+                        android:text="["
+                        android:textColor="@color/white"
+                        android:textSize="14sp" />
+
+                    <xime.ui.view.TextView
+                        android:id="@+id/symBracketClose"
+                        android:layout_width="32dp"
+                        android:layout_height="28dp"
+                        android:gravity="center"
+                        android:text="]"
+                        android:textColor="@color/white"
+                        android:textSize="14sp" />
+
+                    <xime.ui.view.TextView
+                        android:id="@+id/symSemicolon"
+                        android:layout_width="32dp"
+                        android:layout_height="28dp"
+                        android:gravity="center"
+                        android:text=";"
+                        android:textColor="@color/white"
+                        android:textSize="14sp" />
+
+                    <xime.ui.view.TextView
+                        android:id="@+id/symEqual"
+                        android:layout_width="32dp"
+                        android:layout_height="28dp"
+                        android:gravity="center"
+                        android:text="="
+                        android:textColor="@color/white"
+                        android:textSize="14sp" />
+
+                    <xime.ui.view.TextView
+                        android:id="@+id/symQuote"
+                        android:layout_width="32dp"
+                        android:layout_height="28dp"
+                        android:gravity="center"
+                        android:text="\&quot;"
+                        android:textColor="@color/white"
+                        android:textSize="14sp" />
+
+                    <xime.ui.view.TextView
+                        android:id="@+id/symSlash"
+                        android:layout_width="32dp"
+                        android:layout_height="28dp"
+                        android:gravity="center"
+                        android:text="/"
+                        android:textColor="@color/white"
+                        android:textSize="14sp" />
+
+                    <xime.ui.view.TextView
+                        android:id="@+id/symColon"
+                        android:layout_width="32dp"
+                        android:layout_height="28dp"
+                        android:gravity="center"
+                        android:text=":"
+                        android:textColor="@color/white"
+                        android:textSize="14sp" />
+
+                    <xime.ui.view.TextView
+                        android:id="@+id/symArrow"
+                        android:layout_width="36dp"
+                        android:layout_height="28dp"
+                        android:gravity="center"
+                        android:text="->"
+                        android:textColor="@color/yellow_primary"
+                        android:textSize="13sp" />
+                </xime.ui.layout.LinearLayout>
+            </xime.ui.layout.FlowRow>
+            </xime.ui.layout.ReflectLayout>
+
+            <!-- Editor Core Area: Gutter + Monospace Text -->
+            <xime.ui.layout.ReflectLayout
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                app:xoerisOrientation="vertical">
+
+            <xime.ui.layout.FlowLayout
+                android:id="@+id/editorVerticalScroll"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:fillViewport="true">
+
+                <xime.ui.layout.LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <!-- Line Numbers Gutter -->
+                    <xime.ui.view.TextView
+                        android:id="@+id/tvGutter"
+                        android:layout_width="48dp"
+                        android:layout_height="match_parent"
+                        android:background="@color/syntax_gutter_bg"
+                        android:fontFamily="monospace"
+                        android:gravity="top|end"
+                        android:lineSpacingExtra="4dp"
+                        android:paddingEnd="8dp"
+                        android:paddingStart="4dp"
+                        android:paddingTop="16dp"
+                        android:text="1\n2\n3\n4\n5\n6\n7\n8\n9\n10"
+                        android:textColor="@color/syntax_gutter_text"
+                        android:textSize="13sp" />
+
+                    <!-- Code Text Field -->
+                    <xime.ui.layout.ReflectLayout
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        app:xoerisOrientation="horizontal">
+
+                    <xime.ui.layout.FlowRow
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:fillViewport="true">
+
+                        <xime.ui.common.TextField
+                            android:id="@+id/etCodeContent"
+                            android:layout_width="wrap_content"
+                            android:layout_height="match_parent"
+                            android:background="@android:color/transparent"
+                            android:fontFamily="monospace"
+                            android:gravity="top|start"
+                            android:inputType="textMultiLine|textNoSuggestions"
+                            android:lineSpacingExtra="4dp"
+                            android:minWidth="400dp"
+                            android:paddingEnd="24dp"
+                            android:paddingStart="12dp"
+                            android:paddingTop="16dp"
+                            android:paddingBottom="100dp"
+                            android:textColor="?attr/colorOnSurface"
+                            android:textSize="13sp" />
+                    </xime.ui.layout.FlowRow>
+                    </xime.ui.layout.ReflectLayout>
+                </xime.ui.layout.LinearLayout>
+            </xime.ui.layout.FlowLayout>
+            </xime.ui.layout.ReflectLayout>
+
+            <!-- Status Indicator at Bottom -->
+            <xime.ui.layout.RelativeLayout
+                android:id="@+id/editorStatusBar"
+                android:layout_width="match_parent"
+                android:layout_height="28dp"
+                android:background="@color/syntax_gutter_bg"
+                android:paddingHorizontal="16dp">
+
+                <xime.ui.view.TextView
+                    android:id="@+id/tvEditorStatusPosition"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentStart="true"
+                    android:layout_centerVertical="true"
+                    android:text="Ln 1, Col 1"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="11sp" />
+
+                <xime.ui.view.TextView
+                    android:id="@+id/tvEditorStatusMeta"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentEnd="true"
+                    android:layout_centerVertical="true"
+                    android:text="UTF-8 · Plain Text"
+                    android:textColor="@color/yellow_primary"
+                    android:textSize="11sp"
+                    android:textStyle="bold" />
+            </xime.ui.layout.RelativeLayout>
+
+        </xime.ui.layout.LinearLayout>
+
+    </xime.ui.layout.ReflectLayout>
+
+</xime.ui.layout.RelativeLayout>

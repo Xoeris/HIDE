@@ -1,0 +1,68 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <AssemblyName>HIDE-Installer</AssemblyName>
+    <RootNamespace>HIDE.Installer</RootNamespace>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <ApplicationIcon>Assets/logo.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <DebugType>embedded</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+    <GenerateAppConfig>false</GenerateAppConfig>
+    <NoWarn>$(NoWarn);CA1416</NoWarn>
+  </PropertyGroup>
+
+  <!-- One installer per OS:  dotnet publish -c Release -r win-x64|linux-x64|linux-arm64|osx-x64|osx-arm64
+       (single file, self-contained; the payload zip stays next to the executable). -->
+  <PropertyGroup Condition="'$(RuntimeIdentifier)' != ''">
+    <SelfContained>true</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <AvaloniaResource Include="Assets\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="12.1.2" />
+    <PackageReference Include="Avalonia.Desktop" Version="12.1.2" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="12.1.2" />
+    <PackageReference Include="Avalonia.Fonts.Inter" Version="12.1.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- The payload (a few hundred MB) must stay out of the single-file bundle; it is laid next to the executable,
+         which is where PayloadStream looks first (AppContext.BaseDirectory + "payload.zip"). -->
+    <Content Include="payload.zip" Condition="Exists('payload.zip')">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+      <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+    </Content>
+  </ItemGroup>
+
+  <!-- Opt-in (dotnet build -p:PackPayload=true): zips the release output of the IDE into payload.zip.
+       PayloadSource is the folder to pack; override it per platform. -->
+  <PropertyGroup>
+    <PayloadSource Condition="'$(PayloadSource)' == ''">$(MSBuildProjectDirectory)\..\..\..\..\outputs\HIDE\release</PayloadSource>
+  </PropertyGroup>
+  <Target Name="PackPayload" BeforeTargets="BeforeBuild" Condition="'$(PackPayload)' == 'true'">
+    <Delete Files="$(MSBuildProjectDirectory)\payload.zip" />
+    <ZipDirectory SourceDirectory="$(PayloadSource)" DestinationFile="$(MSBuildProjectDirectory)\payload.zip" />
+  </Target>
+
+  <!-- SkiaSharp / HarfBuzzSharp ship huge native .pdb files (tens of MB). They are debug-only, never needed at run time, and would otherwise sit next to the installer. -->
+  <Target Name="DropNativeSymbols" AfterTargets="Publish">
+    <ItemGroup>
+      <_NativePdb Include="$(PublishDir)*.pdb" />
+    </ItemGroup>
+    <Delete Files="@(_NativePdb)" />
+  </Target>
+
+</Project>

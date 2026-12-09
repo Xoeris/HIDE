@@ -1,0 +1,265 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xime.ui.layout.RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <xime.ui.layout.ReflectLayout
+        android:id="@+id/sine_home"
+        app:xoerisIsReloadUI="true"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <xime.ui.layout.FlowLayout
+            android:id="@+id/nested_scroll_home"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false">
+
+            <xime.ui.layout.LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <!-- TOP SUBHEADER (APEX Style) -->
+                <xime.ui.menu.SubHeaderMenu
+                    android:id="@+id/homeSubHeader"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@android:color/transparent" />
+
+                <xime.ui.layout.LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingHorizontal="24dp"
+                    android:paddingBottom="100dp">
+
+                    <!-- WORKSPACE STATS CARD (APEX Storage Card Style) -->
+                    <com.google.android.material.card.MaterialCardView
+                        android:layout_width="match_parent"
+                        android:layout_height="160dp"
+                        app:cardCornerRadius="24dp"
+                        app:cardBackgroundColor="@color/storage_card_bg"
+                        app:cardElevation="8dp"
+                        android:layout_marginBottom="32dp">
+
+                        <xime.ui.layout.RelativeLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:padding="24dp">
+
+                            <xime.ui.view.TextView
+                                android:id="@+id/tv_workspace_title"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/active_project"
+                                android:textColor="@color/text_primary"
+                                android:textSize="18sp"
+                                android:textStyle="bold"/>
+
+                            <xime.ui.bar.LinearProgressBar
+                                android:id="@+id/workspace_progress"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_below="@id/tv_workspace_title"
+                                android:layout_marginTop="8dp"
+                                app:xoerisLabel="Workspace Ready"
+                                app:xoerisProgressStyle="style6"
+                                app:xoerisProgressHeight="16dp"
+                                app:xoerisLabelAlignWithIndicator="true"
+                                app:xoerisProgressColor="@color/yellow_primary"
+                                app:xoerisTrackColor="?attr/colorSurfaceVariant"
+                                app:xoerisIndicatorColor="@color/yellow_primary"
+                                app:xoerisMax="100"
+                                app:xoerisProgress="80" />
+
+                            <xime.ui.view.TextView
+                                android:id="@+id/tv_workspace_path"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_alignParentBottom="true"
+                                android:text="/sdcard/HIDEProjects"
+                                android:textColor="@color/text_secondary"
+                                android:textSize="13sp"/>
+
+                        </xime.ui.layout.RelativeLayout>
+                    </com.google.android.material.card.MaterialCardView>
+
+                    <!-- QUICK ACTIONS HEADER -->
+                    <xime.ui.view.TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/quick_actions"
+                        android:textColor="@color/text_primary"
+                        android:textSize="20sp"
+                        android:textStyle="bold"
+                        android:layout_marginBottom="16dp" />
+
+                    <!-- QUICK ACTIONS GRID / CARDS -->
+                    <xime.ui.layout.LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:layout_marginBottom="12dp">
+
+                        <com.google.android.material.card.MaterialCardView
+                            android:id="@+id/cardOpenFolder"
+                            android:layout_width="0dp"
+                            android:layout_height="90dp"
+                            android:layout_weight="1"
+                            android:layout_marginEnd="6dp"
+                            app:cardCornerRadius="18dp"
+                            app:cardBackgroundColor="?attr/colorSurfaceVariant"
+                            app:cardElevation="0dp">
+
+                            <xime.ui.layout.LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:gravity="center"
+                                android:orientation="vertical">
+
+                                <ImageView
+                                    android:layout_width="28dp"
+                                    android:layout_height="28dp"
+                                    android:src="@drawable/ic_files"
+                                    app:tint="@color/yellow_primary"
+                                    android:contentDescription="Open Folder" />
+
+                                <xime.ui.view.TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="6dp"
+                                    android:text="@string/open_folder"
+                                    android:textColor="?attr/colorOnSurface"
+                                    android:textSize="12sp"
+                                    android:textStyle="bold" />
+                            </xime.ui.layout.LinearLayout>
+                        </com.google.android.material.card.MaterialCardView>
+
+                        <com.google.android.material.card.MaterialCardView
+                            android:id="@+id/cardNewFile"
+                            android:layout_width="0dp"
+                            android:layout_height="90dp"
+                            android:layout_weight="1"
+                            android:layout_marginStart="6dp"
+                            app:cardCornerRadius="18dp"
+                            app:cardBackgroundColor="?attr/colorSurfaceVariant"
+                            app:cardElevation="0dp">
+
+                            <xime.ui.layout.LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:gravity="center"
+                                android:orientation="vertical">
+
+                                <ImageView
+                                    android:layout_width="28dp"
+                                    android:layout_height="28dp"
+                                    android:src="@drawable/ic_add"
+                                    app:tint="@color/yellow_primary"
+                                    android:contentDescription="New File" />
+
+                                <xime.ui.view.TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="6dp"
+                                    android:text="@string/new_file"
+                                    android:textColor="?attr/colorOnSurface"
+                                    android:textSize="12sp"
+                                    android:textStyle="bold" />
+                            </xime.ui.layout.LinearLayout>
+                        </com.google.android.material.card.MaterialCardView>
+
+                    </xime.ui.layout.LinearLayout>
+
+                    <!-- ASSISTANT AI PROMPT CARD -->
+                    <com.google.android.material.card.MaterialCardView
+                        android:id="@+id/cardAssistantPrompt"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        app:cardCornerRadius="20dp"
+                        app:cardBackgroundColor="?attr/colorSurfaceVariant"
+                        app:cardElevation="0dp"
+                        android:layout_marginBottom="24dp">
+
+                        <xime.ui.layout.RelativeLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:padding="16dp">
+
+                            <ImageView
+                                android:id="@+id/iv_assistant_sparkle"
+                                android:layout_width="36dp"
+                                android:layout_height="36dp"
+                                android:src="@drawable/ic_assistant"
+                                app:tint="@color/yellow_primary"
+                                android:layout_alignParentStart="true"
+                                android:layout_centerVertical="true"
+                                android:contentDescription="Assistant AI" />
+
+                            <xime.ui.layout.LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_toEndOf="@id/iv_assistant_sparkle"
+                                android:layout_toStartOf="@id/iv_assistant_arrow"
+                                android:layout_marginStart="14dp"
+                                android:orientation="vertical">
+
+                                <xime.ui.view.TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="Ask Assistant AI Agent"
+                                    android:textColor="?attr/colorOnSurface"
+                                    android:textSize="15sp"
+                                    android:textStyle="bold" />
+
+                                <xime.ui.view.TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="2dp"
+                                    android:text="Ollama, GGUF and OpenAI code generation"
+                                    android:textColor="@color/text_secondary"
+                                    android:textSize="12sp" />
+                            </xime.ui.layout.LinearLayout>
+
+                            <ImageView
+                                android:id="@+id/iv_assistant_arrow"
+                                android:layout_width="24dp"
+                                android:layout_height="24dp"
+                                android:src="@drawable/ic_arrow_right"
+                                app:tint="?attr/colorOnSurface"
+                                android:layout_alignParentEnd="true"
+                                android:layout_centerVertical="true"
+                                android:contentDescription="Go to Assistant" />
+                        </xime.ui.layout.RelativeLayout>
+                    </com.google.android.material.card.MaterialCardView>
+
+                    <!-- RECENT FILES HEADER -->
+                    <xime.ui.view.TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/recent_files"
+                        android:textColor="@color/text_primary"
+                        android:textSize="20sp"
+                        android:textStyle="bold"
+                        android:layout_marginBottom="14dp" />
+
+                    <!-- RECENT FILES LIST CONTAINER -->
+                    <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/rvRecentFiles"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:nestedScrollingEnabled="false" />
+
+                </xime.ui.layout.LinearLayout>
+
+            </xime.ui.layout.LinearLayout>
+
+        </xime.ui.layout.FlowLayout>
+
+    </xime.ui.layout.ReflectLayout>
+
+</xime.ui.layout.RelativeLayout>
+

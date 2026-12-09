@@ -1,0 +1,59 @@
+<resources>
+    <string name="app_name">HIDE</string>
+    <string name="workspace">Workspace</string>
+    <string name="explorer">Explorer</string>
+    <string name="editor">Editor</string>
+    <string name="assistant_ai">Assistant AI</string>
+    <string name="terminal">Terminal</string>
+    <string name="settings">Settings</string>
+    <string name="dualarity">Dualarity</string>
+    <string name="git_source_control">Source Control</string>
+    <string name="aurevia_browser">Aurevia Web</string>
+
+    <!-- Workspace Viewport -->
+    <string name="workspace_overview">Workspace Overview</string>
+    <string name="active_project">Active Project</string>
+    <string name="recent_projects">Recent Projects</string>
+    <string name="recent_files">Recent Files</string>
+    <string name="open_folder">Open Folder</string>
+    <string name="new_file">New File</string>
+    <string name="new_folder">New Folder</string>
+    <string name="quick_actions">Quick Actions</string>
+    <string name="workspace_stats">Workspace Statistics</string>
+    <string name="total_files">Files</string>
+    <string name="storage_usage">Storage</string>
+    <string name="calculating">Calculating…</string>
+
+    <!-- Code Editor -->
+    <string name="untitled_document">untitled.txt</string>
+    <string name="action_save">Save</string>
+    <string name="action_close">Close</string>
+    <string name="action_format">Format</string>
+    <string name="action_run">Run</string>
+    <string name="find_and_replace">Find &amp; Replace</string>
+    <string name="editor_empty_prompt">Select or create a file to start editing.</string>
+
+    <!-- Assistant AI Assistant -->
+    <string name="assistant_welcome">Hello! I am Assistant, your HIDE development companion. How can I assist you with your code today?</string>
+    <string name="assistant_hint">Ask Assistant anything about your code, refactoring, or bugs…</string>
+    <string name="effort_level">Effort Level: </string>
+    <string name="ai_model_label">Model</string>
+
+    <!-- Dualarity -->
+    <string name="dualarity_title">Dualarity Document Similarity</string>
+    <string name="dualarity_desc">Compare source documents or text snippets to evaluate similarity, plagiarism and overlaps.</string>
+    <string name="source_text">Source Document</string>
+    <string name="target_text">Reference Document</string>
+    <string name="analyze_similarity">Analyze Similarity</string>
+
+    <!-- Settings -->
+    <string name="editor_settings">Editor Settings</string>
+    <string name="theme_selection">Appearance &amp; Theme</string>
+    <string name="font_size">Font Size</string>
+    <string name="tab_width">Tab Width</string>
+    <string name="word_wrap">Word Wrap</string>
+    <string name="assistant_settings">Assistant AI Provider &amp; Model</string>
+    <string name="about_hide">About HIDE</string>
+    <string name="about_hide_desc">HIDE for Android by Xoeris. High-performance development suite pairing native mobile workflows with agentic AI and unified toolsets.</string>
+    <string name="version_text">Version 1.0.0 (Android Native Build)</string>
+</resources>

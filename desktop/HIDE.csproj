@@ -1,0 +1,231 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <XoerisSingleFileProps>$([MSBuild]::GetPathOfFileAbove('Xoeris.SingleFile.props', '$(MSBuildThisFileDirectory)'))</XoerisSingleFileProps>
+  </PropertyGroup>
+  <Import Project="$(XoerisSingleFileProps)" Condition="'$(XoerisSingleFileProps)' != ''" />
+  <PropertyGroup>
+    <!-- The version comes from the nearest VERSION.md above this project (first line, digits and dots, e.g. 1.01.01),
+         the same file Xalme/tools uses to name its build output. About, Check for Updates and the file properties show it. -->
+    <_VersionFile>$([MSBuild]::GetPathOfFileAbove('VERSION.md', '$(MSBuildProjectDirectory)'))</_VersionFile>
+    <_VersionText Condition="'$(_VersionFile)' != '' AND Exists('$(_VersionFile)')">$([System.Text.RegularExpressions.Regex]::Match($([System.IO.File]::ReadAllText('$(_VersionFile)')), '^\s*(\d+(\.\d+){0,3})').Groups[1].Value)</_VersionText>
+    <Version Condition="'$(_VersionText)' != ''">$(_VersionText)</Version>
+    <Version Condition="'$(_VersionText)' == ''">1.0.0</Version>
+    <_TargetsWindows Condition="'$(RuntimeIdentifier)' != ''">$([System.String]::Copy('$(RuntimeIdentifier)').StartsWith('win'))</_TargetsWindows>
+    <_TargetsWindows Condition="'$(RuntimeIdentifier)' == '' AND '$(OS)' == 'Windows_NT'">true</_TargetsWindows>
+    <AssemblyName>HIDE</AssemblyName>
+    <AssemblyTitle>HIDE</AssemblyTitle>
+    <Product>HIDE</Product>
+    <RootNamespace>HIDE</RootNamespace>
+    <OutputType>WinExe</OutputType>
+    <ApplicationIcon>Assets/HIDE.ico</ApplicationIcon>
+    <TargetFramework>net10.0</TargetFramework>
+    <AllowMissingPrunePackageData>true</AllowMissingPrunePackageData>
+    <Nullable>enable</Nullable>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <DefaultItemExcludes>$(DefaultItemExcludes);LanguageServers\**</DefaultItemExcludes>
+    <!-- LanguageServers\ holds tens of thousands of npm files; keep them out of the SDK's default item globs. -->
+ </PropertyGroup>
+
+  <!-- Small ARM Linux machines (e.g. a Cortex-A55 set-top box with 2 GB): precompiled code so startup does not wait for
+       the JIT on a slow core, no background GC thread, and a GC that returns memory rather than keeping headroom. -->
+  <PropertyGroup Condition="'$(RuntimeIdentifier)' == 'linux-arm64' OR '$(RuntimeIdentifier)' == 'linux-arm'">
+    <PublishReadyToRun>true</PublishReadyToRun>
+    <ServerGarbageCollection>false</ServerGarbageCollection>
+    <ConcurrentGarbageCollection>false</ConcurrentGarbageCollection>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(RuntimeIdentifier)' == 'linux-arm64' OR '$(RuntimeIdentifier)' == 'linux-arm'">
+    <!-- 0-9: how hard the GC compacts to keep the heap small; 5 is a moderate setting for a 2 GB machine. -->
+    <RuntimeHostConfigurationOption Include="System.GC.ConserveMemory" Value="5" />
+  </ItemGroup>
+
+  <!-- Bundled language servers (tools\fetch_language_servers.py): downloaded once per platform into LanguageServers\<rid>\
+       and copied next to the app as LanguageServers\. Set HIDE_SKIP_LANGUAGE_SERVERS=1 to build without them. -->
+  <PropertyGroup>
+    <_LsRid>$(RuntimeIdentifier)</_LsRid>
+    <_LsRid Condition="'$(_LsRid)' == '' AND '$(OS)' == 'Windows_NT'">win-x64</_LsRid>
+    <_LsRid Condition="'$(_LsRid)' == '' AND $([MSBuild]::IsOSPlatform('OSX'))">osx-arm64</_LsRid>
+    <_LsRid Condition="'$(_LsRid)' == ''">linux-x64</_LsRid>
+    <_LsDir>LanguageServers\$(_LsRid)\</_LsDir>
+  </PropertyGroup>
+
+  <Target Name="FetchLanguageServers" BeforeTargets="AssignTargetPaths"
+          Condition="'$(DesignTimeBuild)' != 'true' AND '$(HIDE_SKIP_LANGUAGE_SERVERS)' != '1' AND '$(_TargetsWindows)' == 'true' AND !Exists('$(_LsDir)manifest.json')">
+    <Message Importance="high" Text="Downloading bundled language servers for $(_LsRid) (one time)..." />
+    <Exec Command="python &quot;tools\fetch_language_servers.py&quot; --rid $(_LsRid)" ContinueOnError="true" />
+    <Warning Condition="!Exists('$(_LsDir)manifest.json')" Text="Bundled language servers for $(_LsRid) are missing; the IDE will only use servers installed on the machine. Run: python tools\fetch_language_servers.py --rid $(_LsRid)" />
+  </Target>
+
+  <!-- XCU for Linux packages, cross-compiled from any host: the static musl build runs on every distribution and links
+       with Rust's own rust-lld (Xalme/utilities/.cargo/config.toml), so no Linux toolchain is needed. Built on demand
+       when Rust (rustup, with the musl target) is installed and the binary is missing. -->
+  <PropertyGroup>
+    <_XcuDir>$([System.IO.Path]::GetFullPath('$(MSBuildProjectDirectory)/../../Xalme/utilities'))</_XcuDir>
+    <_XcuTriple Condition="'$(RuntimeIdentifier)' == 'linux-x64'">x86_64-unknown-linux-musl</_XcuTriple>
+    <_XcuTriple Condition="'$(RuntimeIdentifier)' == 'linux-arm64'">aarch64-unknown-linux-musl</_XcuTriple>
+    <_XcuLinuxBin>$(_XcuDir)/target/$(_XcuTriple)/release/xcu</_XcuLinuxBin>
+    <!-- macOS cannot be cross-compiled from Windows/Linux (Apple's SDK only runs on a Mac): the universal binary made by
+         utilities/scripts/build-macos.sh on a Mac is dropped into Xalme/utilities/dist/macos/xcu and packaged from there. -->
+    <_XcuLinuxBin Condition="$(RuntimeIdentifier.StartsWith('osx'))">$(_XcuDir)/dist/macos/xcu</_XcuLinuxBin>
+    <_Cargo Condition="Exists('$(USERPROFILE)/.cargo/bin/cargo.exe')">$(USERPROFILE)/.cargo/bin/cargo.exe</_Cargo>
+    <_Cargo Condition="'$(_Cargo)' == '' AND Exists('$(HOME)/.cargo/bin/cargo')">$(HOME)/.cargo/bin/cargo</_Cargo>
+  </PropertyGroup>
+  <Target Name="BuildXcuLinux" BeforeTargets="BeforeBuild"
+          Condition="'$(DesignTimeBuild)' != 'true' AND '$(_XcuTriple)' != '' AND !Exists('$(_XcuLinuxBin)') AND '$(_Cargo)' != '' AND Exists('$(_XcuDir)/Cargo.toml')">
+    <Exec Command="&quot;$(_Cargo)&quot; build --release -p xcu --target $(_XcuTriple)" WorkingDirectory="$(_XcuDir)" ContinueOnError="true" />
+  </Target>
+  <Target Name="IncludeXcuLinux" BeforeTargets="AssignTargetPaths" DependsOnTargets="BuildXcuLinux" Condition="'$(_XcuTriple)' != '' OR $(RuntimeIdentifier.StartsWith('osx'))">
+    <Warning Condition="!Exists('$(_XcuLinuxBin)') AND '$(_XcuTriple)' != ''" Text="No Linux XCU for $(RuntimeIdentifier): install Rust and run 'rustup target add $(_XcuTriple)' so the build can compile it. This package has no built-in XCU." />
+    <Warning Condition="!Exists('$(_XcuLinuxBin)') AND '$(_XcuTriple)' == ''" Text="No macOS XCU: build it on a Mac with Xalme/utilities/scripts/build-macos.sh and put the resulting xcu at $(_XcuLinuxBin). This package has no built-in XCU." />
+    <ItemGroup Condition="Exists('$(_XcuLinuxBin)')">
+      <Content Include="$(_XcuLinuxBin)">
+        <Link>xcu</Link>
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+        <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+        <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+      </Content>
+    </ItemGroup>
+  </Target>
+
+  <!-- Windows only for now: the LSP client is part of HIDEEditorCore.dll (Win32), so on Linux/macOS the servers could never
+       start and would only add ~1.5 GB to the package. Remove the _TargetsWindows check once a cross-platform client exists. -->
+  <Target Name="IncludeLanguageServers" BeforeTargets="AssignTargetPaths" DependsOnTargets="FetchLanguageServers"
+          Condition="'$(HIDE_SKIP_LANGUAGE_SERVERS)' != '1' AND '$(_TargetsWindows)' == 'true'">
+    <ItemGroup>
+      <!-- node's own npm/corepack, headers and docs are only needed to build the bundle, not to run it. -->
+      <_LsFile Remove="@(_LsFile)" />
+      <_LsFile Include="$(_LsDir)**" Exclude="$(_LsDir)bin\**;$(_LsDir)**\*.d.ts;$(_LsDir)**\*.pyi;$(_LsDir)node\node_modules\**;$(_LsDir)node\include\**;$(_LsDir)node\share\**;$(_LsDir)node\lib\node_modules\**;$(_LsDir)node\*.md;$(_LsDir)node\npm*;$(_LsDir)node\npx*;$(_LsDir)node\corepack*;$(_LsDir)node\bin\npm;$(_LsDir)node\bin\npx;$(_LsDir)node\bin\corepack;$(_LsDir)npm\.installed" />
+      <Content Include="@(_LsFile)">
+        <Link>LanguageServers\%(RecursiveDir)%(Filename)%(Extension)</Link>
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+        <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+        <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+      </Content>
+    </ItemGroup>
+  </Target>
+
+  <ItemGroup>
+    <Folder Include="Models\" />
+    <AvaloniaResource Include="Assets\**" />
+    <AvaloniaResource Include="resources\svgs\**" />
+    <EmbeddedResource Include="Languages\*.json" />
+    <AvaloniaResource Include="resources\images\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- The date this build was made (local time), shown under the version in Settings > About. -->
+    <AssemblyMetadata Include="BuildDate" Value="$([System.DateTime]::Now.ToString('yyyy-MM-dd'))" />
+    <PackageReference Include="Avalonia" Version="12.1.2" />
+    <PackageReference Include="Avalonia.Desktop" Version="12.1.2" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="12.1.2" />
+    <PackageReference Include="Avalonia.Fonts.Inter" Version="12.1.2" />
+    <PackageReference Include="AvaloniaUI.DiagnosticsSupport" Version="2.2.3">
+      <IncludeAssets Condition="'$(Configuration)' != 'Debug'">None</IncludeAssets>
+      <PrivateAssets Condition="'$(Configuration)' != 'Debug'">All</PrivateAssets>
+    </PackageReference>
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+    <PackageReference Include="PdfPig" Version="0.1.9" />
+    <PackageReference Include="Docnet.Core" Version="2.6.0" />
+    <PackageReference Include="Avalonia.Controls.WebView" Version="12.1.0" />
+    <PackageReference Include="LibVLCSharp.Avalonia" Version="3.10.1" />
+    <!-- VLC's Windows libraries (~280 MB for x64, x86 and arm64). Linux uses the distribution's libvlc (apt install vlc)
+         and macOS the one inside VLC.app, so other packages leave them out. -->
+    <PackageReference Include="VideoLAN.LibVLC.Windows" Version="3.0.23.1" Condition="'$(_TargetsWindows)' == 'true'" />
+    <PackageReference Include="LLamaSharp" Version="0.27.0" />
+    <PackageReference Include="LLamaSharp.Backend.Cpu" Version="0.27.0" />
+  </ItemGroup>
+
+  <!-- Native editor engine (C++/Direct2D). Built through VS MSBuild because the dotnet CLI cannot resolve VCTargets.
+       If no VS C++ toolchain is present, the prebuilt core\bin\HIDEEditorCore.dll is shipped instead. -->
+  <Target Name="BuildEditorCore" BeforeTargets="BeforeBuild" Condition="'$(DesignTimeBuild)' != 'true' AND '$(OS)' == 'Windows_NT' AND Exists('core\editor-core\HIDEEditorCore.vcxproj')">
+    <Exec Command="&quot;$(MSBuildProgramFiles32)\Microsoft Visual Studio\Installer\vswhere.exe&quot; -latest -property installationPath" ConsoleToMSBuild="true" StandardOutputImportance="low" IgnoreExitCode="true">
+      <Output TaskParameter="ConsoleOutput" PropertyName="_VsInstallDir" />
+    </Exec>
+    <ItemGroup>
+      <_EditorNative Include="HIDEEditorXesc;HIDEEditorElectric;HIDEEditorLsp;HIDEEditorCore" />
+    </ItemGroup>
+    <PropertyGroup>
+      <_VsMsBuild>$(_VsInstallDir.Trim())\MSBuild\Current\Bin\MSBuild.exe</_VsMsBuild>
+      <_EditorCfg Condition="'$(Configuration)' == 'Release'">Release</_EditorCfg>
+      <_EditorCfg Condition="'$(_EditorCfg)' == ''">Debug</_EditorCfg>
+    </PropertyGroup>
+    <Warning Condition="!Exists('$(_VsMsBuild)')" Text="No Visual Studio C++ workload found - shipping the prebuilt core\bin\HIDEEditor*.dll." />
+    <!-- The native editor is four DLLs: HIDEEditorCore (the code editor) plus HIDEEditorLsp, HIDEEditorElectric and HIDEEditorXesc. -->
+    <Exec Condition="Exists('$(_VsMsBuild)')" ContinueOnError="true" Command="&quot;$(_VsMsBuild)&quot; &quot;core\editor-core\%(_EditorNative.Identity).vcxproj&quot; /t:Build /p:Configuration=$(_EditorCfg) /p:Platform=x64 /v:minimal /nologo" />
+  </Target>
+
+  <ItemGroup>
+    <Content Include="core\bin\HIDEEditor*.dll">
+      <Link>%(Filename)%(Extension)</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+      <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+    </Content>
+    <!-- Fonts must be real files: the native editor (DirectWrite) loads them by path. -->
+    <Content Include="resources/fonts/**">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Content>
+    <!-- Built-in XCU: the native binary next to the IDE so Assistant and the terminal can use it offline (same as the WPF build).
+         Only the build for the target OS is shipped: a Windows xcu.exe in a Linux package cannot run ("Exec format error").
+         target/release holds the build for the machine that compiled it, so it only matches that machine's OS. -->
+    <Content Include="../../Xalme/utilities/target/release/xcu.exe" Condition="Exists('../../Xalme/utilities/target/release/xcu.exe') AND '$(_TargetsWindows)' == 'true'">
+      <Link>xcu.exe</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+      <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+    </Content>
+    <!-- llama-server for GGUF fallback inference on newer architectures -->
+    <Content Include="Binaries\llama-server.exe" Condition="Exists('Binaries\llama-server.exe') AND '$(_TargetsWindows)' == 'true'">
+      <Link>llama-server.exe</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+      <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+    </Content>
+    <!-- Linux/macOS build on its own machine (no RuntimeIdentifier): cargo's native build. Linux packages built with a
+         RuntimeIdentifier get the cross-compiled binary from the IncludeXcuLinux target. -->
+    <Content Include="../../Xalme/utilities/target/release/xcu" Condition="Exists('../../Xalme/utilities/target/release/xcu') AND '$(_TargetsWindows)' != 'true' AND '$(RuntimeIdentifier)' == ''">
+      <Link>xcu</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+      <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+    </Content>
+    <Content Include="Keymaps\*.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Content>
+  </ItemGroup>
+  <!-- SkiaSharp / HarfBuzzSharp ship huge native .pdb files (~100 MB together). They are debug-only and would otherwise be published and packed into every installer. -->
+  <Target Name="DropNativeSymbols" AfterTargets="Publish">
+    <ItemGroup>
+      <_NativePdb Include="$(PublishDir)lib*.pdb" />
+    </ItemGroup>
+    <Delete Files="@(_NativePdb)" />
+  </Target>
+
+  <ItemGroup>
+    <Compile Include="../../shared/ManualDpiSettings.cs" Link="Shared/ManualDpiSettings.cs" />
+  </ItemGroup>
+
+  <!-- The integrated terminal is XCU's view, compiled from the Voltrix sources so both stay identical.
+       Voltrix/hide (the synced copy) finds them one level up; priv-apps/HIDE/desktop two. -->
+  <PropertyGroup>
+    <VoltrixDir Condition="Exists('$(MSBuildProjectDirectory)/../xcu/terminal/TerminalView.cs')">..</VoltrixDir>
+    <VoltrixDir Condition="'$(VoltrixDir)' == ''">../../Voltrix</VoltrixDir>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <Target Name="RequireVoltrix" BeforeTargets="CoreCompile" Condition="!Exists('$(VoltrixDir)/xcu/terminal/TerminalView.cs')">
+    <Error Text="HIDE's terminal is built from the Voltrix sources. Put the Voltrix folder beside the HIDE folder." />
+  </Target>
+  <ItemGroup>
+    <Compile Include="$(VoltrixDir)/xcu/terminal/TerminalView.cs;$(VoltrixDir)/xcu/terminal/TerminalEmulator.cs;$(VoltrixDir)/xcu/terminal/TerminalLinks.cs;$(VoltrixDir)/xcu/terminal/TerminalTheme.cs;$(VoltrixDir)/xcu/terminal/Pty.cs;$(VoltrixDir)/xcu/terminal/Diag.cs" Link="Xcu/%(Filename)%(Extension)" />
+    <Compile Include="$(VoltrixDir)/shared/AccentTheme.cs" Link="Shared/AccentTheme.cs" />
+  </ItemGroup>
+</Project>
+
+
+
+
+
+
+

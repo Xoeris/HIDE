@@ -1,0 +1,486 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="using:HIDE"
+             x:Class="HIDE.Views.IDE.TitleBarView"
+             Height="40">
+  <UserControl.Styles>
+    <!-- VOLTRIX / IDE mode switch (76x24 track, 22x18 white thumb) -->
+    <Style Selector="ToggleButton.voltrixSwitch">
+      <Setter Property="Width" Value="76"/>
+      <Setter Property="Height" Value="24"/>
+      <Setter Property="Padding" Value="0"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="VerticalAlignment" Value="Center"/>
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Border x:Name="VoltrixSwitchTrack" Width="76" Height="24" CornerRadius="6" Background="{DynamicResource T_232528}"
+                  BorderBrush="{DynamicResource T_36393E}" BorderThickness="1" ClipToBounds="True">
+            <Panel IsHitTestVisible="False">
+              <TextBlock x:Name="SwitchTextIde" Text="IDE" Foreground="{DynamicResource T_9DA1A6}" FontSize="11" FontWeight="SemiBold"
+                         HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,10,0" Opacity="1"/>
+              <TextBlock x:Name="SwitchTextVoltrix" Text="VOLTRIX" Foreground="{DynamicResource T_00C896}" FontSize="9.5" FontWeight="Bold"
+                         HorizontalAlignment="Left" VerticalAlignment="Center" Margin="6,0,0,0" Opacity="0"/>
+              <Border x:Name="SwitchThumb" Width="22" Height="18" CornerRadius="4" Background="White"
+                      HorizontalAlignment="Left" VerticalAlignment="Center" Margin="3,0,0,0">
+                <Border.Transitions>
+                  <Transitions><ThicknessTransition Property="Margin" Duration="0:0:0.2"/></Transitions>
+                </Border.Transitions>
+                <Canvas Width="14" Height="10" HorizontalAlignment="Center" VerticalAlignment="Center">
+                  <Path Stroke="{DynamicResource T_121212}" StrokeThickness="1.5" Fill="Transparent"
+                        Data="M 0.5,0.5 L 13.5,0.5 L 13.5,8.5 L 2.5,8.5 L 2.5,9.5 L 0.5,9.5 Z"/>
+                  <Rectangle Width="2" Height="2" Fill="{DynamicResource T_121212}" Canvas.Left="4" Canvas.Top="3.5">
+                    <Rectangle.RenderTransform><RotateTransform Angle="45"/></Rectangle.RenderTransform>
+                  </Rectangle>
+                  <Rectangle Width="2" Height="2" Fill="{DynamicResource T_121212}" Canvas.Left="8" Canvas.Top="3.5">
+                    <Rectangle.RenderTransform><RotateTransform Angle="45"/></Rectangle.RenderTransform>
+                  </Rectangle>
+                </Canvas>
+              </Border>
+            </Panel>
+          </Border>
+        </ControlTemplate>
+      </Setter>
+    </Style>
+    <Style Selector="ToggleButton.voltrixSwitch:checked /template/ Border#SwitchThumb">
+      <Setter Property="Margin" Value="51,0,0,0"/>
+    </Style>
+    <Style Selector="ToggleButton.voltrixSwitch:checked /template/ TextBlock#SwitchTextIde">
+      <Setter Property="Opacity" Value="0"/>
+    </Style>
+    <Style Selector="ToggleButton.voltrixSwitch:checked /template/ TextBlock#SwitchTextVoltrix">
+      <Setter Property="Opacity" Value="1"/>
+    </Style>
+    <!-- Track colours: idle grey, VOLTRIX green when on; brighter border and label on hover (as in the WPF switch). -->
+    <Style Selector="ToggleButton.voltrixSwitch:pointerover /template/ Border#VoltrixSwitchTrack">
+      <Setter Property="BorderBrush"  Value="{DynamicResource T_6B7280}"/>
+    </Style>
+    <Style Selector="ToggleButton.voltrixSwitch:pointerover /template/ TextBlock#SwitchTextIde">
+      <Setter Property="Foreground" Value="{DynamicResource T_FFFFFF}"/>
+    </Style>
+    <Style Selector="ToggleButton.voltrixSwitch:checked /template/ Border#VoltrixSwitchTrack">
+      <Setter Property="Background"  Value="{DynamicResource T_142921}"/>
+      <Setter Property="BorderBrush"  Value="{DynamicResource T_1F4A3B}"/>
+    </Style>
+    <Style Selector="ToggleButton.voltrixSwitch:checked:pointerover /template/ Border#VoltrixSwitchTrack">
+      <Setter Property="BorderBrush"  Value="{DynamicResource T_00C896}"/>
+    </Style>
+    <Style Selector="ToggleButton.voltrixSwitch:checked:pointerover /template/ TextBlock#SwitchTextVoltrix">
+      <Setter Property="Foreground"  Value="{DynamicResource T_4EEDB9}"/>
+    </Style>
+  </UserControl.Styles>
+
+  <Border Background="{DynamicResource ThemeHeaderBackgroundBrush}" BorderBrush="{DynamicResource ThemeBorderBrush}" BorderThickness="0,0,0,1">
+    <Grid x:Name="NormalTitleBarGrid" ColumnDefinitions="Auto,Auto,*,Auto,Auto">
+      <StackPanel x:Name="TitleBarLogoStack" Grid.Column="0" Orientation="Horizontal" Margin="10,0" VerticalAlignment="Stretch">
+        <local:SvgIcon x:Name="TitleBarLogoIcon" Source="avares://HIDE/resources/svgs/xoeris_hide.svg" Height="17" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+      </StackPanel>
+
+      <Menu x:Name="TitleBarMenuRoot" Grid.Column="1" Background="Transparent" VerticalAlignment="Center">
+        <MenuItem x:Name="MenuFileItem" Header="File">
+          <MenuItem Header="New Text File" InputGesture="Ctrl+N"/>
+          <MenuItem><MenuItem.Header><Grid ColumnDefinitions="*,Auto" MinWidth="220"><TextBlock Text="New File..."/><TextBlock Grid.Column="1" Margin="24,0,0,0" Opacity="0.6" Text="Ctrl+Alt+Win+N"/></Grid></MenuItem.Header></MenuItem>
+          <MenuItem Header="New Window" InputGesture="Ctrl+Shift+N"/>
+          <MenuItem Header="New Window with Profile">
+            <MenuItem Header="Default" IsEnabled="False"/>
+          </MenuItem>
+          <Separator/>
+          <MenuItem x:Name="FileOpenFileItem" Header="Open File..." InputGesture="Ctrl+O"/>
+          <MenuItem x:Name="FileOpenFolderItem"><MenuItem.Header><Grid ColumnDefinitions="*,Auto" MinWidth="220"><TextBlock Text="Open Folder..."/><TextBlock Grid.Column="1" Margin="24,0,0,0" Opacity="0.6" Text="Ctrl+K Ctrl+O"/></Grid></MenuItem.Header></MenuItem>
+          <MenuItem Header="Open Workspace from File..."/>
+          <MenuItem x:Name="OpenRecentMenu" Header="Open Recent">
+            <MenuItem Header="No recent folders" IsEnabled="False"/>
+          </MenuItem>
+          <Separator/>
+          <MenuItem Header="Add Folder to Workspace..."/>
+          <MenuItem Header="Save Workspace As..."/>
+          <MenuItem Header="Save Workspace As Copy..."/>
+          <MenuItem Header="Duplicate Workspace"/>
+          <Separator/>
+          <MenuItem x:Name="FileSaveItem" Header="Save" InputGesture="Ctrl+S"/>
+          <MenuItem Header="Save As..." InputGesture="Ctrl+Shift+S"/>
+          <MenuItem x:Name="FileSaveAllItem"><MenuItem.Header><Grid ColumnDefinitions="*,Auto" MinWidth="220"><TextBlock Text="Save All"/><TextBlock Grid.Column="1" Margin="24,0,0,0" Opacity="0.6" Text="Ctrl+K S"/></Grid></MenuItem.Header></MenuItem>
+          <Separator/>
+          <MenuItem Header="Share">
+            <MenuItem Header="Copy Link" IsEnabled="False"/>
+          </MenuItem>
+          <Separator/>
+          <MenuItem x:Name="AutoSaveMenuItem" Header="Auto Save" ToggleType="CheckBox"/>
+          <MenuItem Header="Preferences">
+            <MenuItem x:Name="FileSettingsItem"><MenuItem.Header><Grid ColumnDefinitions="*,Auto" MinWidth="220"><TextBlock Text="Settings"/><TextBlock Grid.Column="1" Margin="24,0,0,0" Opacity="0.6" Text="Ctrl+,"/></Grid></MenuItem.Header></MenuItem>
+            <MenuItem><MenuItem.Header><Grid ColumnDefinitions="*,Auto" MinWidth="220"><TextBlock Text="Keyboard Shortcuts"/><TextBlock Grid.Column="1" Margin="24,0,0,0" Opacity="0.6" Text="Ctrl+K Ctrl+S"/></Grid></MenuItem.Header></MenuItem>
+          </MenuItem>
+          <Separator/>
+          <MenuItem Header="Revert File"/>
+          <MenuItem Header="Close Editor" InputGesture="Ctrl+F4"/>
+          <MenuItem Header="Close Window" InputGesture="Alt+F4"/>
+          <Separator/>
+          <MenuItem Header="Exit" InputGesture="Ctrl+Shift+Q"/>
+        </MenuItem>
+        <MenuItem x:Name="MenuEditItem" Header="Edit">
+          <MenuItem Header="Undo" InputGesture="Ctrl+Z"/>
+          <MenuItem Header="Redo" InputGesture="Ctrl+Y"/>
+          <Separator/>
+          <MenuItem Header="Cut" InputGesture="Ctrl+X"/>
+          <MenuItem Header="Copy" InputGesture="Ctrl+C"/>
+          <MenuItem Header="Paste" InputGesture="Ctrl+V"/>
+          <Separator/>
+          <MenuItem Header="Find" InputGesture="Ctrl+F"/>
+          <MenuItem Header="Replace" InputGesture="Ctrl+H"/>
+          <Separator/>
+          <MenuItem Header="Find in Files" InputGesture="Ctrl+Shift+F"/>
+          <MenuItem Header="Replace in Files" InputGesture="Ctrl+Shift+H"/>
+          <Separator/>
+          <MenuItem><MenuItem.Header><Grid ColumnDefinitions="*,Auto" MinWidth="220"><TextBlock Text="Toggle Line Comment"/><TextBlock Grid.Column="1" Margin="24,0,0,0" Opacity="0.6" Text="Ctrl+/"/></Grid></MenuItem.Header></MenuItem>
+          <MenuItem Header="Toggle Block Comment" InputGesture="Shift+Alt+A"/>
+          <MenuItem Header="Emmet: Expand Abbreviation" InputGesture="Tab"/>
+          <Separator/>
+          <MenuItem Header="Selection">
+            <MenuItem Header="Select All" InputGesture="Ctrl+A"/>
+            <MenuItem Header="Expand Selection" InputGesture="Shift+Alt+Right"/>
+            <MenuItem Header="Shrink Selection" InputGesture="Shift+Alt+Left"/>
+            <Separator/>
+            <MenuItem Header="Copy Line Up" InputGesture="Shift+Alt+Up"/>
+            <MenuItem Header="Copy Line Down" InputGesture="Shift+Alt+Down"/>
+            <MenuItem Header="Move Line Up" InputGesture="Alt+Up"/>
+            <MenuItem Header="Move Line Down" InputGesture="Alt+Down"/>
+            <MenuItem Header="Duplicate Selection"/>
+            <Separator/>
+            <MenuItem Header="Add Cursor Above" InputGesture="Ctrl+Alt+Up"/>
+            <MenuItem Header="Add Cursor Below" InputGesture="Ctrl+Alt+Down"/>
+            <MenuItem Header="Add Cursors to Line Ends" InputGesture="Shift+Alt+I"/>
+            <MenuItem Header="Add Next Occurrence" InputGesture="Ctrl+D"/>
+            <MenuItem Header="Add Previous Occurrence"/>
+            <MenuItem Header="Select All Occurrences" InputGesture="Ctrl+Shift+L"/>
+            <Separator/>
+            <MenuItem Header="Switch to Ctrl+Click for Multi-Cursor"/>
+            <MenuItem Header="Column Selection Mode"/>
+          </MenuItem>
+          <MenuItem Header="Go">
+            <MenuItem Header="Back" InputGesture="Alt+Left"/>
+            <MenuItem Header="Forward" InputGesture="Alt+Right"/>
+            <MenuItem><MenuItem.Header><Grid ColumnDefinitions="*,Auto" MinWidth="220"><TextBlock Text="Last Edit Location"/><TextBlock Grid.Column="1" Margin="24,0,0,0" Opacity="0.6" Text="Ctrl+K Ctrl+Q"/></Grid></MenuItem.Header></MenuItem>
+            <Separator/>
+            <MenuItem Header="Switch Editor">
+              <MenuItem Header="Next Editor" InputGesture="Ctrl+Tab"/>
+            </MenuItem>
+            <MenuItem Header="Switch Group">
+              <MenuItem><MenuItem.Header><Grid ColumnDefinitions="*,Auto" MinWidth="220"><TextBlock Text="Next Group"/><TextBlock Grid.Column="1" Margin="24,0,0,0" Opacity="0.6" Text="Ctrl+K Ctrl+Right"/></Grid></MenuItem.Header></MenuItem>
+            </MenuItem>
+            <Separator/>
+            <MenuItem Header="Go to File..." InputGesture="Ctrl+P"/>
+            <MenuItem Header="Go to Symbol in Workspace..." InputGesture="Ctrl+T"/>
+            <Separator/>
+            <MenuItem Header="Go to Symbol in Editor..." InputGesture="Ctrl+Shift+O"/>
+            <MenuItem Header="Go to Definition" InputGesture="F12"/>
+            <MenuItem Header="Go to Declaration"/>
+            <MenuItem Header="Go to Type Definition"/>
+            <MenuItem Header="Go to Implementations" InputGesture="Ctrl+F12"/>
+            <MenuItem Header="Go to References" InputGesture="Shift+F12"/>
+            <Separator/>
+            <MenuItem Header="Go to Line/Column..." InputGesture="Ctrl+G"/>
+            <MenuItem><MenuItem.Header><Grid ColumnDefinitions="*,Auto" MinWidth="220"><TextBlock Text="Go to Bracket"/><TextBlock Grid.Column="1" Margin="24,0,0,0" Opacity="0.6" Text="Ctrl+Shift+\"/></Grid></MenuItem.Header></MenuItem>
+            <Separator/>
+            <MenuItem Header="Next Problem" InputGesture="F8"/>
+            <MenuItem Header="Previous Problem" InputGesture="Shift+F8"/>
+            <Separator/>
+            <MenuItem Header="Next Change" InputGesture="Alt+F3"/>
+            <MenuItem Header="Previous Change" InputGesture="Shift+Alt+F3"/>
+          </MenuItem>
+          <Separator/>
+          <MenuItem Header="Delete"/>
+          <MenuItem Header="Search In Selection"/>
+          <MenuItem Header="Find Usages"/>
+          <MenuItem Header="Toggle Case"/>
+          <MenuItem Header="Join Lines"/>
+          <MenuItem Header="Fill Paragraph"/>
+          <MenuItem Header="Sort Lines"/>
+          <MenuItem Header="Reverse Lines"/>
+          <MenuItem Header="Transpose"/>
+          <MenuItem Header="Indent Selection"/>
+          <MenuItem Header="Unindent Line or Selection"/>
+          <MenuItem Header="Convert Indents"/>
+          <MenuItem Header="Macros">
+            <MenuItem Header="Record / Stop"/>
+            <MenuItem Header="Playback"/>
+            <MenuItem Header="Load from Disk"/>
+          </MenuItem>
+          <MenuItem Header="Bookmarks">
+            <MenuItem Header="Toggle Bookmark"/>
+            <MenuItem Header="Next Bookmark"/>
+            <MenuItem Header="Previous Bookmark"/>
+          </MenuItem>
+          <MenuItem Header="Encode XML/HTML Special Characters">
+            <MenuItem Header="Encode XML"/>
+            <MenuItem Header="Encode HTML"/>
+            <MenuItem Header="Decode HTML"/>
+          </MenuItem>
+          <Separator/>
+          <MenuItem Header="Code">
+            <MenuItem Header="Override Methods..."/>
+            <MenuItem Header="Implement Methods..."/>
+            <MenuItem Header="Delegate Methods..."/>
+            <MenuItem Header="Generate..."/>
+            <MenuItem Header="Code Completion"/>
+            <Separator/>
+            <MenuItem Header="Inspect Code..."/>
+            <MenuItem Header="Code Cleanup..."/>
+            <MenuItem Header="Analyze Code"/>
+            <MenuItem Header="Analyze Stack Trace or Thread Dump..."/>
+            <Separator/>
+            <MenuItem Header="Insert Live Template..."/>
+            <MenuItem Header="Save as Live Template..."/>
+            <MenuItem Header="Surround With..."/>
+            <MenuItem Header="Unwrap/Remove..."/>
+            <MenuItem Header="Folding">
+              <MenuItem Header="Toggle Fold"/>
+              <MenuItem Header="Fold"/>
+              <MenuItem Header="Unfold"/>
+              <Separator/>
+              <MenuItem Header="Fold All"/>
+              <MenuItem Header="Unfold All"/>
+              <Separator/>
+              <MenuItem Header="Fold Level 1"/>
+              <MenuItem Header="Fold Level 2"/>
+              <MenuItem Header="Fold Level 3"/>
+            </MenuItem>
+            <Separator/>
+            <MenuItem Header="Reformat Code"/>
+            <MenuItem Header="Reformat File..."/>
+            <MenuItem Header="Auto-Indent Lines"/>
+            <MenuItem Header="Optimize Imports"/>
+            <MenuItem Header="Rearrange Code"/>
+            <Separator/>
+            <MenuItem Header="Update Copyright..."/>
+          </MenuItem>
+          <MenuItem Header="Refactor">
+            <MenuItem Header="Refactor This..."/>
+            <MenuItem Header="Rename..." InputGesture="F2"/>
+            <MenuItem Header="Rename File..."/>
+            <MenuItem Header="Change Signature..."/>
+            <Separator/>
+            <MenuItem Header="Extract/Introduce"/>
+            <MenuItem Header="Inline"/>
+            <MenuItem Header="Find and Replace Code Duplicates..."/>
+            <Separator/>
+            <MenuItem Header="Move..."/>
+            <MenuItem Header="Copy..."/>
+            <MenuItem Header="Safe Delete..."/>
+            <Separator/>
+            <MenuItem Header="Pull Members Up..."/>
+            <MenuItem Header="Push Members Down..."/>
+            <Separator/>
+            <MenuItem Header="Type Migration..."/>
+            <MenuItem Header="Make Static..."/>
+            <MenuItem Header="Convert To Instance Method..."/>
+            <MenuItem Header="Use Interface Where Possible..."/>
+            <MenuItem Header="Replace Inheritance with Delegation..."/>
+            <MenuItem Header="Encapsulate Fields..."/>
+            <MenuItem Header="Migrate Packages and Classes"/>
+            <Separator/>
+            <MenuItem Header="Invert Boolean..."/>
+            <MenuItem Header="Internationalize..."/>
+            <MenuItem Header="Modularize..."/>
+            <MenuItem Header="Remove Unused Resources..."/>
+          </MenuItem>
+        </MenuItem>
+        <MenuItem x:Name="MenuViewItem" Header="View">
+          <MenuItem Header="Command Palette..." InputGesture="Ctrl+Shift+P"/>
+          <MenuItem Header="Open View..."/>
+          <Separator/>
+          <MenuItem Header="Appearance">
+            <MenuItem x:Name="FullScreenMenuItem" Header="Full Screen" InputGesture="F11" ToggleType="CheckBox"/>
+            <MenuItem x:Name="ZenModeMenuItem" ToggleType="CheckBox"><MenuItem.Header><Grid ColumnDefinitions="*,Auto" MinWidth="220"><TextBlock Text="Zen Mode"/><TextBlock Grid.Column="1" Margin="24,0,0,0" Opacity="0.6" Text="Ctrl+K Z"/></Grid></MenuItem.Header></MenuItem>
+            <Separator/>
+            <MenuItem><MenuItem.Header><Grid ColumnDefinitions="*,Auto" MinWidth="220"><TextBlock Text="Zoom In"/><TextBlock Grid.Column="1" Margin="24,0,0,0" Opacity="0.6" Text="Ctrl+="/></Grid></MenuItem.Header></MenuItem>
+            <MenuItem><MenuItem.Header><Grid ColumnDefinitions="*,Auto" MinWidth="220"><TextBlock Text="Zoom Out"/><TextBlock Grid.Column="1" Margin="24,0,0,0" Opacity="0.6" Text="Ctrl+-"/></Grid></MenuItem.Header></MenuItem>
+            <MenuItem><MenuItem.Header><Grid ColumnDefinitions="*,Auto" MinWidth="220"><TextBlock Text="Reset Zoom"/><TextBlock Grid.Column="1" Margin="24,0,0,0" Opacity="0.6" Text="Ctrl+NumPad0"/></Grid></MenuItem.Header></MenuItem>
+            <Separator/>
+            <MenuItem Header="Toggle Sidebar" InputGesture="Ctrl+B"/>
+          </MenuItem>
+          <MenuItem Header="Editor Layout"/>
+          <MenuItem Header="Tool Windows"/>
+          <Separator/>
+          <MenuItem Header="Explorer" InputGesture="Ctrl+Shift+E"/>
+          <MenuItem Header="Search" InputGesture="Ctrl+Shift+F"/>
+          <MenuItem Header="Source Control" InputGesture="Ctrl+Shift+G"/>
+          <MenuItem Header="Run" InputGesture="Ctrl+Shift+D"/>
+          <MenuItem Header="Extensions" InputGesture="Ctrl+Shift+X"/>
+          <Separator/>
+          <MenuItem Header="Problems" InputGesture="Ctrl+Shift+M"/>
+          <MenuItem Header="Output" InputGesture="Ctrl+Shift+U"/>
+          <MenuItem Header="Debug Console" InputGesture="Ctrl+Shift+Y"/>
+          <MenuItem><MenuItem.Header><Grid ColumnDefinitions="*,Auto" MinWidth="220"><TextBlock Text="Terminal"/><TextBlock Grid.Column="1" Margin="24,0,0,0" Opacity="0.6" Text="Ctrl+`"/></Grid></MenuItem.Header></MenuItem>
+          <Separator/>
+          <MenuItem Header="Quick Definition" InputGesture="Alt+F12"/>
+          <MenuItem Header="Show Siblings"/>
+          <MenuItem Header="Quick Type Definition"/>
+          <MenuItem Header="Quick Documentation" InputGesture="Ctrl+Q"/>
+          <MenuItem Header="Parameter Info" InputGesture="Ctrl+Shift+Space"/>
+          <MenuItem Header="Type Info"/>
+          <MenuItem><MenuItem.Header><Grid ColumnDefinitions="*,Auto" MinWidth="220"><TextBlock Text="Context Info"/><TextBlock Grid.Column="1" Margin="24,0,0,0" Opacity="0.6" Text="Ctrl+K Ctrl+I"/></Grid></MenuItem.Header></MenuItem>
+          <Separator/>
+          <MenuItem Header="Jump to Source"/>
+          <MenuItem Header="Recent Locations"/>
+          <MenuItem Header="Recent Files" InputGesture="Ctrl+E"/>
+          <MenuItem Header="Recently Changed Files"/>
+          <MenuItem Header="Recent Changes" InputGesture="Alt+Shift+C"/>
+          <Separator/>
+          <MenuItem Header="Compare With..."/>
+          <MenuItem Header="Compare with Clipboard"/>
+          <Separator/>
+          <MenuItem x:Name="WordWrapMenuItem" Header="Word Wrap" InputGesture="Alt+Z" ToggleType="CheckBox"/>
+          <MenuItem Header="Active Editor"/>
+          <Separator/>
+          <MenuItem><MenuItem.Header><Grid ColumnDefinitions="*,Auto" MinWidth="220"><TextBlock Text="Increase Font Size in All Editors"/><TextBlock Grid.Column="1" Margin="24,0,0,0" Opacity="0.6" Text="Alt+Shift+."/></Grid></MenuItem.Header></MenuItem>
+          <MenuItem><MenuItem.Header><Grid ColumnDefinitions="*,Auto" MinWidth="220"><TextBlock Text="Decrease Font Size in All Editors"/><TextBlock Grid.Column="1" Margin="24,0,0,0" Opacity="0.6" Text="Alt+Shift+,"/></Grid></MenuItem.Header></MenuItem>
+          <MenuItem Header="Reset Font Size in All Editors"/>
+          <MenuItem Header="Bidi Text Base Direction"/>
+        </MenuItem>
+        <MenuItem x:Name="VoltrixMenuBtn" Padding="4,0" ToolTip.Tip="Toggle VOLTRIX Mode (Ctrl+Alt+\)">
+          <MenuItem.Header><ToggleButton x:Name="VoltrixToggle" Classes="voltrixSwitch" IsChecked="False"/></MenuItem.Header>
+        </MenuItem>
+        <MenuItem x:Name="MenuToolsItem" Header="Tools">
+          <MenuItem x:Name="MenuAureviaItem" Header="Aurevia">
+            <MenuItem Header="New Tab" InputGesture="Ctrl+T"/>
+            <MenuItem Header="New Incognito Tab" InputGesture="Ctrl+Shift+N"/>
+            <Separator/>
+            <MenuItem Header="New Tab Group..."/>
+            <MenuItem Header="Group All Aurevia Tabs"/>
+            <MenuItem Header="Ungroup Aurevia Tabs"/>
+            <Separator/>
+            <MenuItem Header="Browser Settings..."/>
+          </MenuItem>
+          <MenuItem Header="Dualarity"/>
+          <MenuItem x:Name="MenuMedialuxItem" Header="Medialux">
+            <MenuItem Header="Open Image..."/>
+            <MenuItem Header="Open Video..."/>
+            <Separator/>
+            <MenuItem><MenuItem.Header><Grid ColumnDefinitions="*,Auto" MinWidth="220"><TextBlock Text="Zoom In"/><TextBlock Grid.Column="1" Margin="24,0,0,0" Opacity="0.6" Text="Ctrl+="/></Grid></MenuItem.Header></MenuItem>
+            <MenuItem><MenuItem.Header><Grid ColumnDefinitions="*,Auto" MinWidth="220"><TextBlock Text="Zoom Out"/><TextBlock Grid.Column="1" Margin="24,0,0,0" Opacity="0.6" Text="Ctrl+-"/></Grid></MenuItem.Header></MenuItem>
+            <MenuItem Header="Fit to Window"/>
+            <MenuItem Header="Actual Size"/>
+            <Separator/>
+            <MenuItem Header="Rotate Left"/>
+            <MenuItem Header="Rotate Right"/>
+            <MenuItem Header="Flip Horizontal"/>
+            <MenuItem Header="Flip Vertical"/>
+            <MenuItem Header="Crop..."/>
+            <Separator/>
+            <MenuItem Header="Trim..."/>
+            <MenuItem Header="Extract Frame..."/>
+            <Separator/>
+            <MenuItem Header="Export As..."/>
+          </MenuItem>
+          <MenuItem x:Name="MenuArchiverItem" Header="XoArx">
+            <MenuItem Header="Archive Viewer"/>
+            <Separator/>
+            <MenuItem Header="Open Archive..."/>
+            <Separator/>
+            <MenuItem Header="Extract All"/>
+            <MenuItem Header="Extract Selected"/>
+            <MenuItem Header="View Selected"/>
+            <Separator/>
+            <MenuItem Header="Refresh"/>
+          </MenuItem>
+          <Separator/>
+          <MenuItem x:Name="MenuTerminalItem" Header="Terminal">
+            <MenuItem><MenuItem.Header><Grid ColumnDefinitions="*,Auto" MinWidth="220"><TextBlock Text="New Terminal"/><TextBlock Grid.Column="1" Margin="24,0,0,0" Opacity="0.6" Text="Ctrl+Shift+`"/></Grid></MenuItem.Header></MenuItem>
+            <MenuItem Header="Split Terminal" InputGesture="Ctrl+Shift+5"/>
+            <Separator/>
+            <MenuItem Header="Run Task..."/>
+            <MenuItem Header="Run Build Task..." InputGesture="Ctrl+Shift+B"/>
+            <MenuItem Header="Run Active File"/>
+            <MenuItem Header="Run Selected Text"/>
+            <Separator/>
+            <MenuItem Header="Show Running Tasks..."/>
+            <MenuItem Header="Restart Running Task..."/>
+            <MenuItem Header="Terminate Task..."/>
+            <Separator/>
+            <MenuItem Header="Configure Tasks..."/>
+            <MenuItem Header="Configure Default Build Task..."/>
+          </MenuItem>
+          <Separator/>
+          <MenuItem x:Name="ViewResourcesItem" Header="Resource Explorer"/>
+        </MenuItem>
+        <MenuItem x:Name="MenuHelpItemMain" Header="Help">
+          <MenuItem Header="Welcome"/>
+          <MenuItem Header="About"/>
+        </MenuItem>
+      </Menu>
+
+      <!-- Drag region -->
+      <Border Grid.Column="2" Background="Transparent" WindowDecorationProperties.ElementRole="TitleBar"/>
+
+      <TextBlock x:Name="TitleBarSettingsLabel" Grid.Column="0" Grid.ColumnSpan="5" Text="Settings" IsVisible="False" Opacity="0"
+                 IsHitTestVisible="False" HorizontalAlignment="Center" VerticalAlignment="Center" TextAlignment="Center"
+                 Foreground="{DynamicResource T_E0E0E8}" FontSize="13" FontWeight="SemiBold"/>
+
+      <StackPanel x:Name="TitleBarToggleStack" Grid.Column="3" Orientation="Horizontal" Spacing="2" VerticalAlignment="Center">
+        <Button x:Name="CommandPaletteBtn" Classes="titleToggle" Width="28" Height="28" Padding="0" VerticalAlignment="Center" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" ToolTip.Tip="Search (Ctrl+P)">
+          <local:SvgIcon Source="avares://HIDE/resources/svgs/xoeris_search.svg" Width="14" Height="14"/>
+        </Button>
+        <Button x:Name="SidebarToggleBtn" Classes="titleToggle" Width="28" Height="28" Padding="0" VerticalAlignment="Center" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" ToolTip.Tip="Toggle Left Sidebar">
+          <Panel Width="14" Height="14">
+            <local:SvgIcon x:Name="SidebarToggleBtnOff" Source="avares://HIDE/resources/svgs/xoeris_panel_left.svg" IsVisible="True"/>
+            <local:SvgIcon x:Name="SidebarToggleBtnOn" Source="avares://HIDE/resources/svgs/xoeris_panel_left_filled.svg" IsVisible="False"/>
+          </Panel>
+        </Button>
+        <Button x:Name="TerminalToggleBtn" Classes="titleToggle" Width="28" Height="28" Padding="0" VerticalAlignment="Center" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" ToolTip.Tip="Toggle Panel">
+          <Panel Width="14" Height="14">
+            <local:SvgIcon x:Name="TerminalToggleBtnOff" Source="avares://HIDE/resources/svgs/xoeris_panel_bottom.svg" IsVisible="True"/>
+            <local:SvgIcon x:Name="TerminalToggleBtnOn" Source="avares://HIDE/resources/svgs/xoeris_panel_bottom_filled.svg" IsVisible="False"/>
+          </Panel>
+        </Button>
+        <Button x:Name="RightSidebarToggleBtn" Classes="titleToggle" Width="28" Height="28" Padding="0" VerticalAlignment="Center" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" ToolTip.Tip="Toggle Right Sidebar" Tag="Active">
+          <Panel Width="14" Height="14">
+            <local:SvgIcon x:Name="RightSidebarToggleBtnOff" Source="avares://HIDE/resources/svgs/xoeris_panel_right.svg" IsVisible="False"/>
+            <local:SvgIcon x:Name="RightSidebarToggleBtnOn" Source="avares://HIDE/resources/svgs/xoeris_panel_right_filled.svg" IsVisible="True"/>
+          </Panel>
+        </Button>
+        <Button x:Name="TitleSettingsBtn" Classes="titleToggle" Width="28" Height="28" Padding="0" VerticalAlignment="Center" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" ToolTip.Tip="Settings (Ctrl+,)">
+          <local:SvgIcon Source="avares://HIDE/resources/svgs/xoeris_settings.svg" Width="14" Height="14"/>
+        </Button>
+        <ToggleButton x:Name="AccountToggleBtn" Classes="titleToggle" Width="28" Height="28" Padding="0" VerticalAlignment="Center" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" ToolTip.Tip="Account" Margin="2,0,4,0">
+          <Border Width="22" Height="22" CornerRadius="11" Background="#FFC94A"
+                  HorizontalAlignment="Center" VerticalAlignment="Center">
+            <TextBlock x:Name="TitleBarAvatarInitial" Text="?" FontSize="11" FontWeight="Bold" Foreground="#1B1B22"
+                       HorizontalAlignment="Center" VerticalAlignment="Center"/>
+          </Border>
+        </ToggleButton>
+        <Popup x:Name="AccountPopup" PlacementTarget="{Binding #AccountToggleBtn}" Placement="Bottom" HorizontalOffset="-28"
+               IsLightDismissEnabled="True" IsOpen="{Binding IsChecked, ElementName=AccountToggleBtn, Mode=TwoWay}">
+          <Border Background="{DynamicResource DialogPanelBrush}" BorderBrush="{DynamicResource DialogBorderBrush}" BorderThickness="1"
+                  CornerRadius="6" Padding="14,12" Width="260" Margin="0,4,0,0" BoxShadow="0 3 12 0 #73000000">
+            <StackPanel>
+              <Grid ColumnDefinitions="Auto,*" Margin="0,0,0,10">
+                <Border Grid.Column="0" Width="36" Height="36" CornerRadius="18" Background="{DynamicResource AccentYellowBrush}" VerticalAlignment="Center">
+                  <TextBlock x:Name="PopupAvatarInitial" Text="?" FontSize="16" FontWeight="Bold" Foreground="{DynamicResource T_141418}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                </Border>
+                <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="10,0,0,0">
+                  <TextBlock x:Name="PopupDisplayName" Text="Guest" FontWeight="SemiBold" FontSize="13" Foreground="{DynamicResource DialogTextBrush}" TextTrimming="CharacterEllipsis"/>
+                  <Border Background="{DynamicResource T_252838}" CornerRadius="3" Padding="5,1" HorizontalAlignment="Left" Margin="0,3,0,0">
+                    <TextBlock x:Name="PopupPlanTier" Text="Free" FontSize="10" Foreground="{DynamicResource AccentYellowBrush}" FontWeight="Medium"/>
+                  </Border>
+                </StackPanel>
+              </Grid>
+              <Button Content="Upgrade Plan" Classes="accentFlat" Height="28" FontWeight="SemiBold" FontSize="12" Margin="0,0,0,8"/>
+              <Rectangle Height="1" Fill="{DynamicResource DialogBorderBrush}" Margin="0,2,0,6"/>
+              <Button Content="Settings" Classes="popupItem"/>
+              <Button Content="Manage Account" Classes="popupItem"/>
+              <Button Content="Theme" Classes="popupItem"/>
+              <Button Content="Check for Updates" Classes="popupItem"/>
+              <Button Content="Help Document" Classes="popupItem"/>
+              <Button Content="Contact Us" Classes="popupItem"/>
+              <Button Content="Report Issue" Classes="popupItem"/>
+              <Rectangle Height="1" Fill="{DynamicResource DialogBorderBrush}" Margin="0,6,0,6"/>
+              <Button x:Name="AuthActionButton" Content="Sign In" Height="26" FontSize="12" Margin="0,2,0,0" Classes="accentFlat"/>
+            </StackPanel>
+          </Border>
+        </Popup>
+      </StackPanel>
+
+      <!-- Reserved for the drawn caption buttons (min / max / close) from App.axaml -->
+      <Border x:Name="CaptionButtonsSpace" Grid.Column="4" Width="142" Background="Transparent" WindowDecorationProperties.ElementRole="TitleBar"/>
+    </Grid>
+  </Border>
+</UserControl>

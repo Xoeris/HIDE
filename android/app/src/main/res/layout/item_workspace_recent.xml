@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="8dp"
+    app:cardCornerRadius="14dp"
+    app:cardBackgroundColor="?attr/colorSurfaceVariant"
+    app:cardElevation="0dp">
+
+    <xime.ui.layout.RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="12dp">
+
+        <ImageView
+            android:id="@+id/ivRecentFileIcon"
+            android:layout_width="28dp"
+            android:layout_height="28dp"
+            android:src="@drawable/ic_code"
+            app:tint="@color/yellow_primary"
+            android:layout_alignParentStart="true"
+            android:layout_centerVertical="true"
+            android:contentDescription="File Icon" />
+
+        <xime.ui.layout.LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_toEndOf="@id/ivRecentFileIcon"
+            android:layout_toStartOf="@id/tvRecentFileTime"
+            android:layout_marginStart="12dp"
+            android:orientation="vertical">
+
+            <xime.ui.view.TextView
+                android:id="@+id/tvRecentFileName"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="main.cpp"
+                android:textColor="?attr/colorOnSurface"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+            <xime.ui.view.TextView
+                android:id="@+id/tvRecentFilePath"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="/workspace/src/main.cpp"
+                android:textColor="@color/text_secondary"
+                android:textSize="11sp"
+                android:ellipsize="middle"
+                android:singleLine="true" />
+        </xime.ui.layout.LinearLayout>
+
+        <xime.ui.view.TextView
+            android:id="@+id/tvRecentFileTime"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentEnd="true"
+            android:layout_centerVertical="true"
+            android:text="Just now"
+            android:textColor="@color/text_hint"
+            android:textSize="11sp" />
+
+    </xime.ui.layout.RelativeLayout>
+
+</com.google.android.material.card.MaterialCardView>

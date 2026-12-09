@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xime.ui.layout.LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?attr/colorSurface"
+    android:forceDarkAllowed="false"
+    android:orientation="vertical">
+
+    <!-- Dynamic Top Spacer for HeaderAction clearance -->
+    <xime.ui.view.View
+        android:id="@+id/terminal_top_spacer"
+        android:layout_width="match_parent"
+        android:layout_height="0dp" />
+
+    <xime.ui.layout.ReflectLayout
+        android:id="@+id/sine_terminal"
+        app:xoerisIsReloadUI="true"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <androidx.core.widget.NestedScrollView
+            android:id="@+id/nested_scroll_terminal"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:fillViewport="true">
+
+            <xime.terminal.view.TerminalView
+                android:id="@+id/terminal_view"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:paddingHorizontal="8dp"
+                android:forceDarkAllowed="false" />
+
+        </androidx.core.widget.NestedScrollView>
+
+    </xime.ui.layout.ReflectLayout>
+
+    <!-- Termux Style Extra Keys Bar (Dual Row) -->
+    <xime.ui.layout.LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="?attr/colorSurface"
+        android:forceDarkAllowed="false"
+        android:orientation="vertical">
+
+        <xime.ui.layout.LinearLayout
+            android:id="@+id/extra_keys_row1"
+            android:layout_width="match_parent"
+            android:layout_height="40dp"
+            android:orientation="horizontal"
+            android:gravity="center" />
+
+        <xime.ui.layout.LinearLayout
+            android:id="@+id/extra_keys_row2"
+            android:layout_width="match_parent"
+            android:layout_height="40dp"
+            android:orientation="horizontal"
+            android:gravity="center" />
+
+    </xime.ui.layout.LinearLayout>
+
+    <!-- Dynamic Bottom Spacer for FooterMenu clearance -->
+    <xime.ui.view.View
+        android:id="@+id/terminal_bottom_spacer"
+        android:layout_width="match_parent"
+        android:layout_height="0dp" />
+
+</xime.ui.layout.LinearLayout>

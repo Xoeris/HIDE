@@ -1,0 +1,529 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="using:HIDE" xmlns:m="using:HIDE.Models"
+             x:Class="HIDE.Views.IDE.LeftSidebarView">
+  <Grid x:Name="LeftSidebarRootGrid">
+    <Grid.ColumnDefinitions>
+      <ColumnDefinition Width="32"/>
+      <ColumnDefinition Width="*"/>
+    </Grid.ColumnDefinitions>
+
+    <!-- LEFT ACTIVITY BAR -->
+    <Border Grid.Column="0" x:Name="LeftActivityBorder" Background="{DynamicResource T_181818}" BorderBrush="{DynamicResource T_2B2B2B}" BorderThickness="0,0,1,0">
+      <Panel>
+        <StackPanel x:Name="LeftActivityStack" Spacing="4" Margin="0,4,0,0">
+          <Button x:Name="ExplorerBtn" Classes="activity" Tag="Active" ToolTip.Tip="Explorer" HorizontalContentAlignment="Left">
+            <StackPanel Orientation="Horizontal">
+              <local:SvgIcon Source="avares://HIDE/resources/svgs/xoeris_files.svg" Width="16" Height="16"/>
+            </StackPanel>
+          </Button>
+          <Button x:Name="SearchBtn" Classes="activity" ToolTip.Tip="Search" HorizontalContentAlignment="Left">
+            <StackPanel Orientation="Horizontal">
+              <local:SvgIcon Source="avares://HIDE/resources/svgs/xoeris_search.svg" Width="16" Height="16"/>
+            </StackPanel>
+          </Button>
+          <Button x:Name="GitBtn" Classes="activity" ToolTip.Tip="Source Control" HorizontalContentAlignment="Left">
+            <StackPanel Orientation="Horizontal">
+              <local:SvgIcon Source="avares://HIDE/resources/svgs/xoeris_source_controls.svg" Width="16" Height="16"/>
+            </StackPanel>
+          </Button>
+          <Button x:Name="RunBtn" Classes="activity" ToolTip.Tip="Run and Debug" HorizontalContentAlignment="Left">
+            <StackPanel Orientation="Horizontal">
+              <local:SvgIcon Source="avares://HIDE/resources/svgs/xoeris_debug.svg" Width="16" Height="16"/>
+            </StackPanel>
+          </Button>
+          <Button x:Name="ExtensionsSideBtn" Classes="activity" ToolTip.Tip="Extensions" HorizontalContentAlignment="Left">
+            <StackPanel Orientation="Horizontal">
+              <local:SvgIcon Source="avares://HIDE/resources/svgs/xoeris_extensions.svg" Width="16" Height="16"/>
+            </StackPanel>
+          </Button>
+          <Border x:Name="LeftActivityExtensionSeparator" Height="1" Margin="8,6" Background="{DynamicResource T_4A4A4A}"/>
+          <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto" Focusable="False">
+            <StackPanel x:Name="LeftExtensionActivityStack"/>
+          </ScrollViewer>
+        </StackPanel>
+
+        <!-- Voltrix Mode Task Panel -->
+        <Grid x:Name="VoltrixTaskPanel" IsVisible="False" Background="{DynamicResource T_111113}" RowDefinitions="Auto,Auto,*">
+          <Border Grid.Row="0" Margin="10,10,10,4">
+            <Button x:Name="VoltrixNewTaskBtn" Cursor="Hand" Height="28" Background="{DynamicResource T_1C1D21}" BorderBrush="{DynamicResource T_2F323A}" BorderThickness="1"
+                    Padding="6,2" CornerRadius="5" HorizontalAlignment="Stretch" ToolTip.Tip="New Task (Ctrl+Alt+N)">
+              <Grid>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Center">
+                  <TextBlock Text="+" Foreground="{DynamicResource T_E0E0E0}" FontSize="13" FontWeight="Bold" Margin="0,0,4,0"/>
+                  <TextBlock Text="New Task" Foreground="{DynamicResource T_E0E0E0}" FontSize="11" FontWeight="SemiBold"/>
+                </StackPanel>
+                <TextBlock Text="Ctrl+Alt+N" Foreground="{DynamicResource T_66666E}" FontSize="9" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+              </Grid>
+            </Button>
+          </Border>
+          <TextBlock x:Name="VoltrixTaskCountLabel" Grid.Row="1" Text="Task  0" Foreground="{DynamicResource T_777B84}" FontSize="10" FontWeight="SemiBold" Margin="12,4,12,6"/>
+          <ListBox x:Name="VoltrixTaskList" Grid.Row="2" Background="Transparent" BorderThickness="0" IsVisible="False"
+                   ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+            <ListBox.ContextMenu>
+              <ContextMenu>
+                <MenuItem x:Name="VoltrixTaskAddChipItem" Header="Add to Chatbox"/>
+                <MenuItem x:Name="VoltrixTaskRenameItem" Header="Rename..."/>
+                <MenuItem x:Name="VoltrixTaskDuplicateItem" Header="Duplicate"/>
+                <MenuItem x:Name="VoltrixTaskSaveAsItem" Header="Save As..."/>
+                <Separator/>
+                <MenuItem x:Name="VoltrixTaskDeleteItem" Header="Delete"/>
+              </ContextMenu>
+            </ListBox.ContextMenu>
+            <ListBox.ItemTemplate>
+              <DataTemplate x:DataType="m:VoltrixTaskItem">
+                <Grid Background="Transparent" ColumnDefinitions="*,Auto">
+                  <StackPanel VerticalAlignment="Center">
+                    <TextBlock Text="{Binding Title}" Foreground="{DynamicResource T_DDDDDE}" FontSize="11" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+                    <TextBlock Text="{Binding SubTitle}" Foreground="{DynamicResource T_777780}" FontSize="9" Margin="0,2,0,0" TextTrimming="CharacterEllipsis"/>
+                    <TextBlock Text="{Binding Description}" Foreground="{DynamicResource T_8A8E9B}" FontSize="9" Margin="0,1,0,0" TextTrimming="CharacterEllipsis" Opacity="0.8"/>
+                  </StackPanel>
+                  <Border Grid.Column="1" CornerRadius="3" Background="{DynamicResource T_1E222A}" Padding="4,1" VerticalAlignment="Center" Margin="6,0,0,0" IsVisible="{Binding HasStatus}">
+                    <TextBlock Text="{Binding StatusText}" FontSize="8" FontWeight="Bold" Foreground="{Binding StatusColor}"/>
+                  </Border>
+                </Grid>
+              </DataTemplate>
+            </ListBox.ItemTemplate>
+          </ListBox>
+          <StackPanel x:Name="VoltrixTaskEmptyState" Grid.Row="2" VerticalAlignment="Center" HorizontalAlignment="Stretch" Margin="12,0">
+            <Path Data="M 4 4 H 20 C 21.1 4 22 4.9 22 6 V 16 C 22 17.1 21.1 18 20 18 H 8 L 4 22 V 6 C 4 4.9 4.9 4 6 4"
+                  Stroke="{DynamicResource T_4A4E58}" StrokeThickness="1.2" Fill="Transparent" Width="18" Height="18" Stretch="Uniform"
+                  HorizontalAlignment="Center" Margin="0,0,0,8"/>
+            <TextBlock Text="Chat with the agent" Foreground="{DynamicResource T_555862}" FontSize="10" HorizontalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap"/>
+            <TextBlock Text="and start your first task" Foreground="{DynamicResource T_555862}" FontSize="10" HorizontalAlignment="Center" TextAlignment="Center" Margin="0,2,0,0" TextWrapping="Wrap"/>
+          </StackPanel>
+        </Grid>
+      </Panel>
+    </Border>
+
+    <!-- LEFT SIDEBAR -->
+    <Border x:Name="SidebarClip" Grid.Column="1" ClipToBounds="True" Background="Transparent">
+      <Border x:Name="SidebarContainer" Background="{DynamicResource T_CC18181A}" local:PanelGradient.Enabled="True" BorderThickness="1,1,1,0" Padding="0,4,0,0">
+        <Grid RowDefinitions="Auto,*">
+
+          <!-- EXPLORER TITLE -->
+          <Border x:Name="ExplorerTitleBar" Grid.Row="0" Background="Transparent">
+            <StackPanel>
+              <!-- Voltrix mini activity rail -->
+              <Border x:Name="VoltrixActivityRail" Background="{DynamicResource T_141518}" BorderBrush="{DynamicResource T_222328}" BorderThickness="0,0,0,1" Padding="6,3" IsVisible="False">
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
+                  <Button x:Name="VoltrixRailExplorerBtn" Classes="activity" Width="26" Height="26" Tag="Active" ToolTip.Tip="Explorer">
+                    <local:SvgIcon Source="avares://HIDE/resources/svgs/xoeris_files.svg" Width="13" Height="13"/>
+                  </Button>
+                  <Button x:Name="VoltrixRailSearchBtn" Classes="activity" Width="26" Height="26" ToolTip.Tip="Search">
+                    <local:SvgIcon Source="avares://HIDE/resources/svgs/xoeris_search.svg" Width="13" Height="13"/>
+                  </Button>
+                  <Button x:Name="VoltrixRailGitBtn" Classes="activity" Width="26" Height="26" ToolTip.Tip="Source Control">
+                    <local:SvgIcon Source="avares://HIDE/resources/svgs/xoeris_source_controls.svg" Width="13" Height="13"/>
+                  </Button>
+                  <Button x:Name="VoltrixRailRunBtn" Classes="activity" Width="26" Height="26" ToolTip.Tip="Run and Debug">
+                    <local:SvgIcon Source="avares://HIDE/resources/svgs/xoeris_debug.svg" Width="13" Height="13"/>
+                  </Button>
+                  <Button x:Name="VoltrixRailExtensionsBtn" Classes="activity" Width="26" Height="26" ToolTip.Tip="Extensions">
+                    <local:SvgIcon Source="avares://HIDE/resources/svgs/xoeris_extensions.svg" Width="13" Height="13"/>
+                  </Button>
+                  <Border x:Name="VoltrixRailExtensionSeparator" Width="1" Margin="6,4" Background="{DynamicResource T_2B2B2B}"/>
+                  <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled" Focusable="False">
+                    <StackPanel x:Name="VoltrixRailExtensionStack" Orientation="Horizontal"/>
+                  </ScrollViewer>
+                </StackPanel>
+              </Border>
+
+              <Grid Height="35">
+                <TextBlock x:Name="SidebarTitle" Text="EXPLORER" Foreground="{DynamicResource T_CCCCCC}" FontSize="11" FontWeight="Bold" Margin="20,0,0,0" VerticalAlignment="Center"/>
+                <Button x:Name="ExplorerMoreBtn" Classes="iconToolbar" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,6,0"
+                        ToolTip.Tip="Views and More Actions...">
+                  <Path Data="{StaticResource IconEllipsis}" Fill="{Binding $parent[Button].Foreground}" Width="14" Height="14" Stretch="Uniform"/>
+                  <Button.ContextFlyout>
+                    <MenuFlyout>
+                      <MenuItem Header="Open Folder..."/>
+                      <Separator/>
+                      <MenuItem Header="New File..."/>
+                      <MenuItem Header="New Folder..."/>
+                      <Separator/>
+                      <MenuItem Header="Collapse Folders"/>
+                      <MenuItem Header="Refresh Explorer"/>
+                    </MenuFlyout>
+                  </Button.ContextFlyout>
+                </Button>
+              </Grid>
+            </StackPanel>
+          </Border>
+
+          <Panel Grid.Row="1">
+            <!-- EXPLORER GRID -->
+            <Grid x:Name="ExplorerGrid" RowDefinitions="Auto,*,Auto,Auto,Auto,Auto">
+
+              <!-- OPEN EDITORS -->
+              <StackPanel x:Name="OpenEditorsSection" Grid.Row="0" IsVisible="False" Margin="0,4,0,0">
+                <Border x:Name="OpenEditorsHeader" Height="24" Background="Transparent" Padding="0,2" Cursor="Hand">
+                  <Grid>
+                    <StackPanel Orientation="Horizontal">
+                      <ToggleButton x:Name="OpenEditorsChevron" Classes="sectionChevron" IsChecked="True"/>
+                      <TextBlock Text="OPEN EDITORS" Classes="sectionTitle"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,0,4,0"
+                                IsVisible="{Binding $parent[Border].IsPointerOver}">
+                      <Button Classes="iconToolbar" ToolTip.Tip="Save All">
+                        <Path Data="{StaticResource IconFileOutline}" Fill="{Binding $parent[Button].Foreground}" Width="14" Height="14" Stretch="Uniform"/>
+                      </Button>
+                      <Button Classes="iconToolbar" ToolTip.Tip="Close All Editors">
+                        <Path Data="{StaticResource IconCloseSmall}" Fill="{Binding $parent[Button].Foreground}" Width="13" Height="13" Stretch="Uniform"/>
+                      </Button>
+                    </StackPanel>
+                  </Grid>
+                </Border>
+                <ListBox x:Name="OpenEditorsList" Background="Transparent" BorderThickness="0"
+                         IsVisible="{Binding #OpenEditorsChevron.IsChecked}"
+                         ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                  <ListBox.ItemTemplate>
+                    <DataTemplate x:DataType="m:TabDocument">
+                      <Grid Height="22" Background="Transparent" ColumnDefinitions="26,*,24" ToolTip.Tip="{Binding FilePath}">
+                        <Path Data="{Binding IconGeometry}" Fill="{Binding IconBrush}" Width="14" Height="14" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        <TextBlock Grid.Column="1" Text="{Binding Name}" FontSize="13" Foreground="{DynamicResource T_CCCCCC}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                        <Button Grid.Column="2" Classes="iconToolbar tabClose" Classes.dirty="{Binding IsDirty}" Width="18" Height="18" VerticalAlignment="Center">
+                          <Panel>
+                            <Ellipse Classes="dirtyDot" Width="8" Height="8" Fill="{DynamicResource T_CCCCCC}" IsVisible="{Binding IsDirty}"/>
+                            <Path Classes="closeGlyph" Data="{StaticResource IconCloseSmall}" Fill="{DynamicResource T_CCCCCC}" Width="9" Height="9" Stretch="Uniform"/>
+                          </Panel>
+                        </Button>
+                      </Grid>
+                    </DataTemplate>
+                  </ListBox.ItemTemplate>
+                </ListBox>
+              </StackPanel>
+
+              <!-- WORKSPACE -->
+              <Grid Grid.Row="1" x:Name="WorkspaceSection">
+                <!-- Empty state (no folder opened) -->
+                <StackPanel x:Name="ExplorerEmptyPanel">
+                  <Border x:Name="EmptyStateHeader" Height="22" Background="Transparent" Cursor="Hand">
+                    <StackPanel Orientation="Horizontal">
+                      <ToggleButton x:Name="EmptyStateChevron" Classes="sectionChevron" IsChecked="True"/>
+                      <TextBlock Text="NO FOLDER OPENED" Classes="sectionTitle"/>
+                    </StackPanel>
+                  </Border>
+                  <StackPanel IsVisible="{Binding #EmptyStateChevron.IsChecked}">
+                    <TextBlock Text="You have not yet opened a folder." Foreground="{DynamicResource T_CCCCCC}" FontSize="12" TextWrapping="Wrap" Margin="20,10,12,12"/>
+                    <Button x:Name="OpenFolderBtn" Content="Open Folder" Classes="accentFlat" Margin="20,0,20,0"/>
+                    <TextBlock Text="Opening a folder will close all currently open editors. To keep them open, add a folder instead."
+                               Foreground="{DynamicResource T_8A8A8A}" FontSize="11" TextWrapping="Wrap" Margin="20,12,20,0"/>
+                  </StackPanel>
+                </StackPanel>
+
+                <!-- Folder tree -->
+                <Grid x:Name="WorkspaceTreeHost" IsVisible="False" RowDefinitions="Auto,*">
+                  <Border x:Name="WorkspaceHeader" Height="22" Background="Transparent" Cursor="Hand">
+                    <Grid>
+                      <StackPanel Orientation="Horizontal">
+                        <ToggleButton x:Name="WorkspaceChevron" Classes="sectionChevron" IsChecked="True"/>
+                        <TextBlock x:Name="WorkspaceSectionTitle" Text="FOLDER" Classes="sectionTitle"/>
+                      </StackPanel>
+                      <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,0,4,0"
+                                  IsVisible="{Binding $parent[Border].IsPointerOver}">
+                        <Button x:Name="NewFileBtn" Classes="iconToolbar" ToolTip.Tip="New File...">
+                          <Path Data="{StaticResource IconFilePlus}" Fill="{Binding $parent[Button].Foreground}" Width="15" Height="15" Stretch="Uniform"/>
+                        </Button>
+                        <Button x:Name="NewFolderBtn" Classes="iconToolbar" ToolTip.Tip="New Folder...">
+                          <Path Data="{StaticResource IconFolderPlus}" Fill="{Binding $parent[Button].Foreground}" Width="15" Height="15" Stretch="Uniform"/>
+                        </Button>
+                        <Button x:Name="ExplorerRefreshBtn" Classes="iconToolbar" ToolTip.Tip="Refresh Explorer">
+                          <Path Data="{StaticResource IconRefresh}" Fill="{Binding $parent[Button].Foreground}" Width="14" Height="14" Stretch="Uniform"/>
+                        </Button>
+                        <Button x:Name="ExplorerCollapseBtn" Classes="iconToolbar" ToolTip.Tip="Collapse Folders">
+                          <Path Data="{StaticResource IconCollapseAll}" Fill="{Binding $parent[Button].Foreground}" Width="14" Height="14" Stretch="Uniform"/>
+                        </Button>
+                      </StackPanel>
+                    </Grid>
+                  </Border>
+                  <TreeView Grid.Row="1" x:Name="FileExplorer" SelectionMode="Multiple" Background="Transparent" BorderThickness="0" Padding="0,2,0,4"
+                            IsVisible="{Binding #WorkspaceChevron.IsChecked}">
+                    <TreeView.Styles>
+                      <Style Selector="TreeViewItem" x:DataType="m:FileTreeNode"><Setter Property="IsExpanded" Value="{Binding IsExpanded, Mode=TwoWay}"/><Setter Property="MinHeight" Value="22"/><Setter Property="Padding" Value="0"/></Style>
+                      <Style Selector="TreeViewItem:pointerover /template/ Border#PART_LayoutRoot"><Setter Property="Background"  Value="{DynamicResource T_2A2D2E}"/></Style>
+                      <Style Selector="TreeViewItem:selected /template/ Border#PART_LayoutRoot"><Setter Property="Background"  Value="{DynamicResource T_37373D}"/></Style>
+                      <Style Selector="TreeViewItem:selected:pointerover /template/ Border#PART_LayoutRoot"><Setter Property="Background"  Value="{DynamicResource T_37373D}"/></Style>
+                    </TreeView.Styles>
+                    <TreeView.DataTemplates>
+                      <TreeDataTemplate DataType="m:FileTreeNode" ItemsSource="{Binding Children}">
+                        <Grid Height="22" Background="Transparent" ColumnDefinitions="20,*" ToolTip.Tip="{Binding FullPath}">
+                          <Path Data="{Binding IconGeometry}" Fill="{Binding IconBrush}" Width="15" Height="15" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                          <TextBlock Grid.Column="1" Text="{Binding Name}" Foreground="{DynamicResource T_CCCCCC}" FontSize="13" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Margin="0,0,8,0" IsVisible="{Binding !IsEditing}"/>
+                          <TextBox Grid.Column="1" Text="{Binding EditText}" IsVisible="{Binding IsEditing}" Background="{DynamicResource T_313131}" Foreground="{DynamicResource T_CCCCCC}" BorderBrush="{DynamicResource T_0078D4}" BorderThickness="1" FontSize="12.5" Padding="3,1" MinHeight="0" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                        </Grid>
+                      </TreeDataTemplate>
+                    </TreeView.DataTemplates>
+                    <TreeView.ContextFlyout>
+                      <MenuFlyout>
+                        <MenuItem Header="New File..."/>
+                        <MenuItem Header="New Folder..."/>
+                        <Separator/>
+                        <MenuItem Header="Open in Integrated Terminal"/>
+                        <MenuItem Header="Reveal in File Explorer"/>
+                        <Separator/>
+                        <MenuItem Header="Cut" InputGesture="Ctrl+X"/>
+                        <MenuItem Header="Copy" InputGesture="Ctrl+C"/>
+                        <MenuItem Header="Paste" InputGesture="Ctrl+V"/>
+                        <Separator/>
+                        <MenuItem Header="Copy Path"/>
+                        <MenuItem Header="Rename..." InputGesture="F2"/>
+                        <MenuItem Header="Delete" InputGesture="Delete"/>
+                      </MenuFlyout>
+                    </TreeView.ContextFlyout>
+                  </TreeView>
+                </Grid>
+              </Grid>
+
+              <!-- OUTLINE -->
+              <Border x:Name="OutlineHeader" Grid.Row="2" Height="22" Background="Transparent" BorderBrush="{DynamicResource T_0AFFFFFF}" BorderThickness="0,1,0,0" Cursor="Hand">
+                <StackPanel Orientation="Horizontal">
+                  <ToggleButton x:Name="OutlineChevron" Classes="sectionChevron" IsChecked="False"/>
+                  <TextBlock Text="OUTLINE" Classes="sectionTitle"/>
+                </StackPanel>
+              </Border>
+              <TextBlock x:Name="OutlineEmptyText" Grid.Row="3" Margin="20,6,12,10" Foreground="{DynamicResource T_8A8A8A}" FontSize="11.5" TextWrapping="Wrap"
+                         Text="There are no editors open that can provide outline information."
+                         IsVisible="{Binding #OutlineChevron.IsChecked}"/>
+
+              <!-- TIMELINE -->
+              <Border x:Name="TimelineHeader" Grid.Row="4" Height="22" Background="Transparent" BorderBrush="{DynamicResource T_0AFFFFFF}" BorderThickness="0,1,0,0" Cursor="Hand">
+                <StackPanel Orientation="Horizontal">
+                  <ToggleButton x:Name="TimelineChevron" Classes="sectionChevron" IsChecked="False"/>
+                  <TextBlock Text="TIMELINE" Classes="sectionTitle"/>
+                </StackPanel>
+              </Border>
+              <Grid Grid.Row="5" MaxHeight="190" RowDefinitions="Auto,*" IsVisible="{Binding #TimelineChevron.IsChecked}">
+                <TextBlock x:Name="TimelineEmptyText" Margin="20,6,12,10" Foreground="{DynamicResource T_8A8A8A}" FontSize="11.5" TextWrapping="Wrap"
+                           Text="No timeline information for active editor."/>
+                <ListBox x:Name="LocalHistoryList" Grid.Row="1" Background="Transparent" BorderThickness="0"
+                         ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                  <ListBox.ItemTemplate>
+                    <DataTemplate x:DataType="m:LocalHistoryItem">
+                      <Grid Height="22" Background="Transparent" ColumnDefinitions="*,Auto">
+                        <TextBlock Text="{Binding DisplayTime}" Foreground="{DynamicResource T_CCCCCC}" FontSize="12" VerticalAlignment="Center" Margin="20,0,0,0"/>
+                        <Button Classes="bare" Grid.Column="1" Content="Restore" Foreground="{DynamicResource T_FFC94A}" Background="Transparent" BorderThickness="0" Padding="8,2" FontSize="10" Cursor="Hand"/>
+                      </Grid>
+                    </DataTemplate>
+                  </ListBox.ItemTemplate>
+                </ListBox>
+              </Grid>
+            </Grid>
+
+            <!-- SEARCH PANEL -->
+            <Grid x:Name="SearchPanel" IsVisible="False" Margin="10" RowDefinitions="Auto,Auto,Auto,Auto,*">
+              <Grid.Styles>
+                <Style Selector="ToggleButton.opt">
+                  <Setter Property="Width" Value="22"/><Setter Property="Height" Value="22"/><Setter Property="Padding" Value="0"/>
+                  <Setter Property="Background" Value="Transparent"/><Setter Property="Foreground"  Value="{DynamicResource T_999999}"/>
+                  <Setter Property="BorderThickness" Value="1"/><Setter Property="BorderBrush" Value="Transparent"/>
+                  <Setter Property="CornerRadius" Value="4"/><Setter Property="FontSize" Value="11"/><Setter Property="Cursor" Value="Hand"/>
+                  <Setter Property="HorizontalContentAlignment" Value="Center"/><Setter Property="VerticalContentAlignment" Value="Center"/>
+                </Style>
+                <Style Selector="ToggleButton.opt:pointerover /template/ ContentPresenter#PART_ContentPresenter"><Setter Property="Background"  Value="{DynamicResource T_2A2A30}"/><Setter Property="Foreground"  Value="{DynamicResource T_DDDDDD}"/></Style>
+                <Style Selector="ToggleButton.opt:checked /template/ ContentPresenter#PART_ContentPresenter"><Setter Property="Background"  Value="{DynamicResource T_4A3C12}"/><Setter Property="BorderBrush"  Value="{DynamicResource T_FFC94A}"/><Setter Property="Foreground"  Value="{DynamicResource T_FFC94A}"/></Style>
+                <!-- expander toggles (replace chevron, details "…"): no box on hover or when on; the glyph just turns gold -->
+                <Style Selector="ToggleButton.opt.flat /template/ ContentPresenter#PART_ContentPresenter, ToggleButton.opt.flat:pointerover /template/ ContentPresenter#PART_ContentPresenter, ToggleButton.opt.flat:checked /template/ ContentPresenter#PART_ContentPresenter">
+                  <Setter Property="Background" Value="Transparent"/><Setter Property="BorderBrush" Value="Transparent"/>
+                </Style>
+                <Style Selector="ToggleButton.opt.flat:pointerover /template/ ContentPresenter#PART_ContentPresenter"><Setter Property="Foreground" Value="{DynamicResource T_FFFFFF}"/></Style>
+                <Style Selector="ToggleButton.opt.flat:checked /template/ ContentPresenter#PART_ContentPresenter"><Setter Property="Foreground" Value="{DynamicResource T_FFC94A}"/></Style>
+                <!-- inputs: keep the dark fill and use a thin gold border on focus instead of Fluent's white ring -->
+                <Style Selector="TextBox:pointerover /template/ Border#PART_BorderElement"><Setter Property="Background" Value="{DynamicResource T_111111}"/><Setter Property="BorderBrush" Value="{DynamicResource T_4A4A55}"/></Style>
+                <Style Selector="TextBox:focus /template/ Border#PART_BorderElement"><Setter Property="Background" Value="{DynamicResource T_111111}"/><Setter Property="BorderBrush" Value="{DynamicResource T_FFC94A}"/></Style>
+                <Style Selector="Button.resBtn">
+                  <Setter Property="Width" Value="20"/><Setter Property="Height" Value="20"/><Setter Property="Padding" Value="0"/>
+                  <Setter Property="Background" Value="Transparent"/><Setter Property="Foreground"  Value="{DynamicResource T_999999}"/><Setter Property="BorderThickness" Value="0"/>
+                  <Setter Property="CornerRadius" Value="3"/><Setter Property="FontSize" Value="11"/><Setter Property="Cursor" Value="Hand"/>
+                  <Setter Property="HorizontalContentAlignment" Value="Center"/><Setter Property="VerticalContentAlignment" Value="Center"/>
+                </Style>
+                <Style Selector="Button.resBtn:pointerover /template/ ContentPresenter#PART_ContentPresenter"><Setter Property="Background"  Value="{DynamicResource T_2A2A30}"/><Setter Property="Foreground"  Value="{DynamicResource T_FFFFFF}"/></Style>
+              </Grid.Styles>
+
+              <Grid Grid.Row="0" ColumnDefinitions="Auto,*">
+                <ToggleButton x:Name="SearchReplaceToggle" Classes="opt flat" Width="18" Height="44" Margin="0,0,4,0" VerticalAlignment="Top" ToolTip.Tip="Toggle Replace" Content="›"/>
+                <StackPanel Grid.Column="1" Spacing="4">
+                  <Grid>
+                    <TextBox x:Name="SearchInputBox" Background="{DynamicResource T_111111}" Foreground="{DynamicResource T_FFFFFF}" CaretBrush="White" BorderBrush="{DynamicResource T_333333}" Padding="5,5,74,5" Watermark="Search in files..."/>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,3,0" Spacing="1">
+                      <ToggleButton x:Name="SearchCaseBtn" Classes="opt" Content="Aa" ToolTip.Tip="Match Case"/>
+                      <ToggleButton x:Name="SearchWordBtn" Classes="opt" Content="ab" ToolTip.Tip="Match Whole Word"/>
+                      <ToggleButton x:Name="SearchRegexBtn" Classes="opt" Content=".*" ToolTip.Tip="Use Regular Expression"/>
+                    </StackPanel>
+                  </Grid>
+                  <Grid x:Name="ReplaceRow" ColumnDefinitions="*,Auto" IsVisible="False">
+                    <TextBox x:Name="ReplaceInputBox" Background="{DynamicResource T_111111}" Foreground="{DynamicResource T_FFFFFF}" CaretBrush="White" BorderBrush="{DynamicResource T_333333}" Padding="5" Watermark="Replace"/>
+                    <Button x:Name="ReplaceAllBtn" Grid.Column="1" Classes="resBtn" Width="26" Height="26" Margin="4,0,0,0" Content="⇄" ToolTip.Tip="Replace All"/>
+                  </Grid>
+                </StackPanel>
+              </Grid>
+
+              <ToggleButton x:Name="SearchDetailsToggle" Grid.Row="1" Classes="opt flat" Width="22" Height="16" Margin="22,4,0,0" HorizontalAlignment="Left" Content="…" ToolTip.Tip="Toggle Search Details"/>
+              <StackPanel x:Name="SearchDetailsRow" Grid.Row="2" Margin="22,4,0,0" Spacing="4" IsVisible="False">
+                <TextBox x:Name="SearchIncludeBox" Background="{DynamicResource T_111111}" Foreground="{DynamicResource T_FFFFFF}" CaretBrush="White" BorderBrush="{DynamicResource T_333333}" Padding="5" FontSize="11" Watermark="files to include (e.g. *.cs, src/**)"/>
+                <TextBox x:Name="SearchExcludeBox" Background="{DynamicResource T_111111}" Foreground="{DynamicResource T_FFFFFF}" CaretBrush="White" BorderBrush="{DynamicResource T_333333}" Padding="5" FontSize="11" Watermark="files to exclude (e.g. **/bin/**, *.min.js)"/>
+              </StackPanel>
+
+              <TextBlock x:Name="SearchSummaryText" Grid.Row="3" Margin="22,6,0,6" Foreground="{DynamicResource T_888888}" FontSize="10.5" TextWrapping="Wrap"/>
+              <ListBox x:Name="SearchResultsList" Grid.Row="4" Background="Transparent" BorderThickness="0" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                <ListBox.ItemTemplate>
+                  <DataTemplate x:DataType="m:SearchResultItem">
+                    <Border BorderThickness="0,0,0,1" BorderBrush="{DynamicResource T_121212}" Padding="0,5">
+                      <Grid ColumnDefinitions="*,Auto">
+                        <StackPanel Margin="0,3">
+                          <TextBlock Text="{Binding FileName}" Foreground="{DynamicResource T_FFC94A}" FontSize="11" FontWeight="Bold"/>
+                          <TextBlock Text="{Binding LineText}" Foreground="{DynamicResource T_CCCCCC}" FontSize="10" TextTrimming="CharacterEllipsis"/>
+                          <TextBlock Text="{Binding LocationText}" Foreground="{DynamicResource T_555555}" FontSize="9"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Spacing="1">
+                          <Button Classes="resBtn" Tag="replace" Content="⇄" ToolTip.Tip="Replace" IsVisible="{Binding CanReplace}"/>
+                          <Button Classes="resBtn" Tag="dismiss" Content="✕" ToolTip.Tip="Dismiss"/>
+                        </StackPanel>
+                      </Grid>
+                    </Border>
+                  </DataTemplate>
+                </ListBox.ItemTemplate>
+              </ListBox>
+            </Grid>
+
+            <!-- RUN / DEBUG PANEL -->
+            <Grid x:Name="RunPanel" IsVisible="False" Margin="10" RowDefinitions="Auto,10,Auto,10,*">
+              <TextBlock Text="RUN AND DEBUG" Foreground="{DynamicResource T_666666}" FontSize="11" FontWeight="Bold" Grid.Row="0"/>
+              <StackPanel Grid.Row="2">
+                <Button Content="Run Project" Classes="inactive" Margin="0,0,0,5" HorizontalAlignment="Stretch"/>
+                <Button Content="Start Debugging" Classes="primary" Margin="0,0,0,5" HorizontalAlignment="Stretch"/>
+              </StackPanel>
+            </Grid>
+
+            <ContentControl x:Name="ExtensionPanelHost" IsVisible="False"/>
+
+            <!-- EXTENSIONS PANEL -->
+            <Grid x:Name="ExtensionsPanel" IsVisible="False" Margin="8,6,8,8" RowDefinitions="Auto,Auto,Auto,*">
+              <Border Grid.Row="0" Background="{DynamicResource T_161618}" CornerRadius="5" Padding="2" Margin="0,0,0,8" BorderBrush="{DynamicResource T_252528}" BorderThickness="1">
+                <Grid ColumnDefinitions="*,*">
+                  <Button x:Name="ExtTabMarketplaceBtn" Grid.Column="0" Classes="extTab" Content="Marketplace" Background="#2D2D32" Foreground="#FFFFFF"/>
+                  <Button x:Name="ExtTabInstalledBtn" Grid.Column="1" Classes="extTab" Content="Installed" Background="Transparent" Foreground="#888888"/>
+                </Grid>
+              </Border>
+
+              <Panel Grid.Row="1" Margin="0,0,0,8">
+                <TextBox x:Name="ExtensionSearchBox" Background="{DynamicResource T_141416}" Foreground="{DynamicResource T_EEEEEE}" CaretBrush="{DynamicResource T_FFDE00}"
+                         BorderBrush="{DynamicResource T_2B2B30}" BorderThickness="1" Padding="7,5" FontSize="11" MinHeight="0" Watermark="Search extensions..."/>
+                <Button x:Name="ClearExtSearchBtn" Content="×" HorizontalAlignment="Right" VerticalAlignment="Center"
+                        Width="18" Height="18" Margin="0,0,5,0" Background="Transparent" Foreground="{DynamicResource T_777777}"
+                        BorderThickness="0" Cursor="Hand" IsVisible="False" FontSize="12" Padding="0"
+                        HorizontalContentAlignment="Center" VerticalContentAlignment="Center"/>
+              </Panel>
+
+              <ScrollViewer x:Name="ExtCategoryChipsScroller" Grid.Row="2" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled" Margin="0,0,0,8">
+                <StackPanel Orientation="Horizontal">
+                  <Button Tag="All" Content="All" Classes="chip" Background="{DynamicResource T_333339}" Foreground="{DynamicResource T_FFDE00}"/>
+                  <Button Tag="Tools" Content="Tools" Classes="chip"/>
+                  <Button Tag="Themes" Content="Themes" Classes="chip"/>
+                  <Button Tag="Languages" Content="Languages" Classes="chip"/>
+                  <Button Tag="AI" Content="AI" Classes="chip"/>
+                </StackPanel>
+              </ScrollViewer>
+
+              <Panel Grid.Row="3">
+                <ListBox x:Name="MarketplaceList" Background="Transparent" BorderThickness="0"
+                         ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                  <ListBox.Styles>
+                    <Style Selector="ListBoxItem"><Setter Property="Padding" Value="0"/><Setter Property="Margin" Value="0,0,0,6"/></Style>
+                    <Style Selector="ListBoxItem:selected /template/ ContentPresenter"><Setter Property="Background" Value="Transparent"/></Style>
+                  </ListBox.Styles>
+                  <ListBox.ItemTemplate>
+                    <DataTemplate x:DataType="m:MarketplaceItem">
+                      <Border Background="{DynamicResource T_1A1A1E}" BorderBrush="{DynamicResource T_2A2A30}" BorderThickness="1" CornerRadius="5" Padding="8" Cursor="Hand">
+                        <Grid RowDefinitions="Auto,Auto,Auto">
+                          <Grid ColumnDefinitions="Auto,*,Auto">
+                            <Border Width="36" Height="36" CornerRadius="4" Background="{DynamicResource T_25252A}" Margin="0,0,8,0" VerticalAlignment="Center">
+                              <local:SvgIcon Source="avares://HIDE/resources/svgs/xoeris_extensions.svg" Foreground="{DynamicResource T_555566}" Width="18" Height="18"/>
+                            </Border>
+                            <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                              <TextBlock Text="{Binding DisplayName}" Foreground="{DynamicResource T_EEEEEE}" FontWeight="Bold" FontSize="12" TextTrimming="CharacterEllipsis"/>
+                              <StackPanel Orientation="Horizontal" Margin="0,2,0,0">
+                                <TextBlock Text="{Binding Author}" Foreground="{DynamicResource T_7E7E8E}" FontSize="9" Margin="0,0,6,0"/>
+                                <TextBlock Text="•" Foreground="{DynamicResource T_555560}" FontSize="9" Margin="0,0,6,0"/>
+                                <TextBlock Text="{Binding VersionText}" Foreground="{DynamicResource T_9E9EAA}" FontSize="9"/>
+                              </StackPanel>
+                            </StackPanel>
+                            <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                              <Button Name="InstallExtBtn" Tag="{Binding}" Content="{Binding ActionText}" IsVisible="{Binding CanInstall}" Classes="secondary" FontSize="10" MinHeight="0" Padding="8,3"/>
+                              <StackPanel Orientation="Horizontal" IsVisible="{Binding IsInstalled}">
+                                <Border Background="{DynamicResource T_25252B}" CornerRadius="3" Padding="5,2" Margin="0,0,4,0"><TextBlock Text="Installed" Foreground="{DynamicResource T_88CC88}" FontSize="9" FontWeight="SemiBold"/></Border>
+                                <Button Name="UninstallExtBtn" Tag="{Binding}" Content="Uninstall" Background="{DynamicResource T_331A1A}" Foreground="{DynamicResource T_FF7777}" FontSize="10" Padding="6,3" BorderThickness="0" Cursor="Hand"/>
+                              </StackPanel>
+                              <ProgressBar IsIndeterminate="True" Width="50" Height="4" VerticalAlignment="Center" IsVisible="{Binding IsInstalling}"/>
+                            </StackPanel>
+                          </Grid>
+                          <TextBlock Grid.Row="1" Text="{Binding Description}" Foreground="{DynamicResource T_9999A5}" FontSize="10" TextWrapping="Wrap" MaxHeight="42" Margin="0,6,0,0" TextTrimming="CharacterEllipsis"/>
+                          <Grid Grid.Row="2" Margin="0,6,0,0">
+                            <Border HorizontalAlignment="Left" Background="{DynamicResource T_24242A}" CornerRadius="3" Padding="4,1"><TextBlock Text="{Binding Category}" Foreground="{DynamicResource T_808092}" FontSize="8"/></Border>
+                            <TextBlock Text="{Binding StatusMessage}" HorizontalAlignment="Right" Foreground="{DynamicResource T_AAAA77}" FontSize="9"/>
+                          </Grid>
+                        </Grid>
+                      </Border>
+                    </DataTemplate>
+                  </ListBox.ItemTemplate>
+                </ListBox>
+                <StackPanel x:Name="MarketplaceEmptyNotice"
+ IsVisible="False" VerticalAlignment="Center" HorizontalAlignment="Center" Margin="10">
+                  <TextBlock Text="No extensions found" Foreground="{DynamicResource T_888899}" FontWeight="SemiBold" FontSize="12" HorizontalAlignment="Center"/>
+                  <TextBlock Text="Try adjusting your search or category filter." Foreground="{DynamicResource T_555566}" FontSize="10" Margin="0,4,0,0" HorizontalAlignment="Center"/>
+                </StackPanel>
+              </Panel>
+            </Grid>
+
+            <!-- GIT PANEL -->
+            <Grid x:Name="GitPanel" IsVisible="False" Margin="10" RowDefinitions="Auto,10,*,Auto">
+              <DockPanel Grid.Row="0" LastChildFill="False">
+                <TextBlock Text="Changes" Foreground="{DynamicResource T_666666}" FontSize="11" FontWeight="Bold" VerticalAlignment="Center" DockPanel.Dock="Left"/>
+                <StackPanel Orientation="Horizontal" DockPanel.Dock="Right">
+                  <Button Content="&#xE72C;" FontFamily="Segoe MDL2 Assets" ToolTip.Tip="Refresh" Classes="gitTool"/>
+                  <Button Content="&#xE74B;" FontFamily="Segoe MDL2 Assets" ToolTip.Tip="Pull (fast-forward only)" Classes="gitTool"/>
+                  <Button Content="&#xE74A;" FontFamily="Segoe MDL2 Assets" ToolTip.Tip="Push" Classes="gitTool"/>
+                  <Button Content="&#xE7B8;" FontFamily="Segoe MDL2 Assets" ToolTip.Tip="Branch…" Classes="gitTool"/>
+                  <Button Content="&#xE81C;" FontFamily="Segoe MDL2 Assets" ToolTip.Tip="History (git log)" Classes="gitTool"/>
+                  <Button Content="&#xE712;" FontFamily="Segoe MDL2 Assets" ToolTip.Tip="More…" Classes="gitTool"/>
+                </StackPanel>
+              </DockPanel>
+
+              <Button x:Name="GitRepoPicker" Grid.Row="1" IsVisible="False" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left"
+                      Background="{DynamicResource T_1C1C1C}" Foreground="{DynamicResource T_CCCCCC}" BorderBrush="{DynamicResource T_333333}" BorderThickness="1" Padding="6,3" FontSize="11" Cursor="Hand"/>
+
+              <ListBox x:Name="GitChangesList" Grid.Row="2" Background="Transparent" BorderThickness="0">
+                <ListBox.ContextFlyout>
+                  <MenuFlyout>
+                    <MenuItem Header="Open File"/>
+                    <Separator/>
+                    <MenuItem Header="Stage"/>
+                    <MenuItem Header="Unstage"/>
+                    <Separator/>
+                    <MenuItem Header="Discard Changes…"/>
+                  </MenuFlyout>
+                </ListBox.ContextFlyout>
+                <ListBox.ItemTemplate>
+                  <DataTemplate x:DataType="m:GitChangeItem">
+                    <Grid Margin="0,3" ColumnDefinitions="*,Auto">
+                      <TextBlock Text="{Binding FilePath}" Foreground="{DynamicResource T_CCCCCC}" FontSize="11" TextTrimming="CharacterEllipsis" ToolTip.Tip="{Binding StatusDescription}"/>
+                      <TextBlock Grid.Column="1" Text="{Binding StatusLetter}" Foreground="{Binding StatusBrush}" FontWeight="Bold" FontSize="11" Margin="5,0,0,0"/>
+                    </Grid>
+                  </DataTemplate>
+                </ListBox.ItemTemplate>
+              </ListBox>
+
+              <StackPanel Grid.Row="3" Margin="0,10,0,0">
+                <TextBox x:Name="CommitMsgInput" Background="{DynamicResource T_111111}" Foreground="{DynamicResource T_FFFFFF}" CaretBrush="White" BorderBrush="{DynamicResource T_333333}"
+                         Padding="5" Height="50" AcceptsReturn="True" TextWrapping="Wrap" Watermark="Commit message..."/>
+                <Button x:Name="GitCommitButton" Classes="primary" Content="Commit" Margin="0,10,0,0"
+                        FontWeight="Bold" Cursor="Hand" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"/>
+                <Button x:Name="GitInitButton" Classes="inactive" IsVisible="False" Content="Initialize Repository"
+                        Margin="0,10,0,0" FontWeight="Bold" Cursor="Hand" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"/>
+              </StackPanel>
+            </Grid>
+          </Panel>
+        </Grid>
+      </Border>
+    </Border>
+  </Grid>
+</UserControl>

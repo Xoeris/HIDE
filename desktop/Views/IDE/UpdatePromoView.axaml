@@ -1,0 +1,56 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="HIDE.Views.IDE.UpdatePromoView">
+  <UserControl.Styles>
+    <!-- StartScreenButton (definition not in the ported dictionaries; approximated as an accent pill) -->
+    <Style Selector="Button.startScreen">
+      <Setter Property="Height" Value="36"/>
+      <Setter Property="Background"  Value="{DynamicResource T_FFC94A}"/>
+      <Setter Property="Foreground"  Value="{DynamicResource T_141418}"/>
+      <Setter Property="BorderThickness" Value="0"/>
+      <Setter Property="CornerRadius" Value="6"/>
+      <Setter Property="HorizontalContentAlignment" Value="Center"/>
+      <Setter Property="VerticalContentAlignment" Value="Center"/>
+      <Setter Property="Cursor" Value="Hand"/>
+    </Style>
+  </UserControl.Styles>
+  <Grid>
+    <Grid x:Name="UpdatePromoOverlay" Background="{DynamicResource T_F0161616}" IsVisible="False">
+      <Grid VerticalAlignment="Center" HorizontalAlignment="Center" RowDefinitions="Auto,Auto,Auto,Auto,Auto">
+        <StackPanel Grid.Row="0" Margin="0,0,0,30">
+          <TextBlock Text="HIDE" Foreground="{DynamicResource T_FFDE00}" FontSize="14" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,0,0,5"/>
+          <TextBlock x:Name="PromoTitle" Text="Describe It. Design It. Deliver It." Foreground="{DynamicResource T_FFFFFF}" FontSize="36" FontWeight="Bold" HorizontalAlignment="Center"/>
+        </StackPanel>
+
+        <Grid x:Name="PromoContentContainer" Grid.Row="1" Width="800" Height="500" Background="{DynamicResource T_1A1A1A}">
+          <Border BorderBrush="{DynamicResource T_333333}" BorderThickness="1" CornerRadius="12" ClipToBounds="True">
+            <Grid>
+              <Grid x:Name="PromoScreen1">
+                <Border Background="{DynamicResource T_252525}" CornerRadius="12" ClipToBounds="True">
+                  <Image x:Name="PromoVideoImage" Width="800" Height="500" Stretch="UniformToFill"/>
+                </Border>
+              </Grid>
+              <Grid x:Name="PromoScreen2" IsVisible="False">
+                <Border Background="{DynamicResource T_252525}" CornerRadius="12">
+                  <TextBlock Text="[Changelog Video/Image Placeholder]" Foreground="{DynamicResource T_666666}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                </Border>
+              </Grid>
+            </Grid>
+          </Border>
+        </Grid>
+
+        <TextBlock x:Name="PromoSubtext" Grid.Row="2" Text="From ideas to outcomes, HIDE gets work done." Foreground="{DynamicResource T_888888}" FontSize="14" HorizontalAlignment="Center" Margin="0,20,0,30"/>
+
+        <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Center">
+          <Button Classes="startScreen" Content="Back" Width="140" Background="{DynamicResource T_2A2A2A}" Foreground="{DynamicResource T_FFFFFF}" Margin="0,0,10,0"/>
+          <Button Classes="startScreen" Content="Next" Width="140"/>
+        </StackPanel>
+
+        <StackPanel x:Name="PromoDotsContainer" Grid.Row="4" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,60,0,0">
+          <Border x:Name="PromoDot0" Width="24" Height="3" CornerRadius="1.5" Background="{DynamicResource T_FFDE00}" Margin="3"/>
+          <Border x:Name="PromoDot1" Width="4" Height="4" CornerRadius="2" Background="{DynamicResource T_666666}" Margin="3"/>
+        </StackPanel>
+      </Grid>
+    </Grid>
+  </Grid>
+</UserControl>

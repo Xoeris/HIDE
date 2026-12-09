@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xime.ui.layout.RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <xime.ui.layout.ReflectLayout
+        android:id="@+id/sine_dualarity"
+        app:xoerisIsReloadUI="true"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <xime.ui.layout.FlowLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:paddingBottom="100dp">
+
+            <xime.ui.layout.LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingHorizontal="20dp"
+                android:paddingTop="16dp">
+
+                <xime.ui.menu.SubHeaderMenu
+                    android:id="@+id/dualaritySubHeader"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@android:color/transparent" />
+
+                <!-- Similarity Score Gauge Card -->
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:cardCornerRadius="20dp"
+                    app:cardBackgroundColor="?attr/colorSurfaceVariant"
+                    app:cardElevation="0dp"
+                    android:layout_marginBottom="20dp">
+
+                    <xime.ui.layout.RelativeLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:padding="20dp">
+
+                        <xime.ui.view.TextView
+                            android:id="@+id/tvDualarityScoreLabel"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Dualarity Similarity Score"
+                            android:textColor="?attr/colorOnSurface"
+                            android:textSize="16sp"
+                            android:textStyle="bold" />
+
+                        <xime.ui.view.TextView
+                            android:id="@+id/tvDualarityScoreValue"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_below="@id/tvDualarityScoreLabel"
+                            android:layout_marginTop="8dp"
+                            android:text="0.0%"
+                            android:textColor="@color/yellow_primary"
+                            android:textSize="32sp"
+                            android:textStyle="bold" />
+
+                        <xime.ui.bar.LinearProgressBar
+                            android:id="@+id/dualarityProgressBar"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_below="@id/tvDualarityScoreValue"
+                            android:layout_marginTop="12dp"
+                            app:xoerisProgressStyle="style6"
+                            app:xoerisProgressHeight="12dp"
+                            app:xoerisProgressColor="@color/yellow_primary"
+                            app:xoerisTrackColor="?attr/colorSurface"
+                            app:xoerisMax="100"
+                            app:xoerisProgress="0" />
+
+                        <xime.ui.view.TextView
+                            android:id="@+id/tvDualarityMatchSummary"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_below="@id/dualarityProgressBar"
+                            android:layout_marginTop="8dp"
+                            android:text="No active comparison"
+                            android:textColor="@color/text_secondary"
+                            android:textSize="12sp" />
+
+                    </xime.ui.layout.RelativeLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <!-- Document Inputs -->
+                <xime.ui.view.TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/source_text"
+                    android:textColor="@color/text_primary"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    android:layout_marginBottom="8dp" />
+
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="match_parent"
+                    android:layout_height="120dp"
+                    app:cardCornerRadius="16dp"
+                    app:cardBackgroundColor="?attr/colorSurfaceVariant"
+                    app:cardElevation="0dp"
+                    android:layout_marginBottom="16dp">
+
+                    <xime.ui.common.TextField
+                        android:id="@+id/etDualaritySource"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:background="@android:color/transparent"
+                        android:fontFamily="monospace"
+                        android:gravity="top|start"
+                        android:hint="Paste or select source code/text…"
+                        android:padding="12dp"
+                        android:textColor="?attr/colorOnSurface"
+                        android:textSize="12sp" />
+                </com.google.android.material.card.MaterialCardView>
+
+                <xime.ui.view.TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/target_text"
+                    android:textColor="@color/text_primary"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    android:layout_marginBottom="8dp" />
+
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="match_parent"
+                    android:layout_height="120dp"
+                    app:cardCornerRadius="16dp"
+                    app:cardBackgroundColor="?attr/colorSurfaceVariant"
+                    app:cardElevation="0dp"
+                    android:layout_marginBottom="20dp">
+
+                    <xime.ui.common.TextField
+                        android:id="@+id/etDualarityTarget"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:background="@android:color/transparent"
+                        android:fontFamily="monospace"
+                        android:gravity="top|start"
+                        android:hint="Paste or select reference code/text…"
+                        android:padding="12dp"
+                        android:textColor="?attr/colorOnSurface"
+                        android:textSize="12sp" />
+                </com.google.android.material.card.MaterialCardView>
+
+                <!-- Analyze Button -->
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnRunDualarity"
+                    android:layout_width="match_parent"
+                    android:layout_height="52dp"
+                    app:cornerRadius="16dp"
+                    android:backgroundTint="@color/yellow_primary"
+                    android:text="@string/analyze_similarity"
+                    android:textColor="@color/yellow_on_primary"
+                    android:textStyle="bold"
+                    android:textSize="14sp" />
+
+            </xime.ui.layout.LinearLayout>
+        </xime.ui.layout.FlowLayout>
+
+    </xime.ui.layout.ReflectLayout>
+
+</xime.ui.layout.RelativeLayout>

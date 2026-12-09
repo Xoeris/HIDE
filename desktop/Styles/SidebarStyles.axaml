@@ -1,0 +1,181 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <!-- Styles of the two sidebar views. They live at application level because Voltrix mode moves the Assistant and Explorer
+       content between LeftSidebarView and RightSidebarView, and a style defined inside a view only applies below that view. -->
+    <!-- from LeftSidebarView -->
+    <Style Selector="Button.gitTool">
+      <Setter Property="Width" Value="22"/>
+      <Setter Property="Height" Value="22"/>
+      <Setter Property="Margin" Value="2,0,0,0"/>
+      <Setter Property="Padding" Value="0"/>
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="BorderThickness" Value="0"/>
+      <Setter Property="Foreground"  Value="{DynamicResource T_AAAAAA}"/>
+      <Setter Property="FontSize" Value="12"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="HorizontalContentAlignment" Value="Center"/>
+      <Setter Property="VerticalContentAlignment" Value="Center"/>
+    </Style>
+    <Style Selector="Button.gitTool:pointerover /template/ ContentPresenter">
+      <Setter Property="Foreground" Value="{DynamicResource IconHoverForegroundBrush}"/>
+      <Setter Property="CornerRadius" Value="3"/>
+      <Setter Property="Background" Value="Transparent"/>
+    </Style>
+    <Style Selector="Button.gitTool:pressed /template/ ContentPresenter">
+      <Setter Property="Foreground" Value="{DynamicResource IconHoverForegroundBrush}"/>
+      <Setter Property="Background" Value="Transparent"/>
+    </Style>
+    <Style Selector="Button.gitTool /template/ ContentPresenter">
+      <Setter Property="CornerRadius" Value="3"/>
+    </Style>
+    <Style Selector="Button.extTab">
+      <Setter Property="FontSize" Value="11"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="Padding" Value="6,4"/>
+      <Setter Property="BorderThickness" Value="0"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="HorizontalAlignment" Value="Stretch"/>
+      <Setter Property="HorizontalContentAlignment" Value="Center"/>
+    </Style>
+    <Style Selector="Button.extTab /template/ ContentPresenter">
+      <Setter Property="CornerRadius" Value="3"/>
+    </Style>
+    <Style Selector="Button.chip">
+      <Setter Property="Background"  Value="{DynamicResource T_1E1E22}"/>
+      <Setter Property="Foreground"  Value="{DynamicResource T_888899}"/>
+      <Setter Property="BorderThickness" Value="0"/>
+      <Setter Property="Padding" Value="8,3"/>
+      <Setter Property="Margin" Value="0,0,4,0"/>
+      <Setter Property="FontSize" Value="10"/>
+      <Setter Property="Cursor" Value="Hand"/>
+    </Style>
+    <Style Selector="Button.chip /template/ ContentPresenter">
+      <Setter Property="CornerRadius" Value="10"/>
+    </Style>
+  
+    <!-- from RightSidebarView -->
+    <Style Selector="Button.assistantHdr">
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="Foreground"  Value="{DynamicResource T_888888}"/>
+      <Setter Property="BorderThickness" Value="0"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Margin" Value="2,0"/>
+      <Setter Property="Padding" Value="4"/>
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Border x:Name="BtnBorder" Background="{TemplateBinding Background}" CornerRadius="4" Padding="{TemplateBinding Padding}">
+            <ContentPresenter x:Name="PART_ContentPresenter" Content="{TemplateBinding Content}"/>
+          </Border>
+        </ControlTemplate>
+      </Setter>
+    </Style>
+    <Style Selector="Button.assistantHdr:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Foreground" Value="{DynamicResource IconHoverForegroundBrush}"/>
+      <Setter Property="Background" Value="Transparent"/>
+    </Style>
+    <Style Selector="Button.assistantHdr:pressed /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Foreground" Value="{DynamicResource IconHoverForegroundBrush}"/>
+      <Setter Property="Background" Value="Transparent"/>
+    </Style>
+    <Style Selector="ToggleButton.tbSel">
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="Foreground"  Value="{DynamicResource T_CCCCCC}"/>
+      <Setter Property="BorderThickness" Value="0"/>
+      <Setter Property="Margin" Value="0,0,2,0"/>
+      <Setter Property="VerticalAlignment" Value="Center"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Border x:Name="ToggleBorder" Background="Transparent" CornerRadius="6" Padding="4,4">
+            <ContentPresenter x:Name="PART_ContentPresenter" Content="{TemplateBinding Content}"/>
+          </Border>
+        </ControlTemplate>
+      </Setter>
+    </Style>
+    <Style Selector="ToggleButton.tbSel:checked /template/ Border#ToggleBorder">
+      <Setter Property="Background" Value="{DynamicResource IconPressedBackgroundBrush}"/>
+    </Style>
+
+    <!-- Popup rows -->
+    <Style Selector="Button.popRow">
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="BorderThickness" Value="0"/>
+      <Setter Property="Padding" Value="8,6"/>
+      <Setter Property="Margin" Value="4,0,4,4"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="HorizontalAlignment" Value="Stretch"/>
+      <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+    </Style>
+    <Style Selector="Button.popRow /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="CornerRadius" Value="6"/>
+    </Style>
+    <Style Selector="Button.popRow:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource IconHoverBackgroundBrush}"/>
+    </Style>
+    <Style Selector="Button.popRow:pressed /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource IconPressedBackgroundBrush}"/>
+    </Style>
+
+    <!-- Green pill switch -->
+    <Style Selector="CheckBox.sw">
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="VerticalAlignment" Value="Center"/>
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Border x:Name="SwitchTrack" Width="30" Height="16" CornerRadius="8" Background="{DynamicResource T_00C896}" Padding="2">
+            <Ellipse x:Name="SwitchThumb" Width="12" Height="12" Fill="{DynamicResource T_FFFFFF}" HorizontalAlignment="Right"/>
+          </Border>
+        </ControlTemplate>
+      </Setter>
+    </Style>
+    <Style Selector="CheckBox.sw:unchecked /template/ Border#SwitchTrack">
+      <Setter Property="Background"  Value="{DynamicResource T_3E424B}"/>
+    </Style>
+    <Style Selector="CheckBox.sw:unchecked /template/ Ellipse#SwitchThumb">
+      <Setter Property="HorizontalAlignment" Value="Left"/>
+    </Style>
+    <Style Selector="CheckBox.sw:pointerover /template/ Border#SwitchTrack">
+      <Setter Property="Opacity" Value="0.9"/>
+    </Style>
+
+    <Style Selector="Button.bannerRetry">
+      <Setter Property="Margin" Value="10,0,6,0"/>
+      <Setter Property="Padding" Value="8,3"/>
+      <Setter Property="Background"  Value="{DynamicResource T_2A2212}"/>
+      <Setter Property="Foreground"  Value="{DynamicResource T_FFC94A}"/>
+      <Setter Property="BorderBrush"  Value="{DynamicResource T_6B4E00}"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="FontSize" Value="11"/>
+      <Setter Property="Cursor" Value="Hand"/>
+    </Style>
+    <Style Selector="Button.bannerRetry /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="CornerRadius" Value="4"/>
+    </Style>
+    <Style Selector="Button.bannerRetry:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource IconHoverBackgroundBrush}"/>
+    </Style>
+  
+
+  <!-- Voltrix task list: a quiet selection instead of Fluent's accent blue. -->
+  <Style Selector="ListBox#VoltrixTaskList ListBoxItem">
+    <Setter Property="Padding" Value="10,7"/>
+    <Setter Property="Margin" Value="6,1"/>
+    <Setter Property="CornerRadius" Value="5"/>
+  </Style>
+  <Style Selector="ListBox#VoltrixTaskList ListBoxItem:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background"  Value="{DynamicResource T_1A1C21}"/>
+  </Style>
+  <Style Selector="ListBox#VoltrixTaskList ListBoxItem:selected /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background"  Value="{DynamicResource T_23262D}"/>
+  </Style>
+  <Style Selector="ListBox#VoltrixTaskList ListBoxItem:selected:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background"  Value="{DynamicResource T_282B33}"/>
+  </Style>
+
+  <!-- Assistant toolbar toggles (tbSel) draw their own hover / checked look on ToggleBorder. Their template reuses the name PART_ContentPresenter,
+       so Fluent's state styles also paint that element with the accent blue. Every state is pinned back to transparent here. -->
+  <Style Selector="ToggleButton.tbSel /template/ ContentPresenter#PART_ContentPresenter, ToggleButton.tbSel:pointerover /template/ ContentPresenter#PART_ContentPresenter, ToggleButton.tbSel:pressed /template/ ContentPresenter#PART_ContentPresenter, ToggleButton.tbSel:checked /template/ ContentPresenter#PART_ContentPresenter, ToggleButton.tbSel:checked:pointerover /template/ ContentPresenter#PART_ContentPresenter, ToggleButton.tbSel:checked:pressed /template/ ContentPresenter#PART_ContentPresenter, ToggleButton.tbSel:focus-visible /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="Transparent"/>
+    <Setter Property="BorderBrush" Value="Transparent"/>
+  </Style>
+</Styles>

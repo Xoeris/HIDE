@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=HIDE
+GenericName=Code Editor
+Comment=Offline code editor and IDE with Assistant AI
+Exec=/usr/lib/voltrix/hide/HIDE %F
+Icon=voltrix-hide
+Terminal=false
+Categories=Development;IDE;TextEditor;
+StartupWMClass=HIDE
+Keywords=hide;ide;code;editor;horizone;

@@ -1,0 +1,156 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:chrome="using:Avalonia.Controls.Chrome"
+             xmlns:dt="using:Avalonia.Markup.Xaml.Templates"
+             x:Class="HIDE.App"
+             xmlns:local="using:HIDE"
+             RequestedThemeVariant="Dark">
+             <!-- "Default" ThemeVariant follows system theme variant. "Dark" or "Light" are other available options. -->
+
+    <Application.DataTemplates>
+        <local:ViewLocator />
+    </Application.DataTemplates>
+
+    <Application.Resources>
+        <ResourceDictionary>
+            <!-- Custom drawn decorations: caption buttons explicitly pinned top-right,
+                 no fullscreen button, transparent drag fill so our title bar shows through.
+                 PART_ names keep Avalonia's min/max/close wiring + native hit-testing. -->
+            <ControlTheme x:Key="{x:Type chrome:WindowDrawnDecorations}" TargetType="chrome:WindowDrawnDecorations">
+                <Setter Property="DefaultTitleBarHeight" Value="38" />
+                <Setter Property="DefaultFrameThickness" Value="0" />
+                <Setter Property="DefaultShadowThickness" Value="0" />
+                <Setter Property="Template">
+                    <dt:WindowDrawnDecorationsTemplate>
+                        <chrome:WindowDrawnDecorationsContent>
+                            <chrome:WindowDrawnDecorationsContent.Underlay>
+                                <Panel x:Name="PART_UnderlayWrapper">
+                                    <Border x:Name="PART_WindowBorder"
+                                            Background="{DynamicResource SystemControlTransparentBrush}"
+                                            BorderThickness="{TemplateBinding FrameThickness}"
+                                            BorderBrush="{DynamicResource SystemControlForegroundBaseMediumBrush}"
+                                            IsHitTestVisible="False" />
+                                    <Panel x:Name="PART_TitleBar" VerticalAlignment="Top"
+                                           Height="{TemplateBinding TitleBarHeight}"
+                                           Background="{DynamicResource TitleBarBackgroundBrush}"
+                                           IsVisible="{TemplateBinding HasTitleBar}"
+                                           WindowDecorationProperties.ElementRole="TitleBar" />
+                                </Panel>
+                            </chrome:WindowDrawnDecorationsContent.Underlay>
+                            <chrome:WindowDrawnDecorationsContent.Overlay>
+                                <Panel x:Name="PART_OverlayWrapper">
+                                    <!-- Caption buttons pinned top-right (no fullscreen button).
+                                         ElementRole gives each button its native behavior,
+                                         including the real Windows snap-layout flyout on maximize hover. -->
+                                    <StackPanel x:Name="PART_OverlayPanel"
+                                                VerticalAlignment="Top"
+                                                HorizontalAlignment="Right"
+                                                Height="{TemplateBinding TitleBarHeight}"
+                                                IsVisible="{TemplateBinding HasTitleBar}"
+                                                Orientation="Horizontal"
+                                                Spacing="2"
+                                                TextElement.FontSize="10">
+                                        <Button x:Name="PART_MinimizeButton" Height="{TemplateBinding TitleBarHeight}" VerticalAlignment="Stretch"
+                                                Theme="{StaticResource FluentDrawnCaptionButton}"
+                                                WindowDecorationProperties.ElementRole="MinimizeButton">
+                                            <Viewbox Width="11" Margin="2">
+                                                <Path Stretch="UniformToFill"
+                                                      Fill="{DynamicResource CaptionButtonForeground}"
+                                                      Data="M2048 1229v-205h-2048v205h2048z" />
+                                            </Viewbox>
+                                        </Button>
+                                        <Button x:Name="PART_MaximizeButton" Height="{TemplateBinding TitleBarHeight}" VerticalAlignment="Stretch"
+                                                Theme="{StaticResource FluentDrawnCaptionButton}"
+                                                WindowDecorationProperties.ElementRole="MaximizeButton">
+                                            <Panel>
+                                                <Viewbox Width="11" Margin="2"
+                                                         IsVisible="{Binding $parent[Window].WindowState, Converter={x:Static ObjectConverters.NotEqual}, ConverterParameter={x:Static WindowState.Maximized}}">
+                                                    <Viewbox.RenderTransform>
+                                                        <RotateTransform Angle="-90" />
+                                                    </Viewbox.RenderTransform>
+                                                    <Path Stretch="UniformToFill"
+                                                          Fill="{DynamicResource CaptionButtonForeground}"
+                                                          Data="M2048 2048v-2048h-2048v2048h2048zM1843 1843h-1638v-1638h1638v1638z" />
+                                                </Viewbox>
+                                                <local:SvgIcon Source="avares://HIDE/resources/svgs/xoeris_window_restore.svg"
+                                                               Width="11" Height="11" Margin="2" StretchMode="RawViewBox"
+                                                               Foreground="{DynamicResource CaptionButtonForeground}"
+                                                               IsVisible="{Binding $parent[Window].WindowState, Converter={x:Static ObjectConverters.Equal}, ConverterParameter={x:Static WindowState.Maximized}}" />
+                                            </Panel>
+                                        </Button>
+                                        <Button x:Name="PART_CloseButton" Height="{TemplateBinding TitleBarHeight}" VerticalAlignment="Stretch"
+                                                Theme="{StaticResource FluentDrawnCaptionButton}"
+                                                WindowDecorationProperties.ElementRole="CloseButton">
+                                            <Viewbox Width="11" Margin="2">
+                                                <Path Stretch="UniformToFill"
+                                                      Fill="{DynamicResource CaptionButtonForeground}"
+                                                      Data="M1169 1024l879 -879l-145 -145l-879 879l-879 -879l-145 145l879 879l-879 879l145 145l879 -879l879 879l145 -145z" />
+                                            </Viewbox>
+                                        </Button>
+                                    </StackPanel>
+                                </Panel>
+                            </chrome:WindowDrawnDecorationsContent.Overlay>
+                            <chrome:WindowDrawnDecorationsContent.FullscreenPopover>
+                                <Panel Height="{TemplateBinding DefaultTitleBarHeight}"
+                                       VerticalAlignment="Top"
+                                       Background="{DynamicResource SystemControlBackgroundChromeMediumLowBrush}"
+                                       WindowDecorationProperties.ElementRole="TitleBar">
+                                    <TextBlock Text="{TemplateBinding Title}"
+                                               VerticalAlignment="Center"
+                                               Margin="12,0,0,0"
+                                               FontSize="12" />
+                                    <StackPanel HorizontalAlignment="Right"
+                                                Orientation="Horizontal"
+                                                Spacing="2"
+                                                TextElement.FontSize="10">
+                                        <Button x:Name="PART_PopoverCloseButton"
+                                                Theme="{StaticResource FluentDrawnCaptionButton}"
+                                                WindowDecorationProperties.ElementRole="CloseButton">
+                                            <Viewbox Width="11" Margin="2">
+                                                <Path Stretch="UniformToFill"
+                                                      Fill="{DynamicResource CaptionButtonForeground}"
+                                                      Data="M1169 1024l879 -879l-145 -145l-879 879l-879 -879l-145 145l879 879l-879 879l145 145l879 -879l879 879l145 -145z" />
+                                            </Viewbox>
+                                        </Button>
+                                    </StackPanel>
+                                </Panel>
+                            </chrome:WindowDrawnDecorationsContent.FullscreenPopover>
+                        </chrome:WindowDrawnDecorationsContent>
+                    </dt:WindowDrawnDecorationsTemplate>
+                </Setter>
+            </ControlTheme>
+        </ResourceDictionary>
+    </Application.Resources>
+
+    <Application.Styles>
+        <!-- Fluent derives every "accent" state (focus underlines, selected list items, checked toggles, progress, selection highlight) from
+             one colour, which is blue by default. HIDE's accent is its gold. -->
+        <FluentTheme>
+            <FluentTheme.Palettes>
+                <ColorPaletteResources x:Key="Dark" Accent="#FFC94A" />
+            </FluentTheme.Palettes>
+        </FluentTheme>
+        <StyleInclude Source="avares://HIDE/Styles/IDEStyles.axaml"/>
+        <StyleInclude Source="avares://HIDE/Styles/SidebarStyles.axaml"/>
+        <!-- Caption button hover: subtle light for minimize/maximize, red for close (matches WPF WinChromeButton). -->
+        <Style Selector="Button#PART_MinimizeButton:pointerover /template/ ContentPresenter, Button#PART_MaximizeButton:pointerover /template/ ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource IconHoverBackgroundBrush}"/>
+        </Style>
+        <Style Selector="Button#PART_MinimizeButton:pressed /template/ ContentPresenter, Button#PART_MaximizeButton:pressed /template/ ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource IconPressedBackgroundBrush}"/>
+        </Style>
+        <Style Selector="Button#PART_CloseButton:pointerover /template/ ContentPresenter">
+            <Setter Property="Background" Value="#E81123"/>
+        </Style>
+        <Style Selector="Button#PART_CloseButton:pressed /template/ ContentPresenter">
+            <Setter Property="Background" Value="#F1707A"/>
+        </Style>
+        <Style Selector="Button#PART_CloseButton:pointerover Path">
+            <Setter Property="Fill" Value="White"/>
+        </Style>
+        <!-- Hide Avalonia 12's default-theme fullscreen caption button (kept as fallback) -->
+        <Style Selector="Button#PART_FullScreenButton">
+            <Setter Property="IsVisible" Value="False" />
+        </Style>
+    </Application.Styles>
+</Application>

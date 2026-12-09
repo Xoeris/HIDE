@@ -1,0 +1,180 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:HIDE.ViewModels"
+             xmlns:v="using:HIDE.Views"
+             xmlns:diff="using:HIDE.Dualarity.Diff"
+             x:Class="HIDE.Views.DualarityPanelView"
+             x:DataType="vm:DualarityPanelViewModel"
+             Background="{DynamicResource T_1A1A1E}">
+  <UserControl.Styles>
+    <Style Selector="TextBlock.section">
+      <Setter Property="Foreground"  Value="{DynamicResource T_8A8E9B}"/>
+      <Setter Property="FontSize" Value="10.5"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="Margin" Value="0,8,0,3"/>
+    </Style>
+    <Style Selector="TextBox.field">
+      <Setter Property="Background"  Value="{DynamicResource T_141416}"/>
+      <Setter Property="Foreground"  Value="{DynamicResource T_EEEEEE}"/>
+      <Setter Property="BorderBrush"  Value="{DynamicResource T_2B2B30}"/>
+      <Setter Property="MinHeight" Value="0"/>
+      <Setter Property="Padding" Value="6,4"/>
+    </Style>
+  </UserControl.Styles>
+
+  <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+  <Grid Margin="12,6,12,10" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,150">
+    <!-- Main document -->
+    <StackPanel Grid.Row="0">
+      <TextBlock Text="MAIN DOCUMENT" Classes="section"/>
+      <Grid ColumnDefinitions="*,Auto">
+        <TextBlock Text="{Binding MainDocumentName}" Foreground="{DynamicResource T_EEEEEE}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"
+                   ToolTip.Tip="{Binding MainDocumentPath}"/>
+        <Button x:Name="ChooseMainBtn" Grid.Column="1" Content="Choose..." Classes="inactive" Padding="10,3" MinHeight="0"/>
+      </Grid>
+    </StackPanel>
+
+    <!-- References -->
+    <StackPanel Grid.Row="1">
+      <Grid ColumnDefinitions="*,Auto,Auto">
+        <TextBlock Text="REFERENCE DOCUMENTS" Classes="section"/>
+        <Button x:Name="AddRefsBtn" Grid.Column="1" Content="Add..." Classes="inactive" Padding="10,3" MinHeight="0" Margin="0,6,4,0"
+                ToolTip.Tip="Add documents to compare against (PDF, DOCX, TXT)"/>
+        <Button Grid.Column="2" Content="Clear" Classes="inactive" Padding="10,3" MinHeight="0" Margin="0,6,0,0" Command="{Binding ClearReferencesCommand}"/>
+      </Grid>
+      <ListBox x:Name="ReferenceList" MaxHeight="96" ItemsSource="{Binding ReferenceDocuments}" IsVisible="{Binding HasReferences}"
+               Background="{DynamicResource T_141416}" BorderBrush="{DynamicResource T_2B2B30}" BorderThickness="1" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+        <ListBox.ItemTemplate>
+          <DataTemplate x:DataType="vm:ReferenceDocument">
+            <Grid ColumnDefinitions="*,Auto">
+              <TextBlock Text="{Binding Name}" Foreground="{DynamicResource T_EEEEEE}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" ToolTip.Tip="{Binding Path}"/>
+              <Button Name="RemoveRefBtn" Grid.Column="1" Tag="{Binding}" Content="✕" FontSize="9" Padding="5,1" MinHeight="0" Margin="6,0,0,0"
+                      Background="Transparent" BorderThickness="0" Foreground="{DynamicResource T_888899}" Cursor="Hand" ToolTip.Tip="Remove this reference"/>
+            </Grid>
+          </DataTemplate>
+        </ListBox.ItemTemplate>
+      </ListBox>
+      <TextBlock Text="{Binding ReferenceSummary}" Foreground="{DynamicResource T_8A8E9B}" FontSize="10.5" TextWrapping="Wrap" Margin="0,2,0,0"/>
+    </StackPanel>
+
+    <!-- Options -->
+    <StackPanel Grid.Row="2">
+      <TextBlock Text="OPTIONS" Classes="section"/>
+      <Grid ColumnDefinitions="Auto,*,Auto,*" Margin="0,0,0,4">
+        <TextBlock Text="Flag at" Foreground="{DynamicResource T_8A8E9B}" VerticalAlignment="Center" Margin="0,0,4,0"/>
+        <NumericUpDown Grid.Column="1" Value="{Binding LowThreshold}" Minimum="0" Maximum="100" Increment="5" FormatString="0" Margin="0,0,8,0"
+                       ToolTip.Tip="Percentage at or above which a result is flagged (yellow)"/>
+        <TextBlock Grid.Column="2" Text="High at" Foreground="{DynamicResource T_8A8E9B}" VerticalAlignment="Center" Margin="0,0,4,0"/>
+        <NumericUpDown Grid.Column="3" Value="{Binding HighThreshold}" Minimum="0" Maximum="100" Increment="5" FormatString="0"
+                       ToolTip.Tip="Percentage above which a result is high risk (red)"/>
+      </Grid>
+      <CheckBox Content="Compare whole paragraphs instead of sentences" IsChecked="{Binding ParagraphGranularity}" Foreground="{DynamicResource T_EEEEEE}" Margin="0,0,0,6"/>
+
+      <Border Background="{DynamicResource T_202024}" BorderBrush="{DynamicResource T_2B2B30}" BorderThickness="1" CornerRadius="6" Padding="8,6" Margin="0,4,0,8">
+        <StackPanel>
+          <Grid ColumnDefinitions="*,Auto">
+            <CheckBox Content="Enable web search" IsChecked="{Binding EnableWebSearch}" Foreground="{DynamicResource T_EEEEEE}" FontWeight="SemiBold" VerticalAlignment="Center"/>
+            <ComboBox x:Name="WebProviderBox" Grid.Column="1" Width="130" IsEnabled="{Binding EnableWebSearch}">
+              <ComboBoxItem Content="DuckDuckGo"/>
+              <ComboBoxItem Content="Google"/>
+            </ComboBox>
+          </Grid>
+          <Grid ColumnDefinitions="*,Auto" Margin="0,6,0,0" IsVisible="{Binding EnableWebSearch}">
+            <TextBlock Text="{Binding WebCaveatText}" Foreground="{DynamicResource T_8A8E9B}" TextWrapping="Wrap" FontSize="10.5" VerticalAlignment="Center"/>
+            <TextBlock Grid.Column="1" Text="{Binding WebQuotaText}" Foreground="{DynamicResource T_FFC94A}" FontSize="10.5" FontWeight="SemiBold" Margin="8,0,0,0" VerticalAlignment="Center"/>
+          </Grid>
+          <Grid ColumnDefinitions="Auto,*,Auto,*" Margin="0,6,0,0" IsVisible="{Binding IsGoogleSelected}">
+            <TextBlock Text="API Key" Foreground="{DynamicResource T_8A8E9B}" VerticalAlignment="Center" Margin="0,0,6,0"/>
+            <TextBox Grid.Column="1" Classes="field" Text="{Binding GoogleApiKey}" PasswordChar="•" Margin="0,0,12,0"/>
+            <TextBlock Grid.Column="2" Text="Engine ID (cx)" Foreground="{DynamicResource T_8A8E9B}" VerticalAlignment="Center" Margin="0,0,6,0"/>
+            <TextBox Grid.Column="3" Classes="field" Text="{Binding GoogleCx}"/>
+          </Grid>
+        </StackPanel>
+      </Border>
+
+      <Grid ColumnDefinitions="*,Auto,Auto">
+        <Button Grid.Column="0" Content="Run Analysis" Classes="primary" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Margin="0,0,4,0" Command="{Binding RunAnalysisCommand}"/>
+        <Button Grid.Column="1" Content="Export Report..." Classes="inactive" Padding="12,5" Margin="0,0,4,0" Command="{Binding ExportReportCommand}"/>
+        <Button Grid.Column="2" Content="Cancel" Classes="inactive" Padding="12,5" Command="{Binding CancelCommand}"/>
+      </Grid>
+    </StackPanel>
+
+    <!-- Status -->
+    <StackPanel Grid.Row="3" Margin="0,6,0,4">
+      <ProgressBar Height="3" Minimum="0" Maximum="1" Value="{Binding ProgressFraction}" Foreground="{DynamicResource T_FFC94A}" Background="{DynamicResource T_202024}" IsVisible="{Binding IsRunning}"/>
+      <TextBlock Text="{Binding StatusText}" Foreground="{DynamicResource T_8A8E9B}" TextWrapping="Wrap" Margin="0,3,0,0"/>
+      <TextBlock Text="{Binding SummaryText}" Foreground="{DynamicResource T_EEEEEE}" Margin="0,2,0,0"/>
+      <Border Background="{DynamicResource T_4A3B10}" BorderBrush="{DynamicResource T_7A6420}" BorderThickness="1" CornerRadius="6" Padding="6,3" Margin="0,4,0,0"
+              IsVisible="{Binding WarningText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+        <TextBlock Text="{Binding WarningText}" Foreground="{DynamicResource T_FFE6A8}" TextWrapping="Wrap" FontSize="11"/>
+      </Border>
+    </StackPanel>
+
+    <!-- Results -->
+    <Border Grid.Row="4" Height="240" BorderBrush="{DynamicResource T_2B2B30}" BorderThickness="1">
+      <Grid RowDefinitions="Auto,*">
+        <Grid Background="{DynamicResource T_202024}" ColumnDefinitions="52,44,*,110,52" Height="22">
+          <TextBlock Grid.Column="0" Text="%" Foreground="{DynamicResource T_8A8E9B}" FontWeight="SemiBold" FontSize="11" Margin="6,0" VerticalAlignment="Center"/>
+          <TextBlock Grid.Column="1" Text="Web" Foreground="{DynamicResource T_8A8E9B}" FontWeight="SemiBold" FontSize="11" VerticalAlignment="Center"/>
+          <TextBlock Grid.Column="2" Text="Segment" Foreground="{DynamicResource T_8A8E9B}" FontWeight="SemiBold" FontSize="11" VerticalAlignment="Center"/>
+          <TextBlock Grid.Column="3" Text="Source" Foreground="{DynamicResource T_8A8E9B}" FontWeight="SemiBold" FontSize="11" VerticalAlignment="Center"/>
+          <TextBlock Grid.Column="4" Text="At" Foreground="{DynamicResource T_8A8E9B}" FontWeight="SemiBold" FontSize="11" VerticalAlignment="Center"/>
+        </Grid>
+        <ListBox x:Name="ResultsList" Grid.Row="1" ItemsSource="{Binding Results}" SelectedItem="{Binding SelectedRow, Mode=TwoWay}"
+                 Background="Transparent" BorderThickness="0" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+          <ListBox.Styles>
+            <Style Selector="ListBoxItem"><Setter Property="Padding" Value="0"/><Setter Property="MinHeight" Value="0"/></Style>
+          </ListBox.Styles>
+          <ListBox.ItemTemplate>
+            <DataTemplate x:DataType="vm:DualarityRowViewModel">
+              <Grid ColumnDefinitions="52,44,*,110,52" Margin="0,1" Background="Transparent">
+                <Border Background="{Binding Band, Converter={x:Static v:DualarityConverters.BandBrush}}" CornerRadius="2" Padding="4,1" Margin="4,1">
+                  <TextBlock Text="{Binding ScorePercent, StringFormat={}{0:0}}" Foreground="{DynamicResource T_111111}" FontWeight="SemiBold" HorizontalAlignment="Center"/>
+                </Border>
+                <Border Grid.Column="1" IsVisible="{Binding HasWebHits}" Background="{DynamicResource T_202024}" BorderBrush="{DynamicResource T_2B2B30}" BorderThickness="1" CornerRadius="2" Padding="4,1" Margin="1"
+                        ToolTip.Tip="This sentence also appears on the public web.">
+                  <TextBlock Text="{Binding WebHitCount, StringFormat=🌐 {0}}" Foreground="{DynamicResource T_EEEEEE}" FontSize="10" HorizontalAlignment="Center"/>
+                </Border>
+                <TextBlock Grid.Column="2" Text="{Binding SentenceText}" Foreground="{DynamicResource T_EEEEEE}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" Margin="4,0"
+                           ToolTip.Tip="{Binding SentenceText}"/>
+                <TextBlock Grid.Column="3" Text="{Binding SourceName}" Foreground="{DynamicResource T_EEEEEE}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
+                <TextBlock Grid.Column="4" Text="{Binding LocationText}" Foreground="{DynamicResource T_EEEEEE}" VerticalAlignment="Center"/>
+              </Grid>
+            </DataTemplate>
+          </ListBox.ItemTemplate>
+        </ListBox>
+      </Grid>
+    </Border>
+
+    <GridSplitter Grid.Row="5" Height="4" HorizontalAlignment="Stretch" Background="{DynamicResource T_2B2B30}"/>
+
+    <!-- Diff -->
+    <Border Grid.Row="6" Background="{DynamicResource T_202024}" BorderBrush="{DynamicResource T_2B2B30}" BorderThickness="1" CornerRadius="6" Padding="6">
+      <Grid RowDefinitions="Auto,*">
+        <Grid ColumnDefinitions="*,Auto" Margin="0,0,0,4">
+          <TextBlock Foreground="{DynamicResource T_8A8E9B}" FontSize="10.5" FontWeight="SemiBold" VerticalAlignment="Center"
+                     Text="{Binding SelectedRow.StrategyName, StringFormat=COMPARISON · {0}, FallbackValue=COMPARISON}"/>
+          <Button Grid.Column="1" Content="Open source" Classes="inactive" Padding="8,2" MinHeight="0"
+                  Command="{Binding OpenMatchCommand}" CommandParameter="{Binding SelectedRow}"
+                  ToolTip.Tip="Open the reference document at the matched location"/>
+        </Grid>
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+          <StackPanel>
+            <TextBlock Text="Your text vs. the matched reference — shared wording is highlighted." Foreground="{DynamicResource T_8A8E9B}" FontSize="10.5" Margin="0,0,0,4" TextWrapping="Wrap"/>
+            <ItemsControl ItemsSource="{Binding DiffRuns}">
+              <ItemsControl.ItemsPanel><ItemsPanelTemplate><WrapPanel/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="diff:DiffRun">
+                  <Border Background="{Binding Kind, Converter={x:Static v:DualarityConverters.DiffBrush}}" CornerRadius="2" Margin="0,1,3,1" Padding="2,0">
+                    <TextBlock Text="{Binding Text}" Foreground="{DynamicResource T_EEEEEE}" TextWrapping="Wrap"/>
+                  </Border>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </StackPanel>
+        </ScrollViewer>
+      </Grid>
+    </Border>
+  </Grid>
+  </ScrollViewer>
+</UserControl>

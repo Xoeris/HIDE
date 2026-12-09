@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Background TrackEntity -->
+    <item android:id="@android:id/background">
+        <shape>
+            <corners android:radius="10dp" />
+            <solid android:color="#33FFFFFF" />
+        </shape>
+    </item>
+
+    <!-- Progress TrackEntity -->
+    <item android:id="@android:id/progress">
+        <scale android:scaleWidth="100%">
+            <layer-list>
+                <!-- Blue Progress Bar -->
+                <item>
+                    <shape>
+                        <corners android:radius="10dp" />
+                        <solid android:color="@color/primary" />
+                    </shape>
+                </item>
+                <!-- White Thumb at the end of progress -->
+                <item
+                    android:gravity="end|center_vertical"
+                    android:right="4dp">
+                    <shape android:shape="oval">
+                        <solid android:color="@color/white" />
+                        <size android:width="12dp" android:height="12dp" />
+                    </shape>
+                </item>
+            </layer-list>
+        </scale>
+    </item>
+</layer-list>

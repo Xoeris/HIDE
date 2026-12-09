@@ -1,0 +1,220 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:m="using:HIDE.Models"
+             x:Class="HIDE.Views.IDE.ModalOverlaysView">
+  <UserControl.Styles>
+    <!-- Dialog / palette panel -->
+    <Style Selector="Border.dlgPanel">
+      <Setter Property="Background"  Value="{DynamicResource T_1F1F1F}"/>
+      <Setter Property="BorderBrush"  Value="{DynamicResource T_333333}"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="CornerRadius" Value="6"/>
+      <Setter Property="BoxShadow" Value="0 3 12 0 #73000000"/>
+    </Style>
+    <!-- Palette search box wrapper -->
+    <Style Selector="Border.dlgSearch">
+      <Setter Property="Background"  Value="{DynamicResource T_15161A}"/>
+      <Setter Property="BorderBrush"  Value="{DynamicResource T_2F333E}"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="CornerRadius" Value="6"/>
+      <Setter Property="Padding" Value="4,2"/>
+    </Style>
+    <Style Selector="TextBox.dlgInput">
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="Foreground"  Value="{DynamicResource T_ECECEC}"/>
+      <Setter Property="CaretBrush"  Value="{DynamicResource T_ECECEC}"/>
+      <Setter Property="BorderThickness" Value="0"/>
+      <Setter Property="Padding" Value="6,6"/>
+      <Setter Property="FontSize" Value="13"/>
+    </Style>
+    <Style Selector="TextBox.dlgInput:focus /template/ Border#PART_BorderElement, TextBox.dlgInput:pointerover /template/ Border#PART_BorderElement">
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="BorderThickness" Value="0"/>
+    </Style>
+    <!-- Palette list rows -->
+    <Style Selector="ListBox.dlgList ListBoxItem">
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="Padding" Value="8,6"/>
+      <Setter Property="Margin" Value="0,1"/>
+      <Setter Property="BorderThickness" Value="0"/>
+      <Setter Property="CornerRadius" Value="6"/>
+    </Style>
+    <Style Selector="ListBox.dlgList ListBoxItem:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background"  Value="{DynamicResource T_2A2D37}"/>
+    </Style>
+    <Style Selector="ListBox.dlgList ListBoxItem:selected /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background"  Value="{DynamicResource T_2D313E}"/>
+    </Style>
+    <!-- Dialog buttons -->
+    <Style Selector="Button.dlgBtn">
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="Foreground"  Value="{DynamicResource T_CCCCCC}"/>
+      <Setter Property="BorderBrush"  Value="{DynamicResource T_333333}"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="Padding" Value="14,6"/>
+      <Setter Property="CornerRadius" Value="4"/>
+      <Setter Property="Cursor" Value="Hand"/>
+    </Style>
+    <Style Selector="Button.dlgBtn:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource IconHoverBackgroundBrush}"/>
+      <Setter Property="Foreground" Value="{DynamicResource IconHoverForegroundBrush}"/>
+    </Style>
+    <Style Selector="Button.dlgAccent">
+      <Setter Property="Background" Value="{DynamicResource IconHoverBackgroundBrush}"/>
+      <Setter Property="Foreground"  Value="{DynamicResource T_FFC94A}"/>
+      <Setter Property="BorderBrush"  Value="{DynamicResource T_FFC94A}"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+    </Style>
+    <Style Selector="Button.dlgAccent:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background"  Value="{DynamicResource T_FFC94A}"/>
+      <Setter Property="BorderBrush"  Value="{DynamicResource T_FFC94A}"/>
+      <Setter Property="Foreground"  Value="{DynamicResource T_181818}"/>
+    </Style>
+    <Style Selector="Button.dlgDanger">
+      <Setter Property="Background"  Value="{DynamicResource T_2D1E1E}"/>
+      <Setter Property="Foreground"  Value="{DynamicResource T_FF6B6B}"/>
+      <Setter Property="BorderBrush"  Value="{DynamicResource T_5A2A2A}"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+    </Style>
+    <Style Selector="Button.dlgDanger:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background"  Value="{DynamicResource T_FF6B6B}"/>
+      <Setter Property="BorderBrush"  Value="{DynamicResource T_FF6B6B}"/>
+      <Setter Property="Foreground"  Value="{DynamicResource T_181818}"/>
+    </Style>
+    <Style Selector="TextBlock.dlgHint">
+      <Setter Property="Foreground"  Value="{DynamicResource T_666D7D}"/>
+      <Setter Property="FontSize" Value="11"/>
+      <Setter Property="VerticalAlignment" Value="Center"/>
+    </Style>
+  </UserControl.Styles>
+
+  <Grid>
+    <!-- UNDO CHAT CONFIRMATION -->
+    <Grid x:Name="UndoChatConfirmOverlay" Background="{DynamicResource T_80000000}" IsVisible="False">
+      <Border Classes="dlgPanel" VerticalAlignment="Center" HorizontalAlignment="Center" Width="380" Padding="20" Margin="0,3,8,8">
+        <StackPanel>
+          <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+            <Border Width="28" Height="28" CornerRadius="6" Background="{DynamicResource T_2D3139}" Margin="0,0,10,0">
+              <Path Data="M 12 5 L 7 10 L 12 15 M 8 10 H 15 C 17.5 10 19 11.5 19 14 C 19 16.5 17.5 18 15 18 H 10"
+                    Stroke="{DynamicResource T_FFC94A}" StrokeThickness="1.5" StrokeLineCap="Round" Width="14" Height="14" Stretch="Uniform"
+                    HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <TextBlock Text="Undo Message Turn" Foreground="{DynamicResource T_FFFFFF}" FontSize="14" FontWeight="SemiBold" VerticalAlignment="Center"/>
+          </StackPanel>
+          <TextBlock Text="Are you sure you want to undo this turn? This will revert the conversation history from this message onwards."
+                     Foreground="{DynamicResource T_AAAAAA}" FontSize="12" TextWrapping="Wrap" LineHeight="18" Margin="0,0,0,20"/>
+          <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button x:Name="UndoChatCancelBtn" Content="Cancel" Classes="dlgBtn" Margin="0,0,8,0"/>
+            <Button x:Name="UndoChatConfirmBtn" Content="Undo Turn" Classes="dlgBtn dlgAccent"/>
+          </StackPanel>
+        </StackPanel>
+      </Border>
+    </Grid>
+
+    <!-- DELETE CHAT CONFIRMATION -->
+    <Grid x:Name="DeleteChatConfirmOverlay" Background="{DynamicResource T_80000000}" IsVisible="False">
+      <Border Classes="dlgPanel" VerticalAlignment="Center" HorizontalAlignment="Center" Width="380" Padding="20" Margin="0,3,8,8">
+        <StackPanel>
+          <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+            <Border Width="28" Height="28" CornerRadius="6" Background="{DynamicResource T_2D3139}" Margin="0,0,10,0">
+              <Path Data="M6,19A2,2 0 0,0 8,21H16A2,2 0 0,0 18,19V7H6V19M19,4H15.5L14.5,3H9.5L8.5,4H5V6H19V4Z" Fill="{DynamicResource T_FF6B6B}"
+                    Width="14" Height="14" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <TextBlock Text="Delete Chat" Foreground="{DynamicResource T_FFFFFF}" FontSize="14" FontWeight="SemiBold" VerticalAlignment="Center"/>
+          </StackPanel>
+          <TextBlock Text="Are you sure you want to delete this chat? This action cannot be undone."
+                     Foreground="{DynamicResource T_AAAAAA}" FontSize="12" TextWrapping="Wrap" LineHeight="18" Margin="0,0,0,20"/>
+          <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button x:Name="DeleteChatCancelBtn" Content="Cancel" Classes="dlgBtn" Margin="0,0,8,0"/>
+            <Button x:Name="DeleteChatConfirmBtn" Content="Delete" Classes="dlgBtn dlgDanger"/>
+          </StackPanel>
+        </StackPanel>
+      </Border>
+    </Grid>
+
+    <!-- AI CHAT HISTORY PALETTE -->
+    <Grid x:Name="AIChatHistoryOverlay" Background="{DynamicResource T_66000000}" IsVisible="False">
+      <Border Classes="dlgPanel" VerticalAlignment="Top" HorizontalAlignment="Center" Width="560" Margin="0,85,0,0" Padding="8">
+        <Grid RowDefinitions="Auto,*,Auto">
+          <Border Classes="dlgSearch">
+            <TextBox x:Name="AIChatHistorySearchInput" Classes="dlgInput" Watermark="Search all convos..."/>
+          </Border>
+          <ListBox x:Name="AIChatHistoryList" Grid.Row="1" Classes="dlgList" Background="Transparent" BorderThickness="0" Margin="0,8,0,4" MaxHeight="380"
+                   ScrollViewer.HorizontalScrollBarVisibility="Disabled"/>
+          <Border Grid.Row="2" BorderBrush="{DynamicResource T_282A33}" BorderThickness="0,1,0,0" Margin="0,4,0,0" Padding="4,6,4,2">
+            <Grid>
+              <TextBlock Text="&#x2191;&#x2193; to navigate" Classes="dlgHint" HorizontalAlignment="Left"/>
+              <TextBlock Text="&#x21B5; to select" Classes="dlgHint" HorizontalAlignment="Right"/>
+            </Grid>
+          </Border>
+        </Grid>
+      </Border>
+    </Grid>
+
+    <!-- AI CHAT WORKSPACE SELECT -->
+    <Grid x:Name="AIChatWorkspaceSelectOverlay" Background="{DynamicResource T_66000000}" IsVisible="False">
+      <Border Classes="dlgPanel" VerticalAlignment="Top" HorizontalAlignment="Center" Width="560" Margin="0,150,0,0">
+        <Grid RowDefinitions="Auto,*,Auto">
+          <Border Classes="dlgSearch" Margin="12,12,12,8">
+            <TextBox x:Name="AIChatWorkspaceSelectSearchInput" Classes="dlgInput" Watermark="select where to open the conversation"/>
+          </Border>
+          <ListBox x:Name="AIChatWorkspaceSelectList" Grid.Row="1" Classes="dlgList" Background="Transparent" BorderThickness="0" Margin="12,0,12,8" MaxHeight="260"
+                   ScrollViewer.HorizontalScrollBarVisibility="Disabled"/>
+          <Border Grid.Row="2" BorderBrush="{DynamicResource T_282A33}" BorderThickness="0,1,0,0" Margin="12,0,12,8" Padding="4,6,4,2">
+            <Grid>
+              <TextBlock Text="&#x2191;&#x2193; to navigate" Classes="dlgHint" HorizontalAlignment="Left"/>
+              <TextBlock Text="&#x21B5; to select &#xB7; Esc to close" Classes="dlgHint" HorizontalAlignment="Right"/>
+            </Grid>
+          </Border>
+        </Grid>
+      </Border>
+    </Grid>
+
+    <!-- ATTACHMENT PREVIEW -->
+    <Grid x:Name="AttachmentPreviewOverlay" Background="{DynamicResource T_80000000}" IsVisible="False">
+      <Border Classes="dlgPanel" CornerRadius="8" VerticalAlignment="Center" HorizontalAlignment="Center" MaxWidth="720" MaxHeight="600" Padding="12">
+        <Grid RowDefinitions="Auto,*,Auto">
+          <Grid Grid.Row="0" Margin="0,0,0,8" ColumnDefinitions="*,Auto">
+            <TextBlock x:Name="AttachmentPreviewTitle" Text="Attachment" Foreground="{DynamicResource T_FFFFFF}" FontSize="13" FontWeight="SemiBold" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+            <Button x:Name="AttachmentPreviewCloseBtn" Classes="bare" Grid.Column="1" Content="&#x2715;" Background="Transparent" Foreground="{DynamicResource T_AAAAAA}" BorderThickness="0"
+                    Cursor="Hand" ToolTip.Tip="Close" Width="24" Height="24" Margin="8,0,0,0" Padding="0"
+                    HorizontalContentAlignment="Center" VerticalContentAlignment="Center"/>
+          </Grid>
+          <Image x:Name="AttachmentPreviewImage" Grid.Row="1" MaxWidth="696" MaxHeight="440" Stretch="Uniform" IsVisible="False"/>
+          <!-- Video host: MediaElement has no Avalonia equivalent; a Border stands in until a video control is chosen -->
+          <Border x:Name="AttachmentPreviewVideo" Grid.Row="1" MaxWidth="696" MaxHeight="440" IsVisible="False"/>
+          <Button x:Name="AttachmentOpenExternalBtn" Grid.Row="2" Content="Open externally" Background="{DynamicResource T_2A2D37}" Foreground="{DynamicResource T_CCCCCC}" BorderBrush="{DynamicResource T_353545}"
+                  BorderThickness="1" Padding="10,4" Margin="0,8,0,0" Cursor="Hand" HorizontalAlignment="Right" FontSize="11" CornerRadius="4"/>
+        </Grid>
+      </Border>
+    </Grid>
+
+    <!-- COMMAND PALETTE -->
+    <Grid x:Name="CommandPaletteOverlay" Background="{DynamicResource T_80000000}" IsVisible="False">
+      <Border Classes="dlgPanel" VerticalAlignment="Top" HorizontalAlignment="Center" Width="600" Margin="0,50,0,0" Padding="8">
+        <Grid RowDefinitions="Auto,Auto,Auto">
+          <Border Classes="dlgSearch">
+            <TextBox x:Name="CommandPaletteInput" Classes="dlgInput" Watermark="Type a command or search..."/>
+          </Border>
+          <ListBox x:Name="CommandPaletteList" Grid.Row="1" Classes="dlgList" Background="Transparent" BorderThickness="0" Margin="0,8,0,0" MaxHeight="300"
+                   ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+            <ListBox.ItemTemplate>
+              <DataTemplate x:DataType="m:CommandPaletteItem">
+                <Grid ColumnDefinitions="*,Auto">
+                  <TextBlock Text="{Binding Name}" Foreground="{DynamicResource T_ECECEC}" FontSize="13" TextTrimming="CharacterEllipsis"/>
+                  <TextBlock Grid.Column="1" Text="{Binding Subtext}" Foreground="{DynamicResource T_6C7280}" FontSize="11" Margin="16,0,0,0" TextTrimming="CharacterEllipsis" MaxWidth="260"/>
+                </Grid>
+              </DataTemplate>
+            </ListBox.ItemTemplate>
+          </ListBox>
+          <Border Grid.Row="2" BorderBrush="{DynamicResource T_282A33}" BorderThickness="0,1,0,0" Margin="0,4,0,0" Padding="4,6,4,2">
+            <Grid>
+              <TextBlock Text="&#x2191;&#x2193; to navigate" Classes="dlgHint" HorizontalAlignment="Left"/>
+              <TextBlock Text="&#x21B5; to select &#xB7; Esc to close" Classes="dlgHint" HorizontalAlignment="Right"/>
+            </Grid>
+          </Border>
+        </Grid>
+      </Border>
+    </Grid>
+  </Grid>
+</UserControl>

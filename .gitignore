@@ -1,0 +1,67 @@
+# Build output
+bin/
+!desktop/core/bin/
+desktop/core/bin/*.pdb
+desktop/core/bin/*.exp
+desktop/core/bin/*.ilk
+obj/
+**/core/editor-core/x64/
+**/core/editor-core/ARM64/
+**/core/editor-core/obj/
+*.user
+.vs/
+.vscode/
+.idea/
+
+# Installers and release packages (built by the scripts, attached to releases)
+outputs/
+
+# Language servers are downloaded by desktop/tools/fetch_language_servers.py during the build
+desktop/LanguageServers/
+
+# Python caches
+__pycache__/
+*.pyc
+
+# OS files
+Thumbs.db
+.DS_Store
+desktop.ini
+
+# >>> secrets and build output (added for the GitHub upload)
+*.keystore
+*.jks
+*.p12
+*.pfx
+local.properties
+.env
+.env.*
+*.hprof
+*.apk
+*.aab
+*.xem
+*.log
+*.pyc
+__pycache__/
+.gradle/
+.cxx/
+node_modules/
+.backup/
+.vs/
+obj/
+publish/
+**/bin/Debug/
+**/bin/Release/
+**/android/**/build/
+**/android/build/
+# <<<
+# holds an API key
+settings.backup.json
+
+# raw AI test logs
+Tests/chat-suite/results_*.json
+Tests/chat-suite/retry-results/
+Tests/chat-suite/run1-results/
+desktop/Tests/chat-suite/results_*.json
+desktop/Tests/chat-suite/retry-results/
+desktop/Tests/chat-suite/run1-results/
