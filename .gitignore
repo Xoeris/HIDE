@@ -1,9 +1,9 @@
 # Build output
 bin/
-!desktop/core/bin/
-desktop/core/bin/*.pdb
-desktop/core/bin/*.exp
-desktop/core/bin/*.ilk
+!Desktop/core/bin/
+Desktop/core/bin/*.pdb
+Desktop/core/bin/*.exp
+Desktop/core/bin/*.ilk
 obj/
 **/core/editor-core/x64/
 **/core/editor-core/ARM64/
@@ -16,8 +16,8 @@ obj/
 # Installers and release packages (built by the scripts, attached to releases)
 outputs/
 
-# Language servers are downloaded by desktop/tools/fetch_language_servers.py during the build
-desktop/LanguageServers/
+# Language servers are downloaded by Desktop/tools/fetch_language_servers.py during the build
+Desktop/LanguageServers/
 
 # Python caches
 __pycache__/
@@ -52,8 +52,8 @@ obj/
 publish/
 **/bin/Debug/
 **/bin/Release/
-**/android/**/build/
-**/android/build/
+**/Android/**/build/
+**/Android/build/
 # <<<
 # holds an API key
 settings.backup.json
@@ -62,6 +62,6 @@ settings.backup.json
 Tests/chat-suite/results_*.json
 Tests/chat-suite/retry-results/
 Tests/chat-suite/run1-results/
-desktop/Tests/chat-suite/results_*.json
-desktop/Tests/chat-suite/retry-results/
-desktop/Tests/chat-suite/run1-results/
+Desktop/Tests/chat-suite/results_*.json
+Desktop/Tests/chat-suite/retry-results/
+Desktop/Tests/chat-suite/run1-results/

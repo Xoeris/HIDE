@@ -11,7 +11,7 @@ case "$app_arg" in
     */*) echo 'Use an application name or its full Applications path.' >&2; exit 1 ;;
     *) project_dir="$apps_dir/$app_arg" ;;
 esac
-if [ -d "$project_dir/android" ]; then project_dir="$project_dir/android"; fi
+if [ -d "$project_dir/Android" ]; then project_dir="$project_dir/Android"; fi
 [ -f "$project_dir/settings.gradle" ] || [ -f "$project_dir/settings.gradle.kts" ] || { echo "Gradle project not found: $project_dir" >&2; exit 1; }
 PATH=/data/data/com.tom.rv2ide/files/usr/bin:/system/bin
 JAVA_HOME=/data/user/0/com.tom.rv2ide/files/usr/lib/jvm/java-21-openjdk

@@ -207,7 +207,7 @@
   </ItemGroup>
 
   <!-- The integrated terminal is XCU's view, compiled from the Voltrix sources so both stay identical.
-       Voltrix/hide (the synced copy) finds them one level up; priv-apps/HIDE/desktop two. -->
+       Voltrix/hide (the synced copy) finds them one level up; priv-apps/HIDE/Desktop two. -->
   <PropertyGroup>
     <VoltrixDir Condition="Exists('$(MSBuildProjectDirectory)/../xcu/terminal/TerminalView.cs')">..</VoltrixDir>
     <VoltrixDir Condition="'$(VoltrixDir)' == ''">../../Voltrix</VoltrixDir>

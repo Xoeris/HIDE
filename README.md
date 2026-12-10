@@ -3,7 +3,7 @@
 HIDE, short for Horizone IDE, is a desktop code editor and development suite with an agentic AI assistant, a Language Server client, a Git view,
 an integrated terminal, a built-in browser and media viewers, and a document similarity tool. It is written in C# on
 Avalonia and .NET 10. The text editor itself is a native C++ engine hosted inside the UI. A companion Android app lives
-in `android/`.
+in `Android/`.
 
 The source is public and the license is proprietary: you can read, build and run it for yourself, but you cannot
 redistribute it or reuse it. See [License](#license).
@@ -68,7 +68,7 @@ rectangle, draw a text run, measure text).
 
 ## The editor
 
-`desktop/core/editor-core` holds `HIDEEditorCore`, about 8,000 lines of C++ in these parts: the document (text buffer,
+`Desktop/core/editor-core` holds `HIDEEditorCore`, about 8,000 lines of C++ in these parts: the document (text buffer,
 undo, carets), the view (viewport, selection, folding, search, clipboard and input handling), the renderer, the minimap
 renderer, a flat C API for P/Invoke, and the optional pieces described below. The managed side only exchanges plain
 values with it (offsets, line numbers, packed colours), so no managed objects cross the boundary.
@@ -84,14 +84,14 @@ that loads and runs a small local model file.
 
 ## Language servers
 
-`desktop/Lsp` is a client for the Language Server Protocol: completion, hover, go to definition, diagnostics and
+`Desktop/Lsp` is a client for the Language Server Protocol: completion, hover, go to definition, diagnostics and
 multi-root workspace folders. Servers run as separate processes over standard input and output, one per configured
 language (`LspServerConfig`). Because the native editor and LSP both count text in UTF-16 code units, `LspPositionMapper`
 only has to do line arithmetic. It can work from a text snapshot as well as from the live editor, which matters when a
 rename or a multi-edit format has to convert thousands of positions without a P/Invoke call for each one.
 
-Servers are fetched per platform by `desktop/tools/fetch_language_servers.py`. This tree contains the Windows builds
-(`desktop/LanguageServers/win-x64`, `win-arm64`: Node.js, clangd, Pyright, ShellCheck) with their notices in
+Servers are fetched per platform by `Desktop/tools/fetch_language_servers.py`. This tree contains the Windows builds
+(`Desktop/LanguageServers/win-x64`, `win-arm64`: Node.js, clangd, Pyright, ShellCheck) with their notices in
 `THIRD-PARTY-NOTICES.txt`.
 
 ## The AI assistant
@@ -138,11 +138,11 @@ for the match view, and web search providers (DuckDuckGo and Google Programmable
 Extensions declare a manifest and register sidebar panels through `ExtensionApi`; a marketplace service lists them. Themes
 are Dark, Light and Deep Blue and switch live. The default keymap is the Xoeris profile, and a VS Code compatibility
 profile is included. Any shortcut can be re-recorded, including two-step chords, and the settings are plain JSON. The UI is
-translated through the language files in `desktop/Languages`.
+translated through the language files in `Desktop/Languages`.
 
 ## Android app
 
-`android/` is a separate Android application (package `com.xoeris.android.app.hide`, minSdk 24, targetSdk 36) with a
+`Android/` is a separate Android application (package `com.xoeris.android.app.hide`, minSdk 24, targetSdk 36) with a
 mobile project browser and editor, workspace synchronisation, a Python runtime through Chaquopy, and a terminal. It is
 built with Gradle. Release signing reads the keystore passwords from the environment variables `HIDE_KEYSTORE_PASSWORD`
 and `HIDE_KEY_PASSWORD`; the keystore itself is not in this repository.
@@ -160,7 +160,7 @@ and `HIDE_KEY_PASSWORD`; the keystore itself is not in this repository.
 
 ## Architecture and flows
 
-The diagrams follow `desktop/AI/agent/AgentEngine.cs`, `desktop/Lsp`, `desktop/Dualarity` and `desktop/Editor`.
+The diagrams follow `Desktop/AI/agent/AgentEngine.cs`, `Desktop/Lsp`, `Desktop/Dualarity` and `Desktop/Editor`.
 
 ### Architecture
 
@@ -328,14 +328,14 @@ flowchart TD
 ## Building
 
 Requirements: .NET 10 SDK, and on Windows the Visual Studio C++ build tools for `HIDEEditorCore`. The editor-core Visual
-Studio projects (`desktop/core/editor-core/*.vcxproj`) build the native DLLs.
+Studio projects (`Desktop/core/editor-core/*.vcxproj`) build the native DLLs.
 
 ```sh
-dotnet build desktop/HIDE.csproj
-python3 desktop/tools/fetch_language_servers.py     # language servers for your platform
+dotnet build Desktop/HIDE.csproj
+python3 Desktop/tools/fetch_language_servers.py     # language servers for your platform
 ```
 
-Android: `cd android && ./gradlew :app:assembleDebug`. A release build needs your own keystore and the two environment
+Android: `cd Android && ./gradlew :app:assembleDebug`. A release build needs your own keystore and the two environment
 variables above.
 
 ## Configuration and data
