@@ -203,22 +203,22 @@
   </Target>
 
   <ItemGroup>
-    <Compile Include="../../shared/ManualDpiSettings.cs" Link="Shared/ManualDpiSettings.cs" />
+    <Compile Include="$(VoltrixDir)/shared/standalone/ManualDpiSettings.cs" Link="Shared/ManualDpiSettings.cs" />
   </ItemGroup>
 
   <!-- The integrated terminal is XCU's view, compiled from the Voltrix sources so both stay identical.
        Voltrix/hide (the synced copy) finds them one level up; priv-apps/HIDE/Desktop two. -->
   <PropertyGroup>
-    <VoltrixDir Condition="Exists('$(MSBuildProjectDirectory)/../xcu/terminal/TerminalView.cs')">..</VoltrixDir>
+    <VoltrixDir Condition="Exists('$(MSBuildProjectDirectory)/../XCU/terminal/TerminalView.cs')">..</VoltrixDir>
     <VoltrixDir Condition="'$(VoltrixDir)' == ''">../../Voltrix</VoltrixDir>
     <ImplicitUsings>enable</ImplicitUsings>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
   </PropertyGroup>
-  <Target Name="RequireVoltrix" BeforeTargets="CoreCompile" Condition="!Exists('$(VoltrixDir)/xcu/terminal/TerminalView.cs')">
+  <Target Name="RequireVoltrix" BeforeTargets="CoreCompile" Condition="!Exists('$(VoltrixDir)/XCU/terminal/TerminalView.cs')">
     <Error Text="HIDE's terminal is built from the Voltrix sources. Put the Voltrix folder beside the HIDE folder." />
   </Target>
   <ItemGroup>
-    <Compile Include="$(VoltrixDir)/xcu/terminal/TerminalView.cs;$(VoltrixDir)/xcu/terminal/TerminalEmulator.cs;$(VoltrixDir)/xcu/terminal/TerminalLinks.cs;$(VoltrixDir)/xcu/terminal/TerminalTheme.cs;$(VoltrixDir)/xcu/terminal/Pty.cs;$(VoltrixDir)/xcu/terminal/Diag.cs" Link="Xcu/%(Filename)%(Extension)" />
+    <Compile Include="$(VoltrixDir)/XCU/terminal/TerminalView.cs;$(VoltrixDir)/XCU/terminal/TerminalEmulator.cs;$(VoltrixDir)/XCU/terminal/TerminalLinks.cs;$(VoltrixDir)/XCU/terminal/TerminalTheme.cs;$(VoltrixDir)/XCU/terminal/Pty.cs;$(VoltrixDir)/XCU/terminal/Diag.cs" Link="Xcu/%(Filename)%(Extension)" />
     <Compile Include="$(VoltrixDir)/shared/AccentTheme.cs" Link="Shared/AccentTheme.cs" />
   </ItemGroup>
 </Project>
