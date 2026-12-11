@@ -104,7 +104,16 @@ internal static class GlassBlur
         Visual.IsVisibleProperty.Changed.AddClassHandler<Control>((control, e) => { if (e.NewValue is true) Opened(control); });
         Control.LoadedEvent.AddClassHandler<PopupRoot>((popup, _) => Later(() =>
         {
-            if (popup.ParentTopLevel is { } owner) Frost(popup, owner, () => Offset(popup, owner));
+            if (popup.ParentTopLevel is not { } owner) return;
+            // A submenu hangs off another popup, but what shows through it is the window under them all.
+            var window = owner;
+            while (window is PopupRoot { ParentTopLevel: { } above }) window = above;
+            Frost(popup, window, () =>
+            {
+                var at = Offset(popup, owner);
+                for (var parent = owner; parent is PopupRoot { ParentTopLevel: { } next } inner; parent = next) at += Offset(inner, next);
+                return at;
+            });
         }));
         Control.LoadedEvent.AddClassHandler<OverlayPopupHost>((host, _) => Later(() => Apply(host)));
         Window.WindowOpenedEvent.AddClassHandler<Window>((window, _) => Later(() =>
@@ -136,11 +145,44 @@ internal static class GlassBlur
 
     private static void Later(Action action) => Dispatcher.UIThread.Post(action, DispatcherPriority.Loaded);
 
-    private static Point Offset(TopLevel popup, TopLevel owner)
+    /// <summary>Where a popup sits in the picture of the window it belongs to.</summary>
+    private static Point Offset(PopupRoot popup, TopLevel owner)
     {
+        if (Wayland(popup) is { } asked)
+        {
+            var at = asked - owner.Bounds.Position; // a window's own frame is part of its surface but not of its picture
+            // The compositor does not say if it moved the popup. A window filling the screen shows when it had to.
+            if (owner is Window { WindowState: WindowState.Maximized or WindowState.FullScreen })
+                at = new Point(Math.Clamp(at.X, 0, Math.Max(0, owner.Bounds.Width - popup.Bounds.Width)),
+                    Math.Clamp(at.Y, 0, Math.Max(0, owner.Bounds.Height - popup.Bounds.Height)));
+            return at;
+        }
         var a = popup.PointToScreen(default);
         var b = owner.PointToScreen(default);
         return new Point((a.X - b.X) / owner.RenderScaling, (a.Y - b.Y) / owner.RenderScaling);
+    }
+
+    /// <summary>
+    /// Wayland never tells an app where its popups are (PointToScreen says 0,0), so this works the place out from what the
+    /// popup asked the compositor for. Avalonia keeps that request private; null on other platforms.
+    /// </summary>
+    private static Point? Wayland(PopupRoot popup)
+    {
+        const BindingFlags any = BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.DeclaredOnly;
+        object? platform = null;
+        for (var type = popup.GetType(); type is not null && platform is null; type = type.BaseType)
+            platform = type.GetProperty("PlatformImpl", any)?.GetValue(popup);
+        var request = platform?.GetType().GetField("_lastPositioner", any)?.GetValue(platform);
+        if (request is null) return null;
+        object? Get(string name) => request.GetType().GetProperty(name)?.GetValue(request);
+        if (Get("AnchorRect") is not Rect anchor || Get("Size") is not Size size || Get("Offset") is not Point offset) return null;
+        var from = Get("Anchor")?.ToString() ?? "";
+        var towards = Get("Gravity")?.ToString() ?? "";
+        var x = from.Contains("Left") ? anchor.Left : from.Contains("Right") ? anchor.Right : anchor.Center.X;
+        var y = from.Contains("Top") ? anchor.Top : from.Contains("Bottom") ? anchor.Bottom : anchor.Center.Y;
+        x -= towards.Contains("Left") ? size.Width : towards.Contains("Right") ? 0 : size.Width / 2;
+        y -= towards.Contains("Top") ? size.Height : towards.Contains("Bottom") ? 0 : size.Height / 2;
+        return new Point(x, y) + offset;
     }
 
     private static void Frost(Control floating, TopLevel owner, Func<Point> position)
