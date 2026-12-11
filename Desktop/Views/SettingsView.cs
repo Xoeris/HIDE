@@ -400,7 +400,16 @@ public sealed class SettingsView : UserControl
                 card.Children.Add(BuildRow(cat.Items[i]));
             }
         stack.Children.Add(new Border { Background = Card, BorderBrush = CardLine, BorderThickness = new Thickness(1), CornerRadius = new CornerRadius(8), ClipToBounds = true, Child = card });
-        if (cat.Name == "General") stack.Children.Add(new Xoeris.Shared.DpiSettingsSection());
+        if (cat.Name == "General")
+        {
+            var blur = new Grid { Margin = new Thickness(18, 12), ColumnDefinitions = new ColumnDefinitions("*,Auto") };
+            blur.Children.Add(new TextBlock { Text = "Blur style of menus, popups and dialogs", FontSize = 13, Foreground = B("#CCCCCC"), VerticalAlignment = VerticalAlignment.Center });
+            var picker = Xoeris.Shared.GlassBlur.Picker();
+            Grid.SetColumn(picker, 1);
+            blur.Children.Add(picker);
+            stack.Children.Add(new Border { Background = Card, BorderBrush = CardLine, BorderThickness = new Thickness(1), CornerRadius = new CornerRadius(8), Margin = new Thickness(0, 12, 0, 0), Child = blur });
+            stack.Children.Add(new Xoeris.Shared.DpiSettingsSection());
+        }
         return stack;
     }
 
