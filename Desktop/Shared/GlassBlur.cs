@@ -1,6 +1,9 @@
 using System;
+using System.IO;
 using System.Linq;
+using System.Reflection;
 using System.Runtime.CompilerServices;
+using System.Runtime.InteropServices;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.Presenters;
@@ -8,27 +11,87 @@ using Avalonia.Controls.Primitives;
 using Avalonia.Interactivity;
 using Avalonia.Media;
 using Avalonia.Media.Imaging;
+using Avalonia.Platform;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
 
 namespace Xoeris.Shared;
 
 /// <summary>
-/// The Xoeris glass style: menus, popups, tooltips and dialogs show the window behind them, blurred, under a tint of their own
-/// colour. Avalonia has no backdrop filter, so the glass is a picture of the window taken when the popup opens.
+/// The Xoeris blur style: menus, popups, tooltips and dialogs show the window behind them, blurred, under a tint of their own
+/// colour. Avalonia has no backdrop filter, so this is a picture of the window taken when the popup opens.
+/// It comes in two materials, <see cref="Style"/>: Crystal (the default: clear and vivid) and Glass (frosted and darker).
 /// Adding this file to a project is enough for menus, popups, tooltips and dialog windows. A dialog drawn inside a window
 /// gets <c>Classes="glass-layer"</c> on the layer that dims the window: the card in it becomes glass each time it shows.
 /// </summary>
 internal static class GlassBlur
 {
-    private const byte Tint = 0xB8;
-    private const double Radius = 36;
+    public const string Crystal = "crystal", Glass = "glass";
+
     private const double Spill = 48; // keeps the blurred picture's soft edges outside the glass
 
     private const string Layer = "glass-layer";
 
     /// <summary>The plain colour a surface had before it became glass, so it can be frosted again.</summary>
     private static readonly ConditionalWeakTable<Control, object> Colours = new();
+
+    /// <summary>The app's own choice, or else the Voltrix panel material, or else Crystal.</summary>
+    public static string Style
+    {
+        get => Read(OwnFile) ?? Read(Path.Combine(Config, "voltrix", "blur-style.json")) ?? Crystal;
+        set
+        {
+            try
+            {
+                Directory.CreateDirectory(Path.GetDirectoryName(OwnFile)!);
+                File.WriteAllText(OwnFile, value);
+            }
+            catch (Exception e) when (e is IOException or UnauthorizedAccessException)
+            {
+                Console.Error.WriteLine($"[glass] {e.Message}");
+            }
+        }
+    }
+
+    private static string Config => Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData, Environment.SpecialFolderOption.DoNotVerify);
+
+    // A Hub and its editor are one app, so they share the choice.
+    private static string OwnFile => Path.Combine(Config, "xoeris", "blur-style",
+        (Assembly.GetEntryAssembly()?.GetName().Name ?? "app").Replace("Hub", ""));
+
+    private static string? Read(string file)
+    {
+        try
+        {
+            if (!File.Exists(file)) return null;
+            var text = File.ReadAllText(file);
+            return text.Contains(Glass) ? Glass : text.Contains(Crystal) ? Crystal : null;
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException)
+        {
+            return null;
+        }
+    }
+
+    /// <summary>The Crystal / Glass choice, for an app's settings page.</summary>
+    public static ComboBox Picker()
+    {
+        var box = new ComboBox { ItemsSource = new[] { "Crystal", "Glass" }, SelectedIndex = Style == Glass ? 1 : 0, MinWidth = 140 };
+        box.SelectionChanged += (_, _) => Style = box.SelectedIndex == 1 ? Glass : Crystal;
+        return box;
+    }
+
+    /// <summary>The same choice as a submenu, for an app without a settings page.</summary>
+    public static MenuItem Menu()
+    {
+        var crystal = new MenuItem { Header = "Crystal", ToggleType = MenuItemToggleType.Radio };
+        var glass = new MenuItem { Header = "Glass", ToggleType = MenuItemToggleType.Radio };
+        var menu = new MenuItem { Header = "Blur Style", ItemsSource = new[] { crystal, glass } };
+        crystal.Click += (_, _) => Style = Crystal;
+        glass.Click += (_, _) => Style = Glass;
+        menu.SubmenuOpened += (_, _) => (Style == Glass ? glass : crystal).IsChecked = true;
+        return menu;
+    }
 
     [ModuleInitializer]
     internal static void Install()
@@ -115,18 +178,60 @@ internal static class GlassBlur
         Canvas.SetLeft(picture, Spill - area.X);
         Canvas.SetTop(picture, Spill - area.Y);
         behind.Children.Add(picture);
-        behind.Effect = new BlurEffect { Radius = Radius };
+        var crystal = Style == Crystal;
+        behind.Effect = new BlurEffect { Radius = crystal ? 22 : 36 };
         behind.Measure(wide);
         behind.Arrange(new Rect(wide));
         using var blurred = new RenderTargetBitmap(new PixelSize((int)Math.Ceiling(wide.Width), (int)Math.Ceiling(wide.Height)));
         blurred.Render(behind);
 
+        using var vivid = crystal ? Crystallize(blurred) : null;
         var result = new RenderTargetBitmap(new PixelSize(Math.Max(1, (int)Math.Ceiling(area.Width)), Math.Max(1, (int)Math.Ceiling(area.Height))));
         using var draw = result.CreateDrawingContext();
         var whole = new Rect(result.Size);
-        draw.DrawImage(blurred, new Rect(Spill, Spill, area.Width, area.Height), whole);
-        draw.FillRectangle(new SolidColorBrush(Color.FromArgb(Math.Min(colour.A, Tint), colour.R, colour.G, colour.B)), whole);
+        draw.DrawImage((Bitmap?)vivid ?? blurred, new Rect(Spill, Spill, area.Width, area.Height), whole);
+        // Glass lays most of the panel's colour over the picture; Crystal only enough to read the text on it.
+        draw.FillRectangle(new SolidColorBrush(Color.FromArgb(Math.Min(colour.A, crystal ? (byte)0x80 : (byte)0xB8), colour.R, colour.G, colour.B)), whole);
+        if (crystal)
+            draw.FillRectangle(new LinearGradientBrush
+            {
+                StartPoint = new RelativePoint(0, 0, RelativeUnit.Relative),
+                EndPoint = new RelativePoint(0, 1, RelativeUnit.Relative),
+                GradientStops = { new GradientStop(Color.FromArgb(0x16, 0xF0, 0xF7, 0xFF), 0), new GradientStop(Color.FromArgb(0x03, 0xF0, 0xF7, 0xFF), 1) },
+            }, whole);
         return result;
+    }
+
+    /// <summary>The Crystal material of the Voltrix compositor: colours boosted by 1.32 and near-white areas darkened.</summary>
+    private static Bitmap Crystallize(Bitmap source)
+    {
+        var size = source.PixelSize;
+        var stride = size.Width * 4;
+        var pixels = new byte[stride * size.Height];
+        var buffer = Marshal.AllocHGlobal(pixels.Length);
+        try
+        {
+            source.CopyPixels(new PixelRect(size), buffer, pixels.Length, stride);
+            Marshal.Copy(buffer, pixels, 0, pixels.Length);
+            var red = source.Format == PixelFormat.Rgba8888 ? 0 : 2;
+            for (var i = 0; i < pixels.Length; i += 4)
+            {
+                double r = pixels[i + red], g = pixels[i + 1], b = pixels[i + 2 - red];
+                var luma = 0.299 * r + 0.587 * g + 0.114 * b;
+                var t = Math.Clamp((luma / 255 - 0.55) / 0.40, 0, 1);
+                var dim = 1 - 0.62 * t * t * (3 - 2 * t);
+                byte Tone(double c) => (byte)Math.Clamp((luma + (c - luma) * 1.32) * dim, 0, 255);
+                pixels[i + red] = Tone(r);
+                pixels[i + 1] = Tone(g);
+                pixels[i + 2 - red] = Tone(b);
+            }
+            Marshal.Copy(pixels, 0, buffer, pixels.Length);
+            return new Bitmap(source.Format ?? PixelFormat.Bgra8888, AlphaFormat.Premul, buffer, size, source.Dpi, stride);
+        }
+        finally
+        {
+            Marshal.FreeHGlobal(buffer);
+        }
     }
 
     /// <summary>The outermost control that paints the floating panel's background.</summary>
