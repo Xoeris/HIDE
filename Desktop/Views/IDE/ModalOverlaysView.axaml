@@ -90,7 +90,7 @@
 
   <Grid>
     <!-- UNDO CHAT CONFIRMATION -->
-    <Grid x:Name="UndoChatConfirmOverlay" Background="{DynamicResource T_80000000}" IsVisible="False">
+    <Grid x:Name="UndoChatConfirmOverlay" Classes="glass-layer" Background="{DynamicResource T_80000000}" IsVisible="False">
       <Border Classes="dlgPanel" VerticalAlignment="Center" HorizontalAlignment="Center" Width="380" Padding="20" Margin="0,3,8,8">
         <StackPanel>
           <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
@@ -112,7 +112,7 @@
     </Grid>
 
     <!-- DELETE CHAT CONFIRMATION -->
-    <Grid x:Name="DeleteChatConfirmOverlay" Background="{DynamicResource T_80000000}" IsVisible="False">
+    <Grid x:Name="DeleteChatConfirmOverlay" Classes="glass-layer" Background="{DynamicResource T_80000000}" IsVisible="False">
       <Border Classes="dlgPanel" VerticalAlignment="Center" HorizontalAlignment="Center" Width="380" Padding="20" Margin="0,3,8,8">
         <StackPanel>
           <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
@@ -133,7 +133,7 @@
     </Grid>
 
     <!-- AI CHAT HISTORY PALETTE -->
-    <Grid x:Name="AIChatHistoryOverlay" Background="{DynamicResource T_66000000}" IsVisible="False">
+    <Grid x:Name="AIChatHistoryOverlay" Classes="glass-layer" Background="{DynamicResource T_66000000}" IsVisible="False">
       <Border Classes="dlgPanel" VerticalAlignment="Top" HorizontalAlignment="Center" Width="560" Margin="0,85,0,0" Padding="8">
         <Grid RowDefinitions="Auto,*,Auto">
           <Border Classes="dlgSearch">
@@ -152,7 +152,7 @@
     </Grid>
 
     <!-- AI CHAT WORKSPACE SELECT -->
-    <Grid x:Name="AIChatWorkspaceSelectOverlay" Background="{DynamicResource T_66000000}" IsVisible="False">
+    <Grid x:Name="AIChatWorkspaceSelectOverlay" Classes="glass-layer" Background="{DynamicResource T_66000000}" IsVisible="False">
       <Border Classes="dlgPanel" VerticalAlignment="Top" HorizontalAlignment="Center" Width="560" Margin="0,150,0,0">
         <Grid RowDefinitions="Auto,*,Auto">
           <Border Classes="dlgSearch" Margin="12,12,12,8">
@@ -171,7 +171,7 @@
     </Grid>
 
     <!-- ATTACHMENT PREVIEW -->
-    <Grid x:Name="AttachmentPreviewOverlay" Background="{DynamicResource T_80000000}" IsVisible="False">
+    <Grid x:Name="AttachmentPreviewOverlay" Classes="glass-layer" Background="{DynamicResource T_80000000}" IsVisible="False">
       <Border Classes="dlgPanel" CornerRadius="8" VerticalAlignment="Center" HorizontalAlignment="Center" MaxWidth="720" MaxHeight="600" Padding="12">
         <Grid RowDefinitions="Auto,*,Auto">
           <Grid Grid.Row="0" Margin="0,0,0,8" ColumnDefinitions="*,Auto">
@@ -190,7 +190,7 @@
     </Grid>
 
     <!-- COMMAND PALETTE -->
-    <Grid x:Name="CommandPaletteOverlay" Background="{DynamicResource T_80000000}" IsVisible="False">
+    <Grid x:Name="CommandPaletteOverlay" Classes="glass-layer" Background="{DynamicResource T_80000000}" IsVisible="False">
       <Border Classes="dlgPanel" VerticalAlignment="Top" HorizontalAlignment="Center" Width="600" Margin="0,50,0,0" Padding="8">
         <Grid RowDefinitions="Auto,Auto,Auto">
           <Border Classes="dlgSearch">
