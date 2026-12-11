@@ -20,7 +20,8 @@ namespace Xoeris.Shared;
 /// <summary>
 /// The Xoeris blur style: menus, popups, tooltips and dialogs show the window behind them, blurred, under a tint of their own
 /// colour. Avalonia has no backdrop filter, so this is a picture of the window taken when the popup opens.
-/// It comes in two materials, <see cref="Style"/>: Crystal (the default: clear and vivid) and Glass (frosted and darker).
+/// It comes in two materials, <see cref="Style"/>, the same as the Voltrix compositor's: Crystal (the default: clear and
+/// vivid, with a bevelled edge that bends the backdrop and a bright rim) and Glass (flat, frosted and darker).
 /// Adding this file to a project is enough for menus, popups, tooltips and dialog windows. A dialog drawn inside a window
 /// gets <c>Classes="glass-layer"</c> on the layer that dims the window: the card in it becomes glass each time it shows.
 /// </summary>
@@ -28,12 +29,15 @@ internal static class GlassBlur
 {
     public const string Crystal = "crystal", Glass = "glass";
 
-    private const double Spill = 48; // keeps the blurred picture's soft edges outside the glass
+    private const double Spill = 64; // keeps the blurred picture's soft edges outside the glass, and feeds the bevel
+    private const double CrystalCorner = 16; // the bevel needs a round corner to follow, as on Voltrix's panels
 
     private const string Layer = "glass-layer";
 
-    /// <summary>The plain colour a surface had before it became glass, so it can be frosted again.</summary>
-    private static readonly ConditionalWeakTable<Control, object> Colours = new();
+    /// <summary>What a surface looked like before it became glass, so it can be frosted again.</summary>
+    private sealed record Plain(Color Colour, CornerRadius Corner, IBrush? Edge);
+
+    private static readonly ConditionalWeakTable<Control, Plain> Plains = new();
 
     /// <summary>The app's own choice, or else the Voltrix panel material, or else Crystal.</summary>
     public static string Style
@@ -118,7 +122,7 @@ internal static class GlassBlur
         {
             if (!layer.IsEffectivelyVisible || layer.Bounds.Width < 1) return;
             var card = Breadth(layer).OfType<Border>().FirstOrDefault(b => b.Bounds.Width > 0 && b.Bounds.Width < layer.Bounds.Width
-                && (Colours.TryGetValue(b, out _) || b.Background is ISolidColorBrush { Color.A: >= 0x80 }));
+                && (Plains.TryGetValue(b, out _) || b.Background is ISolidColorBrush { Color.A: >= 0x80 }));
             if (card is not null) Apply(card);
         });
     }
@@ -161,7 +165,9 @@ internal static class GlassBlur
 
             var back = (owner as TemplatedControl)?.Background as ISolidColorBrush;
             var under = back is { Color.A: 255 } ? back.Color : Color.FromRgb(colour.R, colour.G, colour.B);
-            set(new ImageBrush(Compose(window, new Rect(at, size), under, colour)) { Stretch = Stretch.Fill });
+            var crystal = Style == Crystal;
+            var corner = Shape(control, floating is Window, crystal);
+            set(new ImageBrush(Compose(window, new Rect(at, size), under, colour, crystal, corner)) { Stretch = Stretch.Fill });
         }
         catch (Exception e)
         {
@@ -169,8 +175,18 @@ internal static class GlassBlur
         }
     }
 
-    /// <summary>The part of the window under <paramref name="area"/>, blurred, with the tint on top.</summary>
-    private static Bitmap Compose(Bitmap window, Rect area, Color under, Color colour)
+    /// <summary>Rounds the surface for Crystal and drops its flat outline, which would hide the rim; puts them back for Glass.</summary>
+    private static double Shape(Control control, bool window, bool crystal)
+    {
+        if (control is not Border border || !Plains.TryGetValue(control, out var plain)) return 0;
+        var round = crystal && !window;
+        border.CornerRadius = round ? new CornerRadius(Math.Max(plain.Corner.TopLeft, CrystalCorner)) : plain.Corner;
+        border.BorderBrush = crystal ? Brushes.Transparent : plain.Edge;
+        return border.CornerRadius.TopLeft;
+    }
+
+    /// <summary>The part of the window under <paramref name="area"/>, blurred, in the chosen material.</summary>
+    private static Bitmap Compose(Bitmap window, Rect area, Color under, Color colour, bool crystal, double corner)
     {
         var wide = new Size(area.Width + Spill * 2, area.Height + Spill * 2);
         var behind = new Canvas { Width = wide.Width, Height = wide.Height, Background = new SolidColorBrush(under) };
@@ -178,59 +194,106 @@ internal static class GlassBlur
         Canvas.SetLeft(picture, Spill - area.X);
         Canvas.SetTop(picture, Spill - area.Y);
         behind.Children.Add(picture);
-        var crystal = Style == Crystal;
         behind.Effect = new BlurEffect { Radius = crystal ? 22 : 36 };
         behind.Measure(wide);
         behind.Arrange(new Rect(wide));
         using var blurred = new RenderTargetBitmap(new PixelSize((int)Math.Ceiling(wide.Width), (int)Math.Ceiling(wide.Height)));
         blurred.Render(behind);
 
-        using var vivid = crystal ? Crystallize(blurred) : null;
-        var result = new RenderTargetBitmap(new PixelSize(Math.Max(1, (int)Math.Ceiling(area.Width)), Math.Max(1, (int)Math.Ceiling(area.Height))));
+        var size = new PixelSize(Math.Max(1, (int)Math.Ceiling(area.Width)), Math.Max(1, (int)Math.Ceiling(area.Height)));
+        if (crystal) return Bevel(blurred, size, corner, colour);
+        var result = new RenderTargetBitmap(size);
         using var draw = result.CreateDrawingContext();
         var whole = new Rect(result.Size);
-        draw.DrawImage((Bitmap?)vivid ?? blurred, new Rect(Spill, Spill, area.Width, area.Height), whole);
-        // Glass lays most of the panel's colour over the picture; Crystal only enough to read the text on it.
-        draw.FillRectangle(new SolidColorBrush(Color.FromArgb(Math.Min(colour.A, crystal ? (byte)0x80 : (byte)0xB8), colour.R, colour.G, colour.B)), whole);
-        if (crystal)
-            draw.FillRectangle(new LinearGradientBrush
-            {
-                StartPoint = new RelativePoint(0, 0, RelativeUnit.Relative),
-                EndPoint = new RelativePoint(0, 1, RelativeUnit.Relative),
-                GradientStops = { new GradientStop(Color.FromArgb(0x16, 0xF0, 0xF7, 0xFF), 0), new GradientStop(Color.FromArgb(0x03, 0xF0, 0xF7, 0xFF), 1) },
-            }, whole);
+        draw.DrawImage(blurred, new Rect(Spill, Spill, area.Width, area.Height), whole);
+        draw.FillRectangle(new SolidColorBrush(Color.FromArgb(Math.Min(colour.A, (byte)0xB8), colour.R, colour.G, colour.B)), whole);
         return result;
     }
 
-    /// <summary>The Crystal material of the Voltrix compositor: colours boosted by 1.32 and near-white areas darkened.</summary>
-    private static Bitmap Crystallize(Bitmap source)
+    /// <summary>
+    /// The Crystal material, a port of the shader in the Voltrix compositor (Compositor/src/gpu_blur.rs): a convex bevel
+    /// that bends the blurred backdrop, splitting its colours a little, with boosted saturation, a sheen from the top and a
+    /// thin rim lit from the top left and the bottom right.
+    /// </summary>
+    private static Bitmap Bevel(Bitmap backdrop, PixelSize size, double corner, Color colour)
     {
-        var size = source.PixelSize;
-        var stride = size.Width * 4;
-        var pixels = new byte[stride * size.Height];
-        var buffer = Marshal.AllocHGlobal(pixels.Length);
+        var wide = backdrop.PixelSize;
+        var source = new byte[wide.Width * 4 * wide.Height];
+        var read = Marshal.AllocHGlobal(source.Length);
         try
         {
-            source.CopyPixels(new PixelRect(size), buffer, pixels.Length, stride);
-            Marshal.Copy(buffer, pixels, 0, pixels.Length);
-            var red = source.Format == PixelFormat.Rgba8888 ? 0 : 2;
-            for (var i = 0; i < pixels.Length; i += 4)
-            {
-                double r = pixels[i + red], g = pixels[i + 1], b = pixels[i + 2 - red];
-                var luma = 0.299 * r + 0.587 * g + 0.114 * b;
-                var t = Math.Clamp((luma / 255 - 0.55) / 0.40, 0, 1);
-                var dim = 1 - 0.62 * t * t * (3 - 2 * t);
-                byte Tone(double c) => (byte)Math.Clamp((luma + (c - luma) * 1.32) * dim, 0, 255);
-                pixels[i + red] = Tone(r);
-                pixels[i + 1] = Tone(g);
-                pixels[i + 2 - red] = Tone(b);
-            }
-            Marshal.Copy(pixels, 0, buffer, pixels.Length);
-            return new Bitmap(source.Format ?? PixelFormat.Bgra8888, AlphaFormat.Premul, buffer, size, source.Dpi, stride);
+            backdrop.CopyPixels(new PixelRect(wide), read, source.Length, wide.Width * 4);
+            Marshal.Copy(read, source, 0, source.Length);
         }
         finally
         {
-            Marshal.FreeHGlobal(buffer);
+            Marshal.FreeHGlobal(read);
+        }
+        var red = backdrop.Format == PixelFormat.Rgba8888 ? 0 : 2;
+        var blue = 2 - red;
+
+        double Sample(double x, double y, int channel) =>
+            source[(Math.Clamp((int)(y + Spill), 0, wide.Height - 1) * wide.Width + Math.Clamp((int)(x + Spill), 0, wide.Width - 1)) * 4 + channel] / 255.0;
+
+        double width = size.Width, height = size.Height, halfW = width / 2, halfH = height / 2;
+        var radius = Math.Min(corner, Math.Min(halfW, halfH));
+        var bezel = Math.Clamp(Math.Min(width, height) * 0.20, 14, 26);
+        var tint = Math.Min(colour.A, (byte)0x4C) / 255.0; // just enough of the panel's own colour to read text on it
+        var pixels = new byte[size.Width * 4 * size.Height];
+        for (var y = 0; y < size.Height; y++)
+        for (var x = 0; x < size.Width; x++)
+        {
+            double px = x + 0.5, py = y + 0.5, dx = px - halfW, dy = py - halfH;
+            double qx = Math.Abs(dx) - (halfW - radius), qy = Math.Abs(dy) - (halfH - radius);
+            double ox = Math.Max(qx, 0), oy = Math.Max(qy, 0), outside = Math.Sqrt(ox * ox + oy * oy);
+            var distance = outside + Math.Min(Math.Max(qx, qy), 0) - radius;
+            double nx, ny;
+            if (outside > 0) (nx, ny) = (ox * Math.Sign(dx) / outside, oy * Math.Sign(dy) / outside);
+            else (nx, ny) = qx > qy ? ((double)Math.Sign(dx), 0.0) : (0.0, (double)Math.Sign(dy));
+            var d = Math.Max(-distance, 0);
+            var u = 1 - Math.Clamp(d / bezel, 0, 1);
+            var u2 = u * u;
+            var bend = u2 / (1 - 0.62 * u2) * 0.62 * bezel * 1.85;
+
+            var r = Sample(px + nx * bend * 0.84, py + ny * bend * 0.84, red);
+            var g = Sample(px + nx * bend, py + ny * bend, 1);
+            var b = Sample(px + nx * bend * 1.18, py + ny * bend * 1.18, blue);
+            var luma = 0.299 * r + 0.587 * g + 0.114 * b;
+            var sheen = 0.032 + (0.006 - 0.032) * Math.Clamp(py / height, 0, 1);
+            var bright = Math.Clamp((luma - 0.55) / 0.40, 0, 1);
+            var dim = 1 - 0.62 * bright * bright * (3 - 2 * bright);
+            var dip = 1 - 0.030 * Math.Exp(-Math.Pow(d - bezel * 0.52, 2) / (bezel * bezel * 0.09));
+
+            var key = Math.Max(-0.58 * nx - 0.81 * ny, 0);
+            var rim = Math.Max(0.58 * nx + 0.81 * ny, 0);
+            var lip = Math.Exp(-Math.Pow(d - 1, 2) / 0.85);
+            var caustic = Math.Exp(-Math.Pow(d - 3.2, 2) / 3.5);
+            var curve = u2 * Math.Sqrt(u);
+            var light = (lip * (0.18 + 0.68 * key * key + 0.44 * rim * rim)
+                         + caustic * (0.06 + 0.14 * key + 0.08 * rim)
+                         + curve * (0.08 + 0.14 * key + 0.09 * rim)) * 0.55;
+
+            byte Tone(double c, double sky, byte own)
+            {
+                c = luma + (c - luma) * 1.32;
+                c = (c + (sky - c) * 0.045 + sheen) * dim * (1 - tint) + own / 255.0 * tint;
+                return (byte)Math.Round(Math.Clamp(c * dip + light * sky, 0, 1) * 255);
+            }
+            var i = (y * size.Width + x) * 4;
+            pixels[i + red] = Tone(r, 0.94, colour.R);
+            pixels[i + 1] = Tone(g, 0.97, colour.G);
+            pixels[i + blue] = Tone(b, 1.0, colour.B);
+            pixels[i + 3] = 255;
+        }
+        var write = Marshal.AllocHGlobal(pixels.Length);
+        try
+        {
+            Marshal.Copy(pixels, 0, write, pixels.Length);
+            return new Bitmap(backdrop.Format ?? PixelFormat.Bgra8888, AlphaFormat.Premul, write, size, new Vector(96, 96), size.Width * 4);
+        }
+        finally
+        {
+            Marshal.FreeHGlobal(write);
         }
     }
 
@@ -252,10 +315,10 @@ internal static class GlassBlur
                 _ => null,
             };
             if (set is null) continue;
-            if (Colours.TryGetValue(control, out var kept)) return (control, (Color)kept, set);
+            if (Plains.TryGetValue(control, out var kept)) return (control, kept.Colour, set);
             var current = control switch { Border x => x.Background, Panel x => x.Background, ContentPresenter x => x.Background, _ => null };
             if (current is not ISolidColorBrush { Color.A: >= 0x80 } solid) continue;
-            Colours.AddOrUpdate(control, solid.Color);
+            Plains.AddOrUpdate(control, new Plain(solid.Color, (control as Border)?.CornerRadius ?? default, (control as Border)?.BorderBrush));
             return (control, solid.Color, set);
         }
         return null;
