@@ -24,10 +24,10 @@ def shapes(colour):
     return "".join(out)
 
 
-GOLD = shapes("#ffde00")
-GREEN = shapes("#32f18a")
+GOLD = shapes("#10F178")
+GREEN = shapes("#3CE78B")
 # Flat style: solid colours only. No glow, gradients or edge line.
-TILE = "#0A1C14"
+TILE = "#0B1B12"
 
 
 def place(scale, centre=(128, 128)):
@@ -35,8 +35,8 @@ def place(scale, centre=(128, 128)):
 
 
 def glyph(scale, centre=(128, 128)):
-    return (f'<g transform="translate(128 128) scale({scale}) translate({-centre[0]} {-centre[1]})"><g fill="#FFDE00">{GOLD}</g>'
-            f'<g fill="#32F18A">{GREEN}</g></g>')
+    return (f'<g transform="translate(128 128) scale({scale}) translate({-centre[0]} {-centre[1]})"><g fill="#10F178">{GOLD}</g>'
+            f'<g fill="#3CE78B">{GREEN}</g></g>')
 
 
 def svg(body):
@@ -77,7 +77,7 @@ round_tile = svg(backdrop('<circle cx="128" cy="128" r="120"/>', glyph(0.82)))
 ADAPTIVE, MIDDLE = 0.52, (135, 130)
 background = svg(backdrop('<rect width="256" height="256"/>'))
 foreground = svg(glyph(ADAPTIVE, MIDDLE))
-monochrome = svg(f'<g {place(ADAPTIVE, MIDDLE)} fill="#fff">{GOLD}{GREEN}</g>')
+monochrome = svg(f'<g {place(ADAPTIVE, MIDDLE)} fill="#FFFFFF">{GOLD}{GREEN}</g>')
 
 (here / "hide_app_icon.svg").write_text(tile)
 for target in ("Desktop/Assets/HIDE.ico", "Installer/Assets/logo.ico", "Uninstaller/Assets/logo.ico"):
