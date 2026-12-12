@@ -104,7 +104,9 @@ internal static class GlassBlur
     internal static void Install()
     {
         Control.LoadedEvent.AddClassHandler<Control>((control, _) => Opened(control), handledEventsToo: true);
-        Visual.IsVisibleProperty.Changed.AddClassHandler<Control>((control, e) => { if (e.NewValue is true) Opened(control); });
+        Visual.IsVisibleProperty.Changed.AddClassHandler<Control>((control, e) => { if (e.NewValue is true) Opened(control); else if (e.NewValue is false) Left(control); });
+        // The popup is gone the moment it closes, so what it looked like is left behind to fade out; see Ghost.
+        Popup.IsOpenProperty.Changed.AddClassHandler<Popup>((popup, e) => { if (e.NewValue is false) Left(popup); });
         // A popup stays invisible until it is glass, and then pops in; see Pop.
         Control.LoadedEvent.AddClassHandler<PopupRoot>((popup, _) => { popup.Opacity = 0; Later(() =>
         {
@@ -136,8 +138,96 @@ internal static class GlassBlur
             if (!layer.IsEffectivelyVisible || layer.Bounds.Width < 1) return;
             var card = Breadth(layer).OfType<Border>().FirstOrDefault(b => b.Bounds.Width > 0 && b.Bounds.Width < layer.Bounds.Width
                 && (Plains.TryGetValue(b, out _) || b.Background is ISolidColorBrush { Color.A: >= 0x80 }));
-            if (card is not null) Apply(card);
+            if (card is null) return;
+            Apply(card);
+            // Once it has popped in, keep a picture of the layer for its exit.
+            DispatcherTimer.RunOnce(() => Remember(layer), TimeSpan.FromMilliseconds(500));
         });
+    }
+
+    private sealed record Placement(TopLevel Owner, Point Origin);
+    private static readonly ConditionalWeakTable<Control, Placement> Placed = new();
+    private static readonly ConditionalWeakTable<Control, Control> Hosts = new(); // what a popup shows -> the window it is shown in
+    private static readonly ConditionalWeakTable<Control, RenderTargetBitmap> Shots = new();
+    private static readonly ConditionalWeakTable<Control, Placement> Gone = new(); // popups that have closed
+
+    /// <summary>A closed popup cannot be drawn any more, so an open one is photographed now and then to have it ready.</summary>
+    private static void Watch(Control host)
+    {
+        var timer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(250) };
+        timer.Tick += (_, _) =>
+        {
+            if (Gone.TryGetValue(host, out _)) { timer.Stop(); return; }
+            Remember(host);
+        };
+        DispatcherTimer.RunOnce(() => { if (!Gone.TryGetValue(host, out _)) { Remember(host); timer.Start(); } }, TimeSpan.FromMilliseconds(450));
+    }
+
+    private static RenderTargetBitmap? Shoot(Control control)
+    {
+        var scale = TopLevel.GetTopLevel(control)?.RenderScaling ?? 1;
+        var w = (int)Math.Ceiling(control.Bounds.Width * scale);
+        var h = (int)Math.Ceiling(control.Bounds.Height * scale);
+        if (w < 1 || h < 1) return null;
+        var shot = new RenderTargetBitmap(new PixelSize(w, h), new Vector(96 * scale, 96 * scale));
+        shot.Render(control);
+        return shot;
+    }
+
+    private static void Remember(Control layer)
+    {
+        try
+        {
+            if (!layer.IsEffectivelyVisible) return;
+            if (Shoot(layer) is { } shot) { Shots.Remove(layer); Shots.Add(layer, shot); }
+        }
+        catch (Exception e) { Console.Error.WriteLine($"[glass] {e.Message}"); }
+    }
+
+    /// <summary>A popup or an in-window dialog has just closed: let a picture of it fade away where it was.</summary>
+    private static void Left(Control closed)
+    {
+        try
+        {
+            if (closed is Popup popup)
+            {
+                if (popup.Child is null || !Hosts.TryGetValue(popup.Child, out var host) || !Placed.TryGetValue(host, out var at) || host.Opacity < 1) return;
+                Gone.Remove(host); Gone.Add(host, at);
+                if (Shots.TryGetValue(host, out var shot)) { Shots.Remove(host); Ghost(shot, at.Origin, host.Bounds.Size, at.Owner, true); }
+            }
+            else if (closed.Classes.Contains(Layer) && Shots.TryGetValue(closed, out var shot) && TopLevel.GetTopLevel(closed) is { } top)
+            {
+                Shots.Remove(closed);
+                Ghost(shot, closed.TranslatePoint(default, top) ?? default, closed.Bounds.Size, top, false);
+            }
+        }
+        catch (Exception e) { Console.Error.WriteLine($"[glass] {e.Message}"); }
+    }
+
+    /// <summary>Shows a picture over the window and fades it out (a popup also shrinks back the way it grew).</summary>
+    private static void Ghost(RenderTargetBitmap shot, Point at, Size size, TopLevel owner, bool shrink)
+    {
+        if (OverlayLayer.GetOverlayLayer(owner) is not { } layer) { shot.Dispose(); return; }
+        var image = new Image
+        {
+            Source = shot, Width = size.Width, Height = size.Height, Stretch = Stretch.Fill, IsHitTestVisible = false,
+            RenderTransformOrigin = shrink ? new RelativePoint(0, 0, RelativeUnit.Relative) : RelativePoint.Center,
+            RenderTransform = TransformOperations.Parse("scale(1)"),
+            Transitions = new Transitions
+            {
+                new DoubleTransition { Property = Visual.OpacityProperty, Duration = TimeSpan.FromMilliseconds(130), Easing = new CubicEaseOut() },
+                new TransformOperationsTransition { Property = Visual.RenderTransformProperty, Duration = TimeSpan.FromMilliseconds(160), Easing = new CubicEaseOut() },
+            },
+        };
+        Canvas.SetLeft(image, at.X);
+        Canvas.SetTop(image, at.Y);
+        layer.Children.Add(image);
+        DispatcherTimer.RunOnce(() =>
+        {
+            image.Opacity = 0;
+            image.RenderTransform = TransformOperations.Parse(shrink ? "scale(0.94)" : "scale(0.98)");
+            DispatcherTimer.RunOnce(() => { layer.Children.Remove(image); shot.Dispose(); }, TimeSpan.FromMilliseconds(260));
+        }, TimeSpan.FromMilliseconds(16));
     }
 
     /// <summary>Turns a panel that floats inside a window into glass.</summary>
@@ -199,7 +289,13 @@ internal static class GlassBlur
             if (surface is null) return;
             var (control, colour, set) = surface.Value;
             var size = control.Bounds.Size;
-            var at = position() + (control.TranslatePoint(default, floating) ?? default);
+            var origin = position();
+            var at = origin + (control.TranslatePoint(default, floating) ?? default);
+            if (hidden)
+            {
+                Placed.Remove(floating); Placed.Add(floating, new Placement(owner, origin));
+                if ((floating as ContentControl)?.Content is Control shown) { Hosts.Remove(shown); Hosts.Add(shown, floating); }
+            }
 
             var width = (int)Math.Ceiling(owner.Bounds.Width);
             var height = (int)Math.Ceiling(owner.Bounds.Height);
@@ -218,6 +314,7 @@ internal static class GlassBlur
             set(new ImageBrush(Compose(window, new Rect(at, size), under, colour, crystal, corner)) { Stretch = Stretch.Fill });
             popped = true;
             Pop(control, floating, hidden);
+            if (hidden) Watch(floating);
         }
         catch (Exception e)
         {
@@ -230,7 +327,7 @@ internal static class GlassBlur
     }
 
     /// <summary>
-    /// Menus, popups and cards pop in: they grow from a little smaller with a slight overshoot while fading in, as the
+    /// Menus, popups and cards pop in: they grow from a little smaller with no overshoot (a popup cannot draw past its own edge) while fading in, as the
     /// popups of the Voltrix shell do. A dialog window only fades, because a window cannot be scaled.
     /// </summary>
     private static void Pop(Control surface, Control floating, bool hidden)
@@ -249,7 +346,7 @@ internal static class GlassBlur
         surface.Transitions = new Transitions
         {
             new DoubleTransition { Property = Visual.OpacityProperty, Duration = TimeSpan.FromMilliseconds(150), Easing = new CubicEaseOut() },
-            new TransformOperationsTransition { Property = Visual.RenderTransformProperty, Duration = TimeSpan.FromMilliseconds(260), Easing = new BackEaseOut() },
+            new TransformOperationsTransition { Property = Visual.RenderTransformProperty, Duration = TimeSpan.FromMilliseconds(220), Easing = new CubicEaseOut() },
         };
         DispatcherTimer.RunOnce(() =>
         {
