@@ -80,6 +80,7 @@ public class SettingsFragment extends Fragment {
         }
 
         xime.ui.common.Switch switchTabletMode = view.findViewById(R.id.switch_tablet_mode);
+        xime.ui.onboarding.IconSplash.addSettingAfter(switchTabletMode);
         if (switchTabletMode != null) {
             switchTabletMode.setChecked(xime.ui.tablet.TabletModeManager.isEnabled(requireContext()));
             switchTabletMode.setOnCheckedChangeListener((b, isChecked) -> {
