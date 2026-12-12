@@ -5,11 +5,14 @@ using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using Avalonia;
+using Avalonia.Animation;
+using Avalonia.Animation.Easings;
 using Avalonia.Controls;
 using Avalonia.Controls.Presenters;
 using Avalonia.Controls.Primitives;
 using Avalonia.Interactivity;
 using Avalonia.Media;
+using Avalonia.Media.Transformation;
 using Avalonia.Media.Imaging;
 using Avalonia.Platform;
 using Avalonia.Threading;
@@ -102,9 +105,10 @@ internal static class GlassBlur
     {
         Control.LoadedEvent.AddClassHandler<Control>((control, _) => Opened(control), handledEventsToo: true);
         Visual.IsVisibleProperty.Changed.AddClassHandler<Control>((control, e) => { if (e.NewValue is true) Opened(control); });
-        Control.LoadedEvent.AddClassHandler<PopupRoot>((popup, _) => Later(() =>
+        // A popup stays invisible until it is glass, and then pops in; see Pop.
+        Control.LoadedEvent.AddClassHandler<PopupRoot>((popup, _) => { popup.Opacity = 0; Later(() =>
         {
-            if (popup.ParentTopLevel is not { } owner) return;
+            if (popup.ParentTopLevel is not { } owner) { popup.Opacity = 1; return; }
             // A submenu hangs off another popup, but what shows through it is the window under them all.
             var window = owner;
             while (window is PopupRoot { ParentTopLevel: { } above }) window = above;
@@ -114,8 +118,8 @@ internal static class GlassBlur
                 for (var parent = owner; parent is PopupRoot { ParentTopLevel: { } next } inner; parent = next) at += Offset(inner, next);
                 return at;
             });
-        }));
-        Control.LoadedEvent.AddClassHandler<OverlayPopupHost>((host, _) => Later(() => Apply(host)));
+        }); });
+        Control.LoadedEvent.AddClassHandler<OverlayPopupHost>((host, _) => { host.Opacity = 0; Later(() => Apply(host)); });
         Window.WindowOpenedEvent.AddClassHandler<Window>((window, _) => Later(() =>
         {
             if (window.Owner is not Window owner) return;
@@ -187,6 +191,8 @@ internal static class GlassBlur
 
     private static void Frost(Control floating, TopLevel owner, Func<Point> position)
     {
+        var hidden = floating is PopupRoot or OverlayPopupHost;
+        var popped = false;
         try
         {
             var surface = Surface(floating);
@@ -210,11 +216,47 @@ internal static class GlassBlur
             var crystal = Style == Crystal;
             var corner = Shape(control, floating is Window, crystal);
             set(new ImageBrush(Compose(window, new Rect(at, size), under, colour, crystal, corner)) { Stretch = Stretch.Fill });
+            popped = true;
+            Pop(control, floating, hidden);
         }
         catch (Exception e)
         {
             Console.Error.WriteLine($"[glass] {e.Message}"); // the popup keeps its plain colour
         }
+        finally
+        {
+            if (hidden && !popped) floating.Opacity = 1;
+        }
+    }
+
+    /// <summary>
+    /// Menus, popups and cards pop in: they grow from a little smaller with a slight overshoot while fading in, as the
+    /// popups of the Voltrix shell do. A dialog window only fades, because a window cannot be scaled.
+    /// </summary>
+    private static void Pop(Control surface, Control floating, bool hidden)
+    {
+        var final = surface.Opacity;
+        if (surface is Window || surface.Transitions is { Count: > 0 })
+        {
+            if (hidden) floating.Opacity = 1;
+            return;
+        }
+        var popup = floating is PopupRoot or OverlayPopupHost;
+        surface.RenderTransformOrigin = popup ? new RelativePoint(0, 0, RelativeUnit.Relative) : RelativePoint.Center;
+        surface.Opacity = 0;
+        if (hidden) floating.Opacity = 1;
+        surface.RenderTransform = TransformOperations.Parse("scale(0.94)");
+        surface.Transitions = new Transitions
+        {
+            new DoubleTransition { Property = Visual.OpacityProperty, Duration = TimeSpan.FromMilliseconds(150), Easing = new CubicEaseOut() },
+            new TransformOperationsTransition { Property = Visual.RenderTransformProperty, Duration = TimeSpan.FromMilliseconds(260), Easing = new BackEaseOut() },
+        };
+        DispatcherTimer.RunOnce(() =>
+        {
+            surface.Opacity = final;
+            surface.RenderTransform = TransformOperations.Parse("scale(1)");
+            DispatcherTimer.RunOnce(() => { surface.Transitions = null; surface.RenderTransform = null; }, TimeSpan.FromMilliseconds(400));
+        }, TimeSpan.FromMilliseconds(30));
     }
 
     /// <summary>Rounds the surface for Crystal and drops its flat outline, which would hide the rim; puts them back for Glass.</summary>
