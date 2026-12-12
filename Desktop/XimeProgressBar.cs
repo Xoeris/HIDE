@@ -46,9 +46,9 @@ public class XimeProgressBar : Control
     public static readonly StyledProperty<double> MaximumProperty = AvaloniaProperty.Register<XimeProgressBar, double>(nameof(Maximum), 100);
     public static readonly StyledProperty<XimeProgressStyle> ProgressStyleProperty =
         AvaloniaProperty.Register<XimeProgressBar, XimeProgressStyle>(nameof(ProgressStyle), XimeProgressStyle.Classic);
-    public static readonly StyledProperty<Color> ProgressColorProperty = AvaloniaProperty.Register<XimeProgressBar, Color>(nameof(ProgressColor), Color.Parse("#FFC94A"));
+    public static readonly StyledProperty<Color> ProgressColorProperty = AvaloniaProperty.Register<XimeProgressBar, Color>(nameof(ProgressColor), Color.Parse("#32F18A"));
     public static readonly StyledProperty<Color> TrackColorProperty = AvaloniaProperty.Register<XimeProgressBar, Color>(nameof(TrackColor), Color.Parse("#2E2E38"));
-    public static readonly StyledProperty<Color> IndicatorColorProperty = AvaloniaProperty.Register<XimeProgressBar, Color>(nameof(IndicatorColor), Color.Parse("#FFC94A"));
+    public static readonly StyledProperty<Color> IndicatorColorProperty = AvaloniaProperty.Register<XimeProgressBar, Color>(nameof(IndicatorColor), Color.Parse("#32F18A"));
     public static readonly StyledProperty<Color> IndicatorTextColorProperty = AvaloniaProperty.Register<XimeProgressBar, Color>(nameof(IndicatorTextColor), Color.Parse("#0A0A0F"));
     public static readonly StyledProperty<string> LabelProperty = AvaloniaProperty.Register<XimeProgressBar, string>(nameof(Label), "");
     /// <summary>Label color; transparent (the default) follows ProgressColor, as on Android.</summary>

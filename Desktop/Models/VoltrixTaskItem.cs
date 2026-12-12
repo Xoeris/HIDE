@@ -50,7 +50,7 @@ public class VoltrixTaskItem : INotifyPropertyChanged
     [JsonIgnore]
     public IBrush StatusColor => new SolidColorBrush(Color.Parse(_status switch
     {
-        VoltrixTaskStatus.Running => "#FFC94A",
+        VoltrixTaskStatus.Running => "#32F18A",
         VoltrixTaskStatus.Completed => "#00C896",
         VoltrixTaskStatus.Failed => "#FF5555",
         VoltrixTaskStatus.Cancelled => "#888888",

@@ -203,7 +203,7 @@ public sealed class SettingsView : UserControl
     public SettingsView()
     {
         Background = Bg;
-        Resources["ToggleSwitchFillOn"] = B("#FFC94A");
+        Resources["ToggleSwitchFillOn"] = B("#32F18A");
         Resources["ToggleSwitchFillOnPointerOver"] = B("#FFD670");
         Resources["ToggleSwitchFillOnPressed"] = B("#E8B63F");
         Resources["ToggleSwitchKnobFillOn"] = HIDE.Services.Theme.Brush("#000000");
@@ -214,7 +214,7 @@ public sealed class SettingsView : UserControl
         var avatar = new Border
         {
             Width = 36, Height = 36, CornerRadius = new CornerRadius(8), Background = B("#2A2A38"), BorderBrush = B("#3A3A4C"), BorderThickness = new Thickness(1),
-            Child = new TextBlock { Text = "?", FontSize = 16, FontWeight = FontWeight.Bold, Foreground = B("#FFC94A"), HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center },
+            Child = new TextBlock { Text = "?", FontSize = 16, FontWeight = FontWeight.Bold, Foreground = B("#32F18A"), HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center },
         };
         var who = new StackPanel { VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(10, 0, 0, 0) };
         who.Children.Add(new TextBlock { Text = "Guest", FontWeight = FontWeight.SemiBold, FontSize = 13, Foreground = HIDE.Services.Theme.Brush("#FFFFFF"), TextTrimming = TextTrimming.CharacterEllipsis });
@@ -227,7 +227,7 @@ public sealed class SettingsView : UserControl
         // ---- search
         var search = new TextBox
         {
-            Watermark = "Ctrl+F to search", Height = 30, MinHeight = 0, Padding = new Thickness(10, 0), FontSize = 12, Foreground = B("#DDDDDD"), CaretBrush = B("#FFC94A"),
+            Watermark = "Ctrl+F to search", Height = 30, MinHeight = 0, Padding = new Thickness(10, 0), FontSize = 12, Foreground = B("#DDDDDD"), CaretBrush = B("#32F18A"),
             Background = Brushes.Transparent, BorderThickness = new Thickness(0), VerticalContentAlignment = VerticalAlignment.Center,
         };
         search.TextChanged += (_, _) => FilterNav(search.Text ?? "");
@@ -566,10 +566,10 @@ public sealed class SettingsView : UserControl
     private static Control AccountBody()
     {
         bool on = UserIdentity.IsLoggedIn;
-        var avatar = new Border { Width = 56, Height = 56, CornerRadius = new CornerRadius(28), Background = B("#FFC94A"),
+        var avatar = new Border { Width = 56, Height = 56, CornerRadius = new CornerRadius(28), Background = B("#32F18A"),
             Child = new TextBlock { Text = UserIdentity.AvatarInitial, FontSize = 24, FontWeight = FontWeight.Bold, Foreground = B("#141418"), HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center } };
         var plan = new Border { Background = B("#252838"), CornerRadius = new CornerRadius(3), Padding = new Thickness(6, 2), HorizontalAlignment = HorizontalAlignment.Left, Margin = new Thickness(0, 4, 0, 0),
-            Child = new TextBlock { Text = UserIdentity.PlanTier, FontSize = 11, Foreground = B("#FFC94A") } };
+            Child = new TextBlock { Text = UserIdentity.PlanTier, FontSize = 11, Foreground = B("#32F18A") } };
         var who = new StackPanel { VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(14, 0, 0, 0) };
         who.Children.Add(new TextBlock { Text = UserIdentity.DisplayName, FontSize = 16, FontWeight = FontWeight.SemiBold, Foreground = HIDE.Services.Theme.Brush("#FFFFFF") });
         if (on) who.Children.Add(new TextBlock { Text = UserIdentity.UserEmail, FontSize = 12, Foreground = Dim });
@@ -628,7 +628,7 @@ public sealed class SettingsView : UserControl
                     if (recording != null) { recording.Text = Current(recordingBtn!.Tag as string ?? "") is { Length: > 0 } old ? old : "—"; }
                     recording = keyText; recordingBtn = keyBtn; keyBtn.Tag = id; firstStep = null;
                     RecordingShortcut = true;
-                    keyText.Text = "Press keys…"; keyText.Foreground = B("#FFC94A");
+                    keyText.Text = "Press keys…"; keyText.Foreground = B("#32F18A");
                     keyBtn.Focus();
                 };
                 keyBtn.KeyDown += (_, e) =>

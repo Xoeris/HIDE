@@ -72,7 +72,7 @@ public partial class IDEWindow
                 {
                     bool sel = string.Equals(b.Tag as string, cat, StringComparison.OrdinalIgnoreCase);
                     b.Background = new SolidColorBrush(Color.Parse(sel ? "#333339" : "#1E1E22"));
-                    b.Foreground = new SolidColorBrush(Color.Parse(sel ? "#FFDE00" : "#888899"));
+                    b.Foreground = new SolidColorBrush(Color.Parse(sel ? "#32F18A" : "#888899"));
                 }
         _ = RefreshMarketplaceAsync();
     }

@@ -17,7 +17,7 @@
     <color name="icon_tint">#757575</color>
     <color name="storage_card_bg">#EEEEEE</color>
     <color name="primary_blue">@color/yellow_primary</color>
-    <color name="apex_yellow">#FFC94A</color>
+    <color name="apex_yellow">#32F18A</color>
 
     <!-- Legacy and Theme colors -->
     <color name="purple_200">#FFBB86FC</color>
@@ -27,9 +27,9 @@
     <color name="teal_700">#FF006495</color>
 
     <!-- Yellow Palette (Xoeris & APEX Core Brand) -->
-    <color name="yellow_primary">#FFD600</color>
+    <color name="yellow_primary">#32F18A</color>
     <color name="yellow_on_primary">#000000</color>
-    <color name="yellow_primary_variant">#FFB000</color>
+    <color name="yellow_primary_variant">#32F18A</color>
     <color name="APEX_yellow">@color/yellow_primary</color>
     <color name="xoeris_primary">@color/yellow_primary</color>
     <color name="text_hint">#808080</color>
@@ -40,7 +40,7 @@
     <!-- Material 3 Light Theme -->
     <color name="md_theme_light_primary">#725C00</color>
     <color name="md_theme_light_onPrimary">#000000</color>
-    <color name="md_theme_light_primaryContainer">#FFE082</color>
+    <color name="md_theme_light_primaryContainer">#5FF4A4</color>
     <color name="md_theme_light_onPrimaryContainer">#241A00</color>
     <color name="md_theme_light_secondary">#50606E</color>
     <color name="md_theme_light_onSecondary">#FFFFFF</color>
@@ -63,17 +63,17 @@
     <color name="md_theme_light_onSurfaceVariant">#42474E</color>
     <color name="md_theme_light_inverseOnSurface">#F0F0F3</color>
     <color name="md_theme_light_inverseSurface">#2E3133</color>
-    <color name="md_theme_light_inversePrimary">#FFD600</color>
+    <color name="md_theme_light_inversePrimary">#32F18A</color>
     <color name="md_theme_light_shadow">#000000</color>
     <color name="md_theme_light_surfaceTint">#725C00</color>
     <color name="md_theme_light_outlineVariant">#C1C7CE</color>
     <color name="md_theme_light_scrim">#000000</color>
 
     <!-- Material 3 Dark Theme -->
-    <color name="md_theme_dark_primary">#FFD600</color>
+    <color name="md_theme_dark_primary">#32F18A</color>
     <color name="md_theme_dark_onPrimary">#000000</color>
     <color name="md_theme_dark_primaryContainer">#594800</color>
-    <color name="md_theme_dark_onPrimaryContainer">#FFE082</color>
+    <color name="md_theme_dark_onPrimaryContainer">#5FF4A4</color>
     <color name="md_theme_dark_secondary">#D1E4FF</color>
     <color name="md_theme_dark_onSecondary">#00334E</color>
     <color name="md_theme_dark_secondaryContainer">#1E2A32</color>
@@ -102,7 +102,7 @@
     <color name="md_theme_dark_scrim">#000000</color>
 
     <!-- Code Editor Syntax Highlighting Colors (Matching Dark/Light) -->
-    <color name="syntax_keyword">#FFD600</color>
+    <color name="syntax_keyword">#32F18A</color>
     <color name="syntax_type">#4FC3F7</color>
     <color name="syntax_string">#81C784</color>
     <color name="syntax_comment">#757575</color>
@@ -111,4 +111,5 @@
     <color name="syntax_gutter_text">#616161</color>
     <color name="syntax_line_active">#212121</color>
     <color name="syntax_terminal_bg">#0A0A0A</color>
+    <color name="xoeris_accent">#FF32F18A</color>
 </resources>

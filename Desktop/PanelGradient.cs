@@ -55,8 +55,8 @@ namespace HIDE
                 EndPoint = new RelativePoint(end, RelativeUnit.Absolute),
                 GradientStops =
                 {
-                    new GradientStop(HIDE.Services.Theme.Resolve(Color.Parse("#FFC94A")), 0.0),
-                    new GradientStop(HIDE.Services.Theme.Resolve(Color.Parse("#FFB020")), 0.08),
+                    new GradientStop(HIDE.Services.Theme.Resolve(Color.Parse("#32F18A")), 0.0),
+                    new GradientStop(HIDE.Services.Theme.Resolve(Color.Parse("#2BCF77")), 0.08),
                     new GradientStop(HIDE.Services.Theme.Resolve(Color.Parse("#3A3A4A")), 0.45),
                     new GradientStop(HIDE.Services.Theme.Resolve(Color.Parse("#1E1E2A")), 0.8),
                     new GradientStop(HIDE.Services.Theme.Resolve(Color.Parse("#1E1E2A")), 1.0),

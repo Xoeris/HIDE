@@ -39,7 +39,7 @@ public sealed class SplashWindow : Window
             Background = HIDE.Services.Theme.Brush("#1A1A20"),
             BorderThickness = new Thickness(1), BorderBrush = HIDE.Services.Theme.Brush("#2E2E38"),
             HorizontalAlignment = HorizontalAlignment.Center,
-            Effect = new Avalonia.Media.DropShadowEffect { Color = Color.Parse("#FFC94A"), BlurRadius = 36, OffsetX = 0, OffsetY = 0, Opacity = 0.45 },
+            Effect = new Avalonia.Media.DropShadowEffect { Color = Color.Parse("#32F18A"), BlurRadius = 36, OffsetX = 0, OffsetY = 0, Opacity = 0.45 },
             Child = new Image { Source = new Avalonia.Media.Imaging.Bitmap(Avalonia.Platform.AssetLoader.Open(new Uri("avares://HIDE/Assets/HIDE.ico"))), Width = 60, Height = 60, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center },
         };
 

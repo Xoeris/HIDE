@@ -37,7 +37,7 @@ public sealed class VideoViewerView : UserControl, IDisposable
     private readonly Button _markIn = new() { Content = "[ In", Padding = new Thickness(8, 4), MinHeight = 0 };
     private readonly Button _markOut = new() { Content = "Out ]", Padding = new Thickness(8, 4), MinHeight = 0 };
     private readonly Button _markClear = new() { Content = "✕", Padding = new Thickness(7, 4), MinHeight = 0 };
-    private readonly TextBlock _trimText = new() { Foreground = HIDE.Services.Theme.Brush("#FFC94A"), VerticalAlignment = VerticalAlignment.Center, FontSize = 12 };
+    private readonly TextBlock _trimText = new() { Foreground = HIDE.Services.Theme.Brush("#32F18A"), VerticalAlignment = VerticalAlignment.Center, FontSize = 12 };
     private bool _seeking, _disposed;
 
     /// <summary>Trim markers in milliseconds; null means the start / end of the file.</summary>

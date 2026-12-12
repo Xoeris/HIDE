@@ -8,7 +8,7 @@
   <!-- Same card / pill-button / blob-background language as the installer, so uninstalling still looks like HIDE. -->
   <Window.Resources>
     <SolidColorBrush x:Key="BgCard" Color="#242428"/>
-    <SolidColorBrush x:Key="Accent" Color="#FFC94A"/>
+    <SolidColorBrush x:Key="Accent" Color="#32F18A"/>
     <SolidColorBrush x:Key="TextPrimary" Color="#F0F0F5"/>
     <SolidColorBrush x:Key="TextSecondary" Color="#888899"/>
     <SolidColorBrush x:Key="TextMuted" Color="#4A4A5A"/>
@@ -23,8 +23,8 @@
       <Setter Property="Padding" Value="40"/>
       <Setter Property="BorderBrush">
         <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,100%">
-          <GradientStop Color="#FFC94A" Offset="0.0"/>
-          <GradientStop Color="#FFB020" Offset="0.1"/>
+          <GradientStop Color="#32F18A" Offset="0.0"/>
+          <GradientStop Color="#2BCF77" Offset="0.1"/>
           <GradientStop Color="#3A3A4A" Offset="0.4"/>
           <GradientStop Color="#1E1E2A" Offset="0.7"/>
           <GradientStop Color="#1E1E2A" Offset="1.0"/>
@@ -46,13 +46,13 @@
       <Setter Property="HorizontalContentAlignment" Value="Center"/>
     </Style>
     <Style Selector="Button.yellow">
-      <Setter Property="Background" Value="#FFC94A"/>
+      <Setter Property="Background" Value="#32F18A"/>
       <Setter Property="Foreground" Value="#1B1B1F"/>
       <Setter Property="BorderThickness" Value="0"/>
       <Setter Property="FontWeight" Value="Bold"/>
     </Style>
     <Style Selector="Button.yellow:pointerover /template/ ContentPresenter#PART_ContentPresenter">
-      <Setter Property="Background" Value="#FFB020"/>
+      <Setter Property="Background" Value="#2BCF77"/>
       <Setter Property="Foreground" Value="#1B1B1F"/>
     </Style>
     <Style Selector="Button.outline">
@@ -94,13 +94,13 @@
 
     <Canvas x:Name="BlobCanvas" Grid.Row="1" Background="#1B1B1F" IsHitTestVisible="False" ClipToBounds="True">
       <Ellipse x:Name="Blob1" Width="500" Height="500" Canvas.Left="-120" Canvas.Top="-160" Effect="blur(100)">
-        <Ellipse.Fill><RadialGradientBrush><GradientStop Color="#CCFFC94A" Offset="0"/><GradientStop Color="#00FFC94A" Offset="1"/></RadialGradientBrush></Ellipse.Fill>
+        <Ellipse.Fill><RadialGradientBrush><GradientStop Color="#CC32F18A" Offset="0"/><GradientStop Color="#0032F18A" Offset="1"/></RadialGradientBrush></Ellipse.Fill>
       </Ellipse>
       <Ellipse x:Name="Blob2" Width="400" Height="400" Canvas.Left="400" Canvas.Top="80" Effect="blur(120)">
         <Ellipse.Fill><RadialGradientBrush><GradientStop Color="#AA3B82F6" Offset="0"/><GradientStop Color="#003B82F6" Offset="1"/></RadialGradientBrush></Ellipse.Fill>
       </Ellipse>
       <Ellipse x:Name="Blob3" Width="300" Height="300" Canvas.Left="-60" Canvas.Top="200" Effect="blur(90)">
-        <Ellipse.Fill><RadialGradientBrush><GradientStop Color="#88FFB020" Offset="0"/><GradientStop Color="#00FFB020" Offset="1"/></RadialGradientBrush></Ellipse.Fill>
+        <Ellipse.Fill><RadialGradientBrush><GradientStop Color="#882BCF77" Offset="0"/><GradientStop Color="#002BCF77" Offset="1"/></RadialGradientBrush></Ellipse.Fill>
       </Ellipse>
     </Canvas>
 

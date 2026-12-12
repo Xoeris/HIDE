@@ -5,8 +5,8 @@
   <Styles.Resources>
   <ResourceDictionary>
     <LinearGradientBrush x:Key="PanelGradientBrush" StartPoint="0%,0%" EndPoint="100%,100%">
-      <GradientStop Color="#FFC94A" Offset="0.0"/>
-      <GradientStop Color="#FFB020" Offset="0.08"/>
+      <GradientStop Color="#32F18A" Offset="0.0"/>
+      <GradientStop Color="#2BCF77" Offset="0.08"/>
       <GradientStop Color="#3A3A4A" Offset="0.45"/>
       <GradientStop Color="#1E1E2A" Offset="0.8"/>
       <GradientStop Color="#1E1E2A" Offset="1.0"/>

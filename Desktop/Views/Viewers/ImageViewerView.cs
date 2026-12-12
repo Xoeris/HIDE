@@ -31,7 +31,7 @@ public sealed class ImageViewerView : UserControl, IDisposable
 
     private readonly Image _image = new() { Stretch = Stretch.None };
     private readonly Canvas _overlay = new() { IsHitTestVisible = true, Background = Brushes.Transparent, IsVisible = false };
-    private readonly Rectangle _cropRect = new() { Stroke = HIDE.Services.Theme.Brush("#FFC94A"), StrokeThickness = 1.5, StrokeDashArray = new Avalonia.Collections.AvaloniaList<double> { 4, 3 }, Fill = HIDE.Services.Theme.Brush("#30FFC94A"), IsVisible = false };
+    private readonly Rectangle _cropRect = new() { Stroke = HIDE.Services.Theme.Brush("#32F18A"), StrokeThickness = 1.5, StrokeDashArray = new Avalonia.Collections.AvaloniaList<double> { 4, 3 }, Fill = HIDE.Services.Theme.Brush("#3032F18A"), IsVisible = false };
     private readonly LayoutTransformControl _transform = new();
     private readonly ScrollViewer _scroll = new() { HorizontalScrollBarVisibility = Avalonia.Controls.Primitives.ScrollBarVisibility.Auto, VerticalScrollBarVisibility = Avalonia.Controls.Primitives.ScrollBarVisibility.Auto };
     private readonly TextBlock _status = new() { Foreground = HIDE.Services.Theme.Brush("#808080"), VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(12, 0) };

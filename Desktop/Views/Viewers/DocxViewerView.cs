@@ -205,7 +205,7 @@ public sealed class DocxViewerView : UserControl
         {
             var p = block.TranslatePoint(new Point(0, 0), _stack);
             if (p != null) _scroll.Offset = new Vector(0, Math.Max(0, p.Value.Y * _zoom - 24));
-            block.Background = HIDE.Services.Theme.Brush("#40FFC94A");
+            block.Background = HIDE.Services.Theme.Brush("#4032F18A");
             DispatcherTimer.RunOnce(() => block.Background = null, TimeSpan.FromSeconds(2.5));
         }, DispatcherPriority.Loaded);
     }

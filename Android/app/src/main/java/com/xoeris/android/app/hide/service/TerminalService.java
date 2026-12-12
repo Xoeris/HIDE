@@ -118,7 +118,7 @@ public class TerminalService extends Service {
                 .setContentTitle("HIDE Terminal")
                 .setContentText("Background Terminal session running")
                 .setSmallIcon(R.drawable.ic_terminal)
-                .setColor(0xFFFFD600)
+                .setColor(0xFF32F18A)
                 .setContentIntent(pendingIntent)
                 .addAction(R.drawable.ic_close, "Exit Session", stopPendingIntent)
                 .setOngoing(true)

@@ -149,9 +149,9 @@ public partial class IDEWindow
         if (offerTray)
         {
             var trayBtn = MakeBtn("Close to Tray-System", IdeExitChoice.CloseToTray, "inactive");
-            trayBtn.Background = HIDE.Services.Theme.Brush("#28FFC94A");
-            trayBtn.Foreground = HIDE.Services.Theme.Brush("#FFC94A");
-            trayBtn.BorderBrush = HIDE.Services.Theme.Brush("#88FFC94A");
+            trayBtn.Background = HIDE.Services.Theme.Brush("#2832F18A");
+            trayBtn.Foreground = HIDE.Services.Theme.Brush("#32F18A");
+            trayBtn.BorderBrush = HIDE.Services.Theme.Brush("#8832F18A");
             trayBtn.BorderThickness = new Thickness(1);
             actions.Children.Add(trayBtn);
         }

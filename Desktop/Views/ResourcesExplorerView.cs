@@ -23,7 +23,7 @@ namespace HIDE.Views;
 public sealed class ResourcesExplorerView : UserControl
 {
     private static IBrush B(string hex) => HIDE.Services.Theme.Brush(hex);
-    private static readonly IBrush Muted = B("#7E7E8C"), Text = B("#E0E0E8"), CardBg = B("#1C1C20"), CardLine = B("#2A2A32"), Gold = B("#FFC94A"), Green = B("#10B981");
+    private static readonly IBrush Muted = B("#7E7E8C"), Text = B("#E0E0E8"), CardBg = B("#1C1C20"), CardLine = B("#2A2A32"), Gold = B("#32F18A"), Green = B("#10B981");
 
     private readonly DispatcherTimer _timer = new() { Interval = TimeSpan.FromSeconds(1.5) };
     private bool _polling;
@@ -169,9 +169,9 @@ public sealed class ResourcesExplorerView : UserControl
     private Control BuildCpuMem()
     {
         var cpu = new StackPanel { Width = 300, Children = { T("CPU", 13, Text, FontWeight.SemiBold), Left("CpuName"), Bar("CpuBar"),
-            Line("IDE Basic Service", "CpuIde2", "#FF8C42"), Line("User Terminal", "CpuTerm2", "#FFC94A"), Line("Community Extension", "CpuExt2", "#9B6BFF"), Line("Others", "CpuOth2", "#4ECDC4"), Line("Non-HIDE Occupation", "CpuNon2", "#5A5A66") } };
+            Line("IDE Basic Service", "CpuIde2", "#FF8C42"), Line("User Terminal", "CpuTerm2", "#32F18A"), Line("Community Extension", "CpuExt2", "#9B6BFF"), Line("Others", "CpuOth2", "#4ECDC4"), Line("Non-HIDE Occupation", "CpuNon2", "#5A5A66") } };
         var mem = new StackPanel { Width = 300, Children = { T("Memory", 13, Text, FontWeight.SemiBold), Left("MemTotal"), Bar("MemBar"),
-            Line("IDE Basic Service", "MemIde2", "#FF8C42"), Line("User Terminal", "MemTerm2", "#4ECDC4"), Line("Community Extension", "MemExt2", "#FFC94A"), Line("Others", "MemOth2", "#9B6BFF"), Line("Non-HIDE Occupation", "MemNon2", "#5A5A66") } };
+            Line("IDE Basic Service", "MemIde2", "#FF8C42"), Line("User Terminal", "MemTerm2", "#4ECDC4"), Line("Community Extension", "MemExt2", "#32F18A"), Line("Others", "MemOth2", "#9B6BFF"), Line("Non-HIDE Occupation", "MemNon2", "#5A5A66") } };
         _bars["MemBar"].Background = B("#E0E0E8");
 
         var top = new WrapPanel { Children = { Card(cpu), Card(mem) } };
@@ -209,7 +209,7 @@ public sealed class ResourcesExplorerView : UserControl
     private Control BuildDisk()
     {
         var left = new StackPanel { Width = 300, Children = { T("Disk", 13, Text, FontWeight.SemiBold), Left("DiskAvail"), Bar("DiskBar"),
-            Line("Log Files", "DiskLog2", "#FF8C42"), Line("Others", "DiskOth2", "#FFC94A"), Line("CKG Index Storage", "DiskCkg2", "#9B6BFF"), Line("Chat Snapshot Files", "DiskChat2", "#4ECDC4") } };
+            Line("Log Files", "DiskLog2", "#FF8C42"), Line("Others", "DiskOth2", "#32F18A"), Line("CKG Index Storage", "DiskCkg2", "#9B6BFF"), Line("Chat Snapshot Files", "DiskChat2", "#4ECDC4") } };
         var right = new StackPanel { Width = 380, Children = { T("Storage details", 13, Text, FontWeight.SemiBold), _diskCats } };
         return new ScrollViewer { Content = new WrapPanel { Children = { Card(left), Card(right) } } };
     }

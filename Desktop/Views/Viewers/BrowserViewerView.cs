@@ -24,7 +24,7 @@ public sealed class BrowserViewerView : UserControl, IDisposable
     private readonly NativeWebView _web = new();
     private readonly TextBox _address = new() { MinHeight = 0, Padding = new Thickness(8, 4), VerticalContentAlignment = VerticalAlignment.Center, Watermark = "Enter URL or select a running service" };
     private readonly Button _back, _forward, _reload;
-    private readonly ProgressBar _progress = new() { IsIndeterminate = true, Height = 2, IsVisible = false, Foreground = HIDE.Services.Theme.Brush("#FFC94A"), Background = Brushes.Transparent };
+    private readonly ProgressBar _progress = new() { IsIndeterminate = true, Height = 2, IsVisible = false, Foreground = HIDE.Services.Theme.Brush("#32F18A"), Background = Brushes.Transparent };
     private readonly TextBlock _error = new() { Foreground = Brushes.IndianRed, FontSize = 12, Margin = new Thickness(12, 4), IsVisible = false, TextWrapping = TextWrapping.Wrap };
     private bool _loading, _disposed;
 

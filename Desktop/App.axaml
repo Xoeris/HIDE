@@ -127,7 +127,7 @@
              one colour, which is blue by default. HIDE's accent is its gold. -->
         <FluentTheme>
             <FluentTheme.Palettes>
-                <ColorPaletteResources x:Key="Dark" Accent="#FFC94A" />
+                <ColorPaletteResources x:Key="Dark" Accent="#32F18A" />
             </FluentTheme.Palettes>
         </FluentTheme>
         <StyleInclude Source="avares://HIDE/Styles/IDEStyles.axaml"/>

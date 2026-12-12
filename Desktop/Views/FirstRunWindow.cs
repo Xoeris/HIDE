@@ -24,7 +24,7 @@ public sealed class FirstRunWindow : Window
 {
     public const string FirstRunKey = "app.isFirstRun";
 
-    private static readonly IBrush Accent = HIDE.Services.Theme.Brush("#FFC94A");
+    private static readonly IBrush Accent = HIDE.Services.Theme.Brush("#32F18A");
     private static readonly IBrush TextPrimary = HIDE.Services.Theme.Brush("#EDEDED");
     private static readonly IBrush TextSecondary = HIDE.Services.Theme.Brush("#8A8A96");
     private static readonly IBrush Card = HIDE.Services.Theme.Brush("#26262E");

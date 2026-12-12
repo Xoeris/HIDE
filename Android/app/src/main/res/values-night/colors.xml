@@ -16,7 +16,7 @@
     <color name="icon_tint">#BDBDBD</color>
     <color name="storage_card_bg">#1E1E1E</color>
     <color name="primary_blue">@color/yellow_primary</color>
-    <color name="apex_yellow">#FFC94A</color>
+    <color name="apex_yellow">#32F18A</color>
 </resources>
 
 

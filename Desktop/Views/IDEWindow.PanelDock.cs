@@ -138,7 +138,7 @@ public partial class IDEWindow
     {
         var l = LeftSidebarPart.SidebarContainer; var r = RightSidebarPart.RightSidebarContainer;
         _leftBorderBackup ??= l.BorderBrush; _rightBorderBackup ??= r.BorderBrush;
-        var gold = HIDE.Services.Theme.Brush("#FFC94A");
+        var gold = HIDE.Services.Theme.Brush("#32F18A");
         l.BorderBrush = side == DockSide.Left ? gold : _leftBorderBackup;
         r.BorderBrush = side == DockSide.Right ? gold : _rightBorderBackup;
         l.BorderThickness = side == DockSide.Left ? new Thickness(2) : new Thickness(1, 1, 1, 0);

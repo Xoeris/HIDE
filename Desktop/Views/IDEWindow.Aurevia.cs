@@ -62,7 +62,7 @@ public partial class IDEWindow
     {
         var tabs = OpenDocuments.Where(IsBrowserTab).ToList();
         if (tabs.Count == 0) { OpenBrowserTab(BrowserViewerView.Homepage); tabs = OpenDocuments.Where(IsBrowserTab).ToList(); }
-        foreach (var d in tabs) { d.GroupName = "Aurevia"; d.GroupColor = "#FFDE00"; }
+        foreach (var d in tabs) { d.GroupName = "Aurevia"; d.GroupColor = "#32F18A"; }
         StatusText.Text = $"Aurevia: Grouped {tabs.Count} browser tab(s) into 'Aurevia'";
     }
 
@@ -77,11 +77,11 @@ public partial class IDEWindow
     private async Task<(string Name, string Color)?> PromptTabGroupAsync(string defaultName)
     {
         (string, string)? result = null;
-        string selected = "#FFDE00";
+        string selected = "#32F18A";
         var name = new TextBox { Text = defaultName, Background = HIDE.Services.Theme.Brush("#24242E"), Padding = new Thickness(8, 6), MinHeight = 0 };
         var dots = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8, Margin = new Thickness(0, 4, 0, 14) };
         var borders = new List<Border>();
-        foreach (var hex in new[] { "#FFDE00", "#32F18A", "#00D2D3", "#A29BFE", "#FF7675" })
+        foreach (var hex in new[] { "#32F18A", "#32F18A", "#00D2D3", "#A29BFE", "#FF7675" })
         {
             var b = new Border
             {

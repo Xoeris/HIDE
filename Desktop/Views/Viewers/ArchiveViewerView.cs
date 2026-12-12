@@ -67,7 +67,7 @@ public sealed class ArchiveViewerView : UserControl
             if (r == null) return new Panel();   // the list recycles rows while its source is being replaced
             var g = new Grid { ColumnDefinitions = new ColumnDefinitions("*,90,90,90,150,90"), Background = Brushes.Transparent };
             void Cell(int c, string s, IBrush? fg = null) { var t = new TextBlock { Text = s, Foreground = fg ?? HIDE.Services.Theme.Brush("#CCCCCC"), FontSize = 12, Margin = new Thickness(8, 3), TextTrimming = TextTrimming.CharacterEllipsis }; Grid.SetColumn(t, c); g.Children.Add(t); }
-            Cell(0, (r!.IsFolder ? "📁  " : "📄  ") + r.Name, r.IsFolder ? HIDE.Services.Theme.Brush("#FFC94A") : null);
+            Cell(0, (r!.IsFolder ? "📁  " : "📄  ") + r.Name, r.IsFolder ? HIDE.Services.Theme.Brush("#32F18A") : null);
             Cell(1, r.Size); Cell(2, r.Packed); Cell(3, r.Type); Cell(4, r.Modified); Cell(5, r.Crc32);
             return g;
         });
@@ -166,7 +166,7 @@ public sealed class ArchiveViewerView : UserControl
         _crumbs.Children.Clear();
         void Crumb(string text, string target)
         {
-            var b = new Button { Content = text, Padding = new Thickness(6, 1), MinHeight = 0, Background = Brushes.Transparent, BorderThickness = new Thickness(0), Foreground = HIDE.Services.Theme.Brush("#FFC94A") };
+            var b = new Button { Content = text, Padding = new Thickness(6, 1), MinHeight = 0, Background = Brushes.Transparent, BorderThickness = new Thickness(0), Foreground = HIDE.Services.Theme.Brush("#32F18A") };
             b.Click += (_, _) => { _find.Text = ""; Navigate(target); };
             _crumbs.Children.Add(b);
             _crumbs.Children.Add(new TextBlock { Text = "›", Foreground = HIDE.Services.Theme.Brush("#808080"), VerticalAlignment = VerticalAlignment.Center });

@@ -36,8 +36,8 @@
           <Ellipse x:Name="Blob1" Width="520" Height="520" Canvas.Left="-120" Canvas.Top="-160">
             <Ellipse.Fill>
               <RadialGradientBrush>
-                <GradientStop Color="#55FFC94A" Offset="0"/>
-                <GradientStop Color="#00FFC94A" Offset="1"/>
+                <GradientStop Color="#5532F18A" Offset="0"/>
+                <GradientStop Color="#0032F18A" Offset="1"/>
               </RadialGradientBrush>
             </Ellipse.Fill>
           </Ellipse>
@@ -52,8 +52,8 @@
           <Ellipse x:Name="Blob3" Width="440" Height="440" Canvas.Left="-60" Canvas.Top="360">
             <Ellipse.Fill>
               <RadialGradientBrush>
-                <GradientStop Color="#40FFB020" Offset="0"/>
-                <GradientStop Color="#00FFB020" Offset="1"/>
+                <GradientStop Color="#402BCF77" Offset="0"/>
+                <GradientStop Color="#002BCF77" Offset="1"/>
               </RadialGradientBrush>
             </Ellipse.Fill>
           </Ellipse>
@@ -68,8 +68,8 @@
           <Ellipse x:Name="Blob5" Width="340" Height="340" Canvas.Left="160" Canvas.Top="180">
             <Ellipse.Fill>
               <RadialGradientBrush>
-                <GradientStop Color="#30FFC94A" Offset="0"/>
-                <GradientStop Color="#00FFC94A" Offset="1"/>
+                <GradientStop Color="#3032F18A" Offset="0"/>
+                <GradientStop Color="#0032F18A" Offset="1"/>
               </RadialGradientBrush>
             </Ellipse.Fill>
           </Ellipse>
