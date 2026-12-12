@@ -28,6 +28,10 @@
 
         <!-- Splash Scene (Launch Screen) -->
         <activity
+            android:name="com.xoeris.android.app.hide.activity.OnboardingActivity"
+            android:exported="false"
+            android:theme="@android:style/Theme.DeviceDefault.NoActionBar" />
+        <activity
             android:name=".activity.SplashActivity"
             android:exported="true"
             android:theme="@style/Theme.HIDE.Splash">

@@ -64,6 +64,11 @@ public class SplashActivity extends AppCompatActivity {
 
     private void navigateToHome() {
         Intent intent = new Intent(this, HomeActivity.class);
+        if (!xime.ui.onboarding.XoerisGuideActivity.seen(this)) {
+            startActivity(new android.content.Intent(this, com.xoeris.android.app.hide.activity.OnboardingActivity.class));
+            finish();
+            return;
+        }
         startActivity(xime.ui.auth.XoerisAuthActivity.gateIntent(this, HomeActivity.class, "HIDE"));
         finish();
     }
