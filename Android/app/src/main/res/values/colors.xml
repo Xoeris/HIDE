@@ -38,7 +38,7 @@
     <color name="text_primary">@color/files_text_primary</color>
 
     <!-- Material 3 Light Theme -->
-    <color name="md_theme_light_primary">#725C00</color>
+    <color name="md_theme_light_primary">#076C36</color>
     <color name="md_theme_light_onPrimary">#000000</color>
     <color name="md_theme_light_primaryContainer">#5FF4A4</color>
     <color name="md_theme_light_onPrimaryContainer">#241A00</color>
@@ -65,14 +65,14 @@
     <color name="md_theme_light_inverseSurface">#2E3133</color>
     <color name="md_theme_light_inversePrimary">#32F18A</color>
     <color name="md_theme_light_shadow">#000000</color>
-    <color name="md_theme_light_surfaceTint">#725C00</color>
+    <color name="md_theme_light_surfaceTint">#076C36</color>
     <color name="md_theme_light_outlineVariant">#C1C7CE</color>
     <color name="md_theme_light_scrim">#000000</color>
 
     <!-- Material 3 Dark Theme -->
     <color name="md_theme_dark_primary">#32F18A</color>
     <color name="md_theme_dark_onPrimary">#000000</color>
-    <color name="md_theme_dark_primaryContainer">#594800</color>
+    <color name="md_theme_dark_primaryContainer">#06542A</color>
     <color name="md_theme_dark_onPrimaryContainer">#5FF4A4</color>
     <color name="md_theme_dark_secondary">#D1E4FF</color>
     <color name="md_theme_dark_onSecondary">#00334E</color>
@@ -95,7 +95,7 @@
     <color name="md_theme_dark_onSurfaceVariant">#C3C7CF</color>
     <color name="md_theme_dark_inverseOnSurface">#1B1C17</color>
     <color name="md_theme_dark_inverseSurface">#E4E3DB</color>
-    <color name="md_theme_dark_inversePrimary">#725C00</color>
+    <color name="md_theme_dark_inversePrimary">#076C36</color>
     <color name="md_theme_dark_shadow">#000000</color>
     <color name="md_theme_dark_surfaceTint">@color/yellow_primary</color>
     <color name="md_theme_dark_outlineVariant">#2C2C30</color>

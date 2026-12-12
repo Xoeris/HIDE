@@ -204,8 +204,8 @@ public sealed class SettingsView : UserControl
     {
         Background = Bg;
         Resources["ToggleSwitchFillOn"] = B("#32F18A");
-        Resources["ToggleSwitchFillOnPointerOver"] = B("#FFD670");
-        Resources["ToggleSwitchFillOnPressed"] = B("#E8B63F");
+        Resources["ToggleSwitchFillOnPointerOver"] = B("#76F7B1");
+        Resources["ToggleSwitchFillOnPressed"] = B("#47DF8D");
         Resources["ToggleSwitchKnobFillOn"] = HIDE.Services.Theme.Brush("#000000");
         Resources["ToggleSwitchKnobFillOnPointerOver"] = HIDE.Services.Theme.Brush("#000000");
         Resources["ToggleSwitchKnobFillOnPressed"] = HIDE.Services.Theme.Brush("#000000");

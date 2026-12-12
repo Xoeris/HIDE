@@ -125,7 +125,7 @@
 
   <!-- Active state: own template with left accent border hardcoded (Musify pattern) -->
   <Style Selector="Button.activity[Tag=Active]">
-    <Setter Property="Background" Value="#28200A"/>
+    <Setter Property="Background" Value="#0C2618"/>
     <Setter Property="Foreground" Value="{DynamicResource T_FFC94A}"/>
     <Setter Property="FontWeight" Value="Bold"/>
     <Setter Property="Template">
@@ -140,12 +140,12 @@
     </Setter>
   </Style>
   <Style Selector="Button.activity[Tag=Active]:pointerover /template/ Border#Bd">
-    <Setter Property="Background" Value="#342B12"/>
+    <Setter Property="Background" Value="#143222"/>
   </Style>
 
   <!-- Right activity bar active state: same as left but accent on the RIGHT side -->
   <Style Selector="Button.activity.right[Tag=Active]">
-    <Setter Property="Background" Value="#28200A"/>
+    <Setter Property="Background" Value="#0C2618"/>
     <Setter Property="Foreground" Value="{DynamicResource T_FFC94A}"/>
     <Setter Property="FontWeight" Value="Bold"/>
     <Setter Property="Template">
@@ -160,7 +160,7 @@
     </Setter>
   </Style>
   <Style Selector="Button.activity.right[Tag=Active]:pointerover /template/ Border#Bd">
-    <Setter Property="Background" Value="#342B12"/>
+    <Setter Property="Background" Value="#143222"/>
   </Style>
 
   <!-- Flat icon/text buttons: the default button style fills the content area on hover/press, which shows as a box behind the glyph -->
