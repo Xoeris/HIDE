@@ -30,40 +30,40 @@ include ':app'
 
 // External libraries shared across Xoeris projects
 include ':XIME.UI'
-project(':XIME.UI').projectDir = file('../../../../libraries/open-source/XIME/android/XIME.UI')
+project(':XIME.UI').projectDir = file('../../../../libraries/open-source/XIME/Android/XIME.UI')
 
 include ':XIME.Animation'
-project(':XIME.Animation').projectDir = file('../../../../libraries/open-source/XIME/android/XIME.Animation')
+project(':XIME.Animation').projectDir = file('../../../../libraries/open-source/XIME/Android/XIME.Animation')
 
 include ':XIME.Haptic'
-project(':XIME.Haptic').projectDir = file('../../../../libraries/open-source/XIME/android/XIME.Haptic')
+project(':XIME.Haptic').projectDir = file('../../../../libraries/open-source/XIME/Android/XIME.Haptic')
 
 include ':XIME.Graphics'
-project(':XIME.Graphics').projectDir = file('../../../../libraries/open-source/XIME/android/XIME.Graphics')
+project(':XIME.Graphics').projectDir = file('../../../../libraries/open-source/XIME/Android/XIME.Graphics')
 
 include ':XIME.Core'
-project(':XIME.Core').projectDir = file('../../../../libraries/open-source/XIME/android/XIME.Core')
+project(':XIME.Core').projectDir = file('../../../../libraries/open-source/XIME/Android/XIME.Core')
 
 include ':XIME.Imaging'
-project(':XIME.Imaging').projectDir = file('../../../../libraries/open-source/XIME/android/XIME.Imaging')
+project(':XIME.Imaging').projectDir = file('../../../../libraries/open-source/XIME/Android/XIME.Imaging')
 
 include ':XIME.Performance'
-project(':XIME.Performance').projectDir = file('../../../../libraries/open-source/XIME/android/XIME.Performance')
+project(':XIME.Performance').projectDir = file('../../../../libraries/open-source/XIME/Android/XIME.Performance')
 
 include ':XIME.Media'
-project(':XIME.Media').projectDir = file('../../../../libraries/open-source/XIME/android/XIME.Media')
+project(':XIME.Media').projectDir = file('../../../../libraries/open-source/XIME/Android/XIME.Media')
 
 include ':XIME.Terminal'
-project(':XIME.Terminal').projectDir = file('../../../../libraries/open-source/XIME/android/XIME.Terminal')
+project(':XIME.Terminal').projectDir = file('../../../../libraries/open-source/XIME/Android/XIME.Terminal')
 
 include ':XIME.Tools'
-project(':XIME.Tools').projectDir = file('../../../../libraries/open-source/XIME/android/XIME.Tools')
+project(':XIME.Tools').projectDir = file('../../../../libraries/open-source/XIME/Android/XIME.Tools')
 
 include ':XIME.Persistence'
-project(':XIME.Persistence').projectDir = file('../../../../libraries/open-source/XIME/android/XIME.Persistence')
+project(':XIME.Persistence').projectDir = file('../../../../libraries/open-source/XIME/Android/XIME.Persistence')
 
 include ':XIME.AI'
-project(':XIME.AI').projectDir = file('../../../../libraries/open-source/XIME/android/XIME.AI')
+project(':XIME.AI').projectDir = file('../../../../libraries/open-source/XIME/Android/XIME.AI')
 
 include ':XESC'
-project(':XESC').projectDir = file('../../../../libraries/open-source/XESC/android')
+project(':XESC').projectDir = file('../../../../libraries/open-source/XESC/Android')

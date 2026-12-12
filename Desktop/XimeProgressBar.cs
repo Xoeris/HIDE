@@ -35,7 +35,7 @@ public enum XimeProgressStyle
 }
 
 /// <summary>
-/// Avalonia port of XIME.UI's LinearProgressBar (XIME/android/XIME.UI/.../bar/LinearProgressBar.java), horizontal mode,
+/// Avalonia port of XIME.UI's LinearProgressBar (XIME/Android/XIME.UI/.../bar/LinearProgressBar.java), horizontal mode,
 /// with its nine styles plus a tenth (Waveform). Drawn in code like the Android view. Set IsSeekable to let the user
 /// click or drag to change Value (two-way bindable).
 /// </summary>
