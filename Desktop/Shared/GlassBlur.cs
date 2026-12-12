@@ -12,6 +12,8 @@ using Avalonia.Controls.Presenters;
 using Avalonia.Controls.Primitives;
 using Avalonia.Interactivity;
 using Avalonia.Media;
+using Avalonia.Styling;
+using Avalonia.Controls.Templates;
 using Avalonia.Media.Transformation;
 using Avalonia.Media.Imaging;
 using Avalonia.Platform;
@@ -143,6 +145,26 @@ internal static class GlassBlur
             // Once it has popped in, keep a picture of the layer for its exit.
             DispatcherTimer.RunOnce(() => Remember(layer), TimeSpan.FromMilliseconds(500));
         });
+    }
+
+    /// <summary>
+    /// What a hovered menu item or list entry looks like on glass: the soft, rounded, neutral lift the Voltrix shell panels
+    /// use, in place of each app's own flat highlight.
+    /// </summary>
+    private static void Hover(Control popup)
+    {
+        var lift = new SolidColorBrush(Color.FromArgb(0x24, 0xFF, 0xFF, 0xFF));
+        var radius = new CornerRadius(8);
+        void Add(Func<Selector?, Selector> pick)
+        {
+            popup.Styles.Add(new Style(pick) { Setters = { new Setter(Border.BackgroundProperty, lift), new Setter(Border.CornerRadiusProperty, radius) } });
+        }
+        foreach (var state in new[] { ":selected", ":pointerover", ":pressed" })
+        {
+            Add(x => x.OfType<MenuItem>().Class(state).Template().OfType<Border>().Name("PART_LayoutRoot"));
+            Add(x => x.OfType<ComboBoxItem>().Class(state).Template().OfType<ContentPresenter>().Name("PART_ContentPresenter"));
+        }
+        popup.Styles.Add(new Style(x => x.OfType<MenuItem>()) { Setters = { new Setter(Control.MarginProperty, new Thickness(4, 1)) } });
     }
 
     private sealed record Placement(TopLevel Owner, Point Origin);
@@ -313,6 +335,7 @@ internal static class GlassBlur
             var corner = Shape(control, floating is Window, crystal);
             set(new ImageBrush(Compose(window, new Rect(at, size), under, colour, crystal, corner)) { Stretch = Stretch.Fill });
             popped = true;
+            if (hidden) Hover(floating);
             Pop(control, floating, hidden);
             if (hidden) Watch(floating);
         }
